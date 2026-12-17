@@ -38,6 +38,11 @@ input:focus{outline:2px solid var(--beere-h);border-color:var(--beere-h)}
 .wbtn{font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--beere-l);background:#fff;color:var(--ink);cursor:pointer}
 .wbtn.an{background:var(--beere);border-color:var(--beere);color:#fff}
 #heft.rosa{--beere:#B03A6B;--beere-h:#D9638F;--beere-t:#FCEBF2;--beere-l:#F2C6D8}
+#heft.bunt{--beere:#3F3833;--beere-h:#C48A12;--beere-t:#FFF5D6;--beere-l:#F0DC9C}
+#heft.bunt .karte .lebens{background:#F6D365;color:#3F3833}
+#heft.bunt .karte.sonne{border-color:#E8B931;border-top-color:#E8B931}
+#heft.bunt .eltern b{color:#3F3833}
+#heft.bunt .karte h4{color:#3F3833}
 #heft.blau{--beere:#2F5F8E;--beere-h:#4F86BE;--beere-t:#EAF2F9;--beere-l:#C6D9EA}
 .deck .motiv{width:128mm;height:70mm;margin:0 0 5mm}
 .deck.kind{padding-top:15mm}
@@ -79,7 +84,7 @@ input:focus{outline:2px solid var(--beere-h);border-color:var(--beere-h)}
 .blick h2{font-size:12pt;color:var(--beere);margin-bottom:3mm;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:2mm;justify-content:center}
 .chip{font-size:8.2pt;background:#fff;border:1px solid var(--beere-l);border-radius:99px;padding:1.3mm 3.2mm 1.3mm 2.2mm;white-space:nowrap}
-.chip.sonne{border-color:var(--beere);background:var(--beere-t);font-weight:500}
+.chip.sonne{border-color:var(--beere)!important;font-weight:600}
 
 /* Karten */
 .raster{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:5mm;flex:1;margin-bottom:17mm;position:relative}
@@ -105,7 +110,7 @@ body.erw .raster{gap:4mm}
 
 #heft.foto .seite{box-shadow:none}
 .bgseite .inhalt{position:relative}
-.bgseite .graph svg{width:98mm;height:auto;display:block;margin:0 auto 4mm}
+.bgseite .graph svg{width:84mm;height:auto;display:block;margin:0 auto 4mm}
 .bgseite .text{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;font-size:9.2pt;line-height:1.55}
 .bgseite .text .tipp{grid-column:1/-1}
 .bgseite .text h2{font-size:13pt;color:var(--beere);margin:0 0 2mm}
@@ -114,6 +119,12 @@ body.erw .raster{gap:4mm}
 .bgseite .zeichen span{display:flex;align-items:center;gap:2.5mm}
 .bgseite .zeichen i{flex:0 0 7mm;height:4.5mm;border-radius:1.2mm;display:inline-block;border:1px solid #8C8077}
 .bgseite .zeichen i.rund{flex-basis:4.5mm;border-radius:50%}
+.typbox{display:flex;gap:4mm;align-items:flex-start;margin-top:5mm;border:1.5px solid var(--beere-l);border-radius:4mm;padding:4mm 5mm}
+.typbox .symbol{flex:0 0 14mm;height:14mm}
+.typtitel{font-family:'Lora',serif;font-size:13pt;color:var(--beere)}
+.typtitel span{font-family:'Poppins',sans-serif;font-size:7.5pt;color:var(--soft);margin-left:2.5mm;letter-spacing:.05em;text-transform:uppercase}
+.typel{font-size:8.8pt;line-height:1.45;margin:0}
+.typel b{color:var(--beere-h)}
 .bgseite .tipp{background:var(--beere-t);border-radius:3mm;padding:3mm 4mm;font-size:9pt}
 @page{size:A4;margin:0}
 @media print{
@@ -152,7 +163,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 9 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 12 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1361,7 +1372,7 @@ $('drucken').addEventListener('click',()=>{ if(imRahmen){fehler('In dieser Vorsc
 function motiv(){
  return '<svg class="motiv" viewBox="0 0 300 164" xmlns="http://www.w3.org/2000/svg">'
  +'<defs><clipPath id="mk"><rect x="0" y="0" width="300" height="164" rx="18"/></clipPath></defs>'
- +'<g clip-path="url(#mk)"><rect width="300" height="164" fill="var(--beere-t)"/>'
+ +'<g clip-path="url(#mk)"><rect width="300" height="164" fill="#E6F2FB"/>'
  +'<g fill="#fff" opacity=".95"><ellipse cx="62" cy="40" rx="22" ry="10"/><ellipse cx="78" cy="34" rx="16" ry="11"/><ellipse cx="226" cy="54" rx="20" ry="9"/><ellipse cx="240" cy="48" rx="13" ry="9"/></g>'
  +'<g transform="translate(250 30)"><g stroke="#F2C14E" stroke-width="3" stroke-linecap="round">'
  +[0,45,90,135,180,225,270,315].map(w=>'<line x1="0" y1="-24" x2="0" y2="-31" transform="rotate('+w+')"/>').join('')+'</g>'
@@ -1369,7 +1380,7 @@ function motiv(){
  +'<path d="M-7 5 Q0 11 7 5" stroke="#6B5D52" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-11" cy="4" r="3" fill="#F0A58A" opacity=".7"/><circle cx="11" cy="4" r="3" fill="#F0A58A" opacity=".7"/></g>'
  +'<path d="M-10 128 Q70 92 160 122 T310 112 V170 H-10Z" fill="#BFD6A6"/>'
  +'<path d="M-10 146 Q90 116 190 140 T310 134 V170 H-10Z" fill="#9EC08A"/>'
- +'<path d="M150 46 L176 22 L198 50 L172 74Z" fill="var(--beere-h)"/><path d="M150 46 L198 50" stroke="#fff" stroke-width="1.6"/><path d="M176 22 L172 74" stroke="#fff" stroke-width="1.6"/>'
+ +'<path d="M150 46 L176 22 L174 48Z" fill="#EE96AE"/><path d="M176 22 L198 50 L174 48Z" fill="#F6D365"/><path d="M198 50 L172 74 L174 48Z" fill="#7FB3E0"/><path d="M172 74 L150 46 L174 48Z" fill="#9CCB86"/><path d="M150 46 L198 50" stroke="#fff" stroke-width="1.6"/><path d="M176 22 L172 74" stroke="#fff" stroke-width="1.6"/>'
  +'<path d="M172 74 Q160 96 176 108 T168 138" stroke="var(--beere)" stroke-width="1.6" fill="none"/>'
  +'<g fill="var(--beere)"><path d="M163 90 l6 -3 l-2 6z"/><path d="M174 105 l6 -1 l-4 5z"/><path d="M169 122 l6 0 l-4 5z"/></g>'
  +'<g fill="#F6CF5E">'+[[40,78],[112,30],[205,92],[22,22]].map(p=>'<path transform="translate('+p[0]+' '+p[1]+')" d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z"/>').join('')+'</g>'
@@ -1382,6 +1393,7 @@ let farbe='rosa';
 const MANN=[[/Zuhörerin/g,'Zuhörer'],[/Sinnsucherin/g,'Sinnsucher'],[/Aufweckerin/g,'Aufwecker'],[/Verwalterin/g,'Verwalter'],[/zur Expertin/g,'zum Experten'],[/als Fachfrau/g,'als Fachmann'],[/deiner besten Freundin/g,'deinem besten Freund']];
 function gk(k){ if(!ERW||farbe!=='blau') return k; const o={}; for(const x in k){let v=k[x]; if(typeof v==='string') MANN.forEach(([a,b])=>v=v.replace(a,b)); o[x]=v;} return o; }
 document.querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>{farbe=b.dataset.f;document.querySelectorAll('.wbtn').forEach(x=>x.classList.toggle('an',x===b));$('heft').classList.remove('rosa','blau');$('heft').classList.add(farbe);}));
+if(!ERW){farbe='bunt';$('farbfeld').style.display='none';}
 $('heft').classList.add(farbe);
 if(ERW){const w=document.querySelectorAll('.wbtn'); w[0].textContent='Frau, rosa'; w[1].textContent='Mann, blau';}
 
@@ -1408,7 +1420,14 @@ async function pdfSpeichern(){
 }
 $('speichern').addEventListener('click',()=>{ if(imRahmen){fehler('In dieser Vorschau kann ich nichts speichern. Öffne den Rechner über deinen GitHub Link, dort funktioniert PDF speichern.');return;} pdfSpeichern(); });
 
-const BGF={rosa:{dunkel:'#B03A6B',hell:'#EFA3C0'},blau:{dunkel:'#2F5F8E',hell:'#8DBFE6'}};
+const TYP_KIND={
+ 'Generator':{n:'Kraftkind',i:'🔋',du:'Du hast ganz viel Energie für alles, was dir Freude macht. Dein Bauch weiß mit einem klaren Ja oder Nein, was für dich passt.',el:'Stell Fragen, auf die dein Kind mit Ja oder Nein antworten kann, und vertrau seinem Bauchgefühl. Viel Bewegung macht es abends müde und zufrieden.'},
+ 'Manifestierender Generator':{n:'Blitzstarter',i:'⚡',du:'Du bist schnell, machst gern mehrere Sachen gleichzeitig und springst von einer Idee zur nächsten. Genau so bist du richtig.',el:'Lass dein Kind Schritte überspringen und Dinge auf seine Art erledigen. Hilf ihm, kurz Bescheid zu sagen, bevor es losflitzt.'},
+ 'Manifestor':{n:'Vorreiter',i:'🚩',du:'Du hast eigene Ideen und willst sie gleich umsetzen. Du gehst gern voran, und andere ziehen mit.',el:'Dein Kind braucht Freiraum statt ständiger Erlaubnis. Üb mit ihm, die anderen vorher zu informieren, dann gibt es weniger Streit.'},
+ 'Projektor':{n:'Weitblicker',i:'🔭',du:'Du siehst ganz genau, was andere brauchen und wie es besser geht. Deine Kraft ist nicht für Dauerpower gemacht, sondern für deinen klugen Blick.',el:'Lade dein Kind ein, seine Sicht zu teilen, und frag nach seiner Meinung. Es braucht mehr Pausen und Ruhe als andere Kinder.'},
+ 'Reflektor':{n:'Spiegelkind',i:'🌙',du:'Du spürst, wie es allen rundherum geht, und zeigst, wie gut ein Ort tut. Für wichtige Entscheidungen brauchst du ein bisschen Zeit.',el:'Achte darauf, wo sich dein Kind wohlfühlt, Umgebung und Menschen sind für es besonders wichtig. Bei großen Entscheidungen ruhig ein paar Wochen Zeit lassen.'}
+};
+const BGF={bunt:{dunkel:'#4A423C',hell:'#F6D365'},rosa:{dunkel:'#B03A6B',hell:'#EFA3C0'},blau:{dunkel:'#2F5F8E',hell:'#8DBFE6'}};
 function bodygraph(c){
  const f=BGF[farbe]||BGF.rosa;
  let svg=HumanDesign.bodygraphSVG(c,{dunkel:f.dunkel,hell:f.hell,grey:'#E3DEE2',ink:'#8C8077',bg:'none'});
@@ -1441,7 +1460,9 @@ function bgSeite(c,info,titel,nr,gesamt,fuss){
   +'<div><h2>Was ist ein Bodygraph?</h2><p>'+t.p1+'</p><p>'+p2+'</p></div><div><h2>So liest du ihn</h2>'
   +'<div class="zeichen"><span><i style="background:linear-gradient(90deg,#F6D365,#9CCB86,#7FB3E0,#EE96AE,#F49E7A)"></i>'+t.farbig+'</span><span><i style="background:#fff"></i>'+t.weiss+'</span>'
   +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span><span><i class="rund" style="background:'+f.hell+';border-color:'+f.dunkel+'"></i>Helles Tor, dieses Talent sehen oft zuerst die anderen</span></div></div>'
-  +'<div class="tipp">'+t.tipp+'</div></div></div>'+fuss+'</section>';
+  +'<div class="tipp">'+t.tipp+'</div></div>'
+  +(!ERW&&TYP_KIND[c.type]?'<div class="typbox"><div class="symbol" style="background:var(--beere-t)">'+TYP_KIND[c.type].i+'</div><div><div class="typtitel">Energietyp <b>'+TYP_KIND[c.type].n+'</b><span>'+esc(c.type)+'</span></div><p class="ich" style="margin:1.5mm 0 1.5mm;background:none;padding:0">„'+TYP_KIND[c.type].du+'“</p><p class="typel"><b>Für Mama und Papa</b> '+TYP_KIND[c.type].el+'</p></div></div>':'')
+  +'</div>'+fuss+'</section>';
 }
 
 const WO=ERW?{pers:'kennst du von dir',des:'sehen oft zuerst die anderen',both:'kennst du von dir, andere sehen es auch'}:{pers:'kennt es von sich',des:'sehen oft zuerst die anderen',both:'kennt es von sich, andere sehen es auch'};
@@ -1462,7 +1483,7 @@ function heftBauen(c,info){
   +'<h1>'+titel+'</h1>'
   +'<div class="unter">Was schon alles in dir steckt</div>'
   +'<div class="daten">'+esc(info.datum)+', '+esc(info.zeit)+' Uhr, '+esc(info.ort)+'</div>'
-  +'<div class="marken"><span class="marke">'+esc(c.type)+'</span><span class="marke">Profil '+esc(c.profile)+'</span><span class="marke">'+tore.length+' Talente</span></div>'
+  +'<div class="marken"><span class="marke">'+(!ERW&&TYP_KIND[c.type]?'Energietyp '+TYP_KIND[c.type].n+' · ':'')+esc(c.type)+'</span><span class="marke">Profil '+esc(c.profile)+'</span><span class="marke">'+tore.length+' Talente</span></div>'
   +(ERW?
    '<div class="lesen"><h2>Hallo du '+(farbe==='blau'?'lieber ':'liebe ')+esc(info.name)+'</h2>'
    +'<p>Jedes Kärtchen in diesem Heft ist ein Talent, das schon in dir steckt. Du musst es dir nicht erarbeiten. Es ist da und will gelebt werden.</p>'
@@ -1475,7 +1496,7 @@ function heftBauen(c,info){
   +'<p>Den Satz in der Mitte jedes Kärtchens kannst du deinem Kind vorlesen. Der Tipp unten ist für dich.</p>'
   +'<div class="legende"><span><b>kennt es von sich</b>, das spürt dein Kind selbst</span><span><b>sehen oft zuerst die anderen</b>, das wirkt eher leise im Hintergrund</span></div></div>')
   +'<div class="blick"><h2>Auf einen Blick</h2><div class="chips">'
-  +tore.map(t=>{const k=gk(TAL[t]); return '<span class="chip'+(t===sonne?' sonne':'')+'">'+k.i+' '+esc(k.n)+'</span>';}).join('')
+  +tore.map(t=>{const k=gk(TAL[t]); return '<span class="chip'+(t===sonne?' sonne':'')+'"'+(ERW?'':' style="background:'+PASTELL[TOR_Z[t]][1]+';border-color:'+PASTELL[TOR_Z[t]][1]+'"')+'>'+k.i+' '+esc(k.n)+'</span>';}).join('')
   +'</div></div>'+fuss+'</section>';
  h+=bgSeite(c,info,titel,2,gesamt,fuss);
 
