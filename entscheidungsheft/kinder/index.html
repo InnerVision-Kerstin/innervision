@@ -175,6 +175,19 @@ body.erw .raster{gap:4mm}
 .merkinhalt p{font-family:'Lora',serif;font-style:italic;font-size:14pt;margin:1mm 0 2mm;line-height:1.3}
 .merkinhalt em{font-style:normal;font-size:9pt;color:var(--soft)}
 .falle .gedanke{font-size:9.4pt}.falle p{font-size:8.5pt}
+.poster{position:relative;border:2px dashed #B9AFA5;border-radius:6mm;padding:7mm 8mm 6mm;background:#fff}
+.schere{position:absolute;top:-4.2mm;left:10mm;background:#fff;padding:0 2mm;font-size:12pt;color:#8C8077}
+.ptitel{font-family:'Lora',serif;font-weight:700;font-size:20pt;color:var(--beere);text-align:center;line-height:1.15}
+.pname{text-align:center;font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--beere-h);margin:1.5mm 0 5mm}
+.pblock{display:flex;gap:5mm;align-items:center;border-radius:4mm;padding:4mm 5mm;margin-bottom:3.5mm}
+.pblock>span{font-size:26pt;flex:0 0 13mm;text-align:center}
+.pblock small{display:block;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.pblock b{font-family:'Lora',serif;font-size:15pt;color:#3F3833}
+.pblock p{font-family:'Lora',serif;font-style:italic;font-size:11pt;margin:1mm 0 0}
+.pschritte{list-style:none;padding:0;margin:4mm 0 0;display:flex;flex-direction:column;gap:2.2mm}
+.pschritte li{display:flex;gap:3mm;align-items:center;font-size:10pt;line-height:1.4}
+.pschritte span{flex:0 0 7mm;height:7mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:9pt}
+.poster.klein{margin-top:9mm;padding:6mm 8mm 5mm;width:62%}
 
 @page{size:A4;margin:0}
 @media print{
@@ -215,7 +228,7 @@ body.erw .raster{gap:4mm}
 <p class="leer" id="leer">Hier erscheint das Entscheidungsheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
 <div class="neu-unten" id="neuUnten" style="display:none"><button type="button" class="knopf" id="neu2">Neu berechnen</button></div>
-<p class="fuss-screen">Entscheidungsheft · Fassung 1 · InnerVision</p>
+<p class="fuss-screen">Entscheidungsheft · Fassung 2 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1570,7 +1583,7 @@ function heftBauen(c,info){
  const offen=(c.centers_open||[]).filter(z=>FALLE[z]);
  const titel='Das Entscheidungsheft von '+esc(info.name), n=esc(info.name);
  const fuss='<div class="sfuss">Entscheidungsheft von '+n+' · InnerVision · Kerstin Püringer · innervision.at</div>';
- const gesamt=5; let nr=1;
+ const gesamt=6; let nr=1;
  const kopf=()=>'<div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(++nr)+' von '+gesamt+'</span></div>';
  const typ=!ERW&&TYP_KIND[c.type];
  const intro=ERW?
@@ -1610,7 +1623,6 @@ function heftBauen(c,info){
   +'<p class="einl">'+(ERW?'Deine Entscheidungshilfe für den Alltag. Geh die Fragen durch, bevor du Ja oder Nein sagst.':'Eure Entscheidungshilfe für den Alltag. Geht die Fragen gemeinsam durch, bevor '+n+' Ja oder Nein sagt.')+'</p>'
   +'<div class="hilfe"><div><b>Das brauche ich</b><ul class="check">'+a.brauche.map(x=>'<li><i></i>'+x+'</li>').join('')+'</ul></div>'
   +'<div><b>Diese Fragen stell ich mir</b><ul class="check">'+fragen.map(x=>'<li><i></i>'+x+'</li>').join('')+'</ul></div></div>'
-  +'<div class="merk"><small>✂ Zum Ausschneiden und Aufhängen</small><div class="merkinhalt"><span>'+A.i+'</span><div><b>'+a.n+'</b><p>„'+a.ich+'“</p><em>⏳ '+a.zeit+'</em></div></div></div>'
   +fuss+'</section>';
  // Seite 4 Fallen
  h+='<section class="seite eseite">'+kopf()
@@ -1629,6 +1641,22 @@ function heftBauen(c,info){
   +'<small>So fühlt es sich an</small><div class="linie"></div><div class="linie"></div>'
   +'<small>'+(ERW?'Das sagt meine innere Stimme':'Das sagt meine innere Stimme')+'</small><div class="linie"></div><div class="linie"></div>'
   +'<small>Meine Entscheidung</small><div class="linie"></div></div>'
+  +fuss+'</section>';
+
+ // Seite 6 zum Ausschneiden und Aufhängen
+ h+='<section class="seite eseite">'+kopf()
+  +'<h2 class="eh" style="margin-top:0">Zum Ausschneiden und Aufhängen</h2>'
+  +'<p class="einl">'+(ERW?'Schneid die Karte aus und häng sie dort auf, wo du sie oft siehst, am Kühlschrank, am Spiegel oder neben dem Schreibtisch.':'Schneidet die Karte gemeinsam aus und hängt sie dort auf, wo '+n+' sie oft sieht, im Kinderzimmer, am Kühlschrank oder neben dem Bett.')+'</p>'
+  +'<div class="poster"><span class="schere">✂</span>'
+  +'<div class="ptitel">'+(ERW?'So treffe ich gute Entscheidungen':'So treffe ich meine Entscheidungen')+'</div>'
+  +'<div class="pname">'+n+'</div>'
+  +'<div class="pblock" style="background:#E9F3E3"><span>'+A.i+'</span><div><small>Meine innere Stimme</small><b>'+a.n+'</b><p>„'+a.ich+'“</p></div></div>'
+  +'<div class="pblock" style="background:#E4EFFA"><span>'+(typ?typ.i:'🧩')+'</span><div><small>Meine Strategie'+(typ?' als '+typ.n:'')+'</small><b>'+S.n+'</b></div></div>'
+  +'<div class="pblock" style="background:#FDEBD8"><span>⏳</span><div><small>So viel Zeit nehme ich mir</small><b>'+a.zeit+'</b></div></div>'
+  +'<ol class="pschritte">'+a.schritte.map((x,i)=>'<li><span style="background:'+['#F6D365','#9CCB86','#7FB3E0','#EE96AE'][i%4]+'">'+(i+1)+'</span>'+x+'</li>').join('')+'</ol>'
+  +'</div>'
+  +'<div class="poster klein"><span class="schere">✂</span><div class="ptitel" style="font-size:14pt">'+(ERW?'Bevor ich Ja oder Nein sage':'Bevor ich Ja oder Nein sag')+'</div>'
+  +'<ul class="check" style="margin-top:4mm">'+fragen.map(x=>'<li><i></i>'+x+'</li>').join('')+'</ul></div>'
   +fuss+'</section>';
  $('heft').innerHTML=h; anpassen();
 }
