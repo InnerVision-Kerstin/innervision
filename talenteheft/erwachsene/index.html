@@ -138,7 +138,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 5 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 6 · InnerVision</p>
 
 <script>/*
  MIT
@@ -944,8 +944,12 @@ function motiv(){
  +'</g></svg>';
 }
 let farbe='rosa';
-document.querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>{farbe=b.dataset.f;document.querySelectorAll('.wbtn').forEach(x=>x.classList.toggle('an',x===b));$('heft').classList.remove('rosa','blau');if(!ERW)$('heft').classList.add(farbe);}));
-if(ERW) $('farbfeld').style.display='none'; else $('heft').classList.add(farbe);
+/* Bei Männern die weiblichen Wörter umstellen */
+const MANN=[[/Zuhörerin/g,'Zuhörer'],[/Sinnsucherin/g,'Sinnsucher'],[/Aufweckerin/g,'Aufwecker'],[/Verwalterin/g,'Verwalter'],[/zur Expertin/g,'zum Experten'],[/als Fachfrau/g,'als Fachmann'],[/deiner besten Freundin/g,'deinem besten Freund']];
+function gk(k){ if(!ERW||farbe!=='blau') return k; const o={}; for(const x in k){let v=k[x]; if(typeof v==='string') MANN.forEach(([a,b])=>v=v.replace(a,b)); o[x]=v;} return o; }
+document.querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>{farbe=b.dataset.f;document.querySelectorAll('.wbtn').forEach(x=>x.classList.toggle('an',x===b));$('heft').classList.remove('rosa','blau');$('heft').classList.add(farbe);}));
+$('heft').classList.add(farbe);
+if(ERW){const w=document.querySelectorAll('.wbtn'); w[0].textContent='Frau, rosa'; w[1].textContent='Mann, blau';}
 
 const WO=ERW?{pers:'kennst du von dir',des:'sehen oft zuerst die anderen',both:'kennst du von dir, andere sehen es auch'}:{pers:'kennt es von sich',des:'sehen oft zuerst die anderen',both:'kennt es von sich, andere sehen es auch'};
 
@@ -967,7 +971,7 @@ function heftBauen(c,info){
   +'<div class="daten">'+esc(info.datum)+', '+esc(info.zeit)+' Uhr, '+esc(info.ort)+'</div>'
   +'<div class="marken"><span class="marke">'+esc(c.type)+'</span><span class="marke">Profil '+esc(c.profile)+'</span><span class="marke">'+tore.length+' Talente</span></div>'
   +(ERW?
-   '<div class="lesen"><h2>Hallo du liebe '+esc(info.name)+'</h2>'
+   '<div class="lesen"><h2>Hallo du '+(farbe==='blau'?'lieber ':'liebe ')+esc(info.name)+'</h2>'
    +'<p>Jedes Kärtchen in diesem Heft ist ein Talent, das schon in dir steckt. Du musst es dir nicht erarbeiten. Es ist da und will gelebt werden.</p>'
    +'<p>Viele von uns haben ihre Talente irgendwann abgelegt, weil sie nicht gepasst haben, in die Familie, in die Schule oder in den Job. Dieses Heft zeigt dir, was du wieder hervorholen darfst. Das Talent mit der Sonne ist dein größtes, deine Lebensaufgabe.</p>'
    +'<p>Auf jedem Kärtchen findest du, wie sich das Talent im Alltag zeigt, wo es dich im Beruf stark macht und was dir dabei guttut.</p>'
@@ -978,13 +982,13 @@ function heftBauen(c,info){
   +'<p>Den Satz in der Mitte jedes Kärtchens kannst du deinem Kind vorlesen. Der Tipp unten ist für dich.</p>'
   +'<div class="legende"><span><b>kennt es von sich</b>, das spürt dein Kind selbst</span><span><b>sehen oft zuerst die anderen</b>, das wirkt eher leise im Hintergrund</span></div></div>')
   +'<div class="blick"><h2>Auf einen Blick</h2><div class="chips">'
-  +tore.map(t=>{const k=TAL[t]; return '<span class="chip'+(t===sonne?' sonne':'')+'">'+k.i+' '+esc(k.n)+'</span>';}).join('')
+  +tore.map(t=>{const k=gk(TAL[t]); return '<span class="chip'+(t===sonne?' sonne':'')+'">'+k.i+' '+esc(k.n)+'</span>';}).join('')
   +'</div></div>'+fuss+'</section>';
 
  seiten.forEach((s,si)=>{
   h+='<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(si+2)+' von '+gesamt+'</span></div><div class="raster">';
   s.forEach(t=>{
-   const k=TAL[t], f=(ERW?FARBE:(farbe==='blau'?FARBE_BLAU:FARBE_ROSA))[TOR_Z[t]]||FARBE.G, ist=t===sonne;
+   const k=gk(TAL[t]), f=(farbe==='blau'?FARBE_BLAU:FARBE_ROSA)[TOR_Z[t]]||FARBE.G, ist=t===sonne;
    h+='<div class="karte'+(ist?' sonne':'')+'" style="--akz:'+f[0]+';--hell:'+f[1]+'">'
     +'<div class="oben"><div class="symbol">'+k.i+'</div><div><h4>'+esc(k.n)+'</h4>'
     +'<div class="tor">Tor '+t+' · '+WO[q[t]]+'</div>'
