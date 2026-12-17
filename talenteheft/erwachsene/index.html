@@ -54,6 +54,8 @@ input:focus{outline:2px solid var(--beere-h);border-color:var(--beere-h)}
 .meldung .err{color:#B0413E;background:#FBEAE8;border-radius:10px;padding:9px 12px}
 .meldung .ok{color:var(--beere);background:var(--beere-t);border-radius:10px;padding:9px 12px}
 .leer{max-width:760px;margin:0 auto 40px;text-align:center;color:var(--soft);font-size:14px}
+.neu-unten{text-align:center;margin:10px 0 6px}
+@media print{.neu-unten{display:none!important}}
 .fuss-screen{text-align:center;font-size:11px;color:var(--soft);margin:10px 0 30px}
 
 /* ---------- Seiten ---------- */
@@ -157,13 +159,15 @@ body.erw .raster{gap:4mm}
   <button type="button" class="knopf" id="los">Talenteheft erstellen</button>
   <button type="button" class="knopf zwei" id="drucken" disabled>Gleich drucken</button>
   <button type="button" class="knopf zwei" id="speichern" disabled>PDF speichern zum Versenden</button>
+  <button type="button" class="knopf zwei" id="neu" disabled>Neu berechnen</button>
  </div>
  </form>
  <div class="meldung" id="meldung"></div>
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 14 · InnerVision</p>
+<div class="neu-unten" id="neuUnten" style="display:none"><button type="button" class="knopf" id="neu2">Neu berechnen</button></div>
+<p class="fuss-screen">Talenteheft · Fassung 15 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1362,10 +1366,18 @@ function erstellen(){
  catch(x){ return fehler('Den Geburtsort finde ich nicht. Nimm den nächstgrößeren Ort in der Nähe.'); }
  heftBauen(c,{name,datum:d.text,zeit:z.text,ort:o.label.replace(/\s*\([A-Z]{2}\)$/,'')});
  $('meldung').innerHTML='<div class="ok">Fertig. '+esc(name)+' hat '+Object.keys(c.gate_source).length+' Talente. Unten siehst du das Heft.</div>';
- $('drucken').disabled=false; $('speichern').disabled=false; letzterName=name; $('leer').style.display='none';
+ $('drucken').disabled=false; $('speichern').disabled=false; $('neu').disabled=false; $('neuUnten').style.display='block'; letzterName=name; $('leer').style.display='none';
  setTimeout(()=>{const h=$('heft').firstElementChild; if(h) h.scrollIntoView({behavior:'smooth',block:'start'});},60);
 }
 $('los').addEventListener('click',erstellen);
+function neuBerechnen(){
+ ['name','datum','zeit','ort'].forEach(id=>$(id).value='');
+ gewaehlt=null; liste.style.display='none'; liste.innerHTML='';
+ $('heft').innerHTML=''; $('meldung').innerHTML=''; $('leer').style.display='';
+ ['drucken','speichern','neu'].forEach(id=>$(id).disabled=true); $('neuUnten').style.display='none'; letzterName='';
+ window.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>$('name').focus(),300);
+}
+$('neu').addEventListener('click',neuBerechnen); $('neu2').addEventListener('click',neuBerechnen);
 const imRahmen=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('drucken').addEventListener('click',()=>{ if(imRahmen){fehler('In dieser Vorschau kann ich nicht drucken. Öffne die Datei Talenteheft_Kinder.html am Computer im Browser, dort funktioniert der Druckknopf.');return;} try{window.print();}catch(e){fehler('Drucken geht hier nicht. Öffne die Datei direkt im Browser und drucke von dort.');} });
 
