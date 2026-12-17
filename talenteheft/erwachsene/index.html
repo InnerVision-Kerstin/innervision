@@ -163,7 +163,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 12 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 13 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1442,26 +1442,29 @@ function bodygraph(c){
 function bgSeite(c,info,titel,nr,gesamt,fuss){
  const f=BGF[farbe]||BGF.rosa, n=esc(info.name);
  const t=ERW?{
-  p1:'Der Bodygraph zeigt, wie du von Geburt an gebaut bist. Er wird aus deinem Geburtsdatum, deiner Geburtszeit und deinem Geburtsort berechnet.',
-  farbig:'Farbiges Zentrum, hier ist deine Energie beständig, darauf kannst du dich verlassen',
-  weiss:'Weißes Zentrum, hier nimmst du viel von anderen auf',
-  dunkel:'Dunkles Tor, dieses Talent kennst du von dir',
-  tipp:'Jedes Talent in diesem Heft hat eine Tornummer. Mit ihr findest du es im Bodygraph wieder und siehst, wo es bei dir sitzt.'
+  h:'Wo deine Talente sitzen',
+  p1:'Jede Zahl in diesem Bild steht für ein Talent. Die farbigen Kreise sind deine Talente. Du musst sie dir nicht erarbeiten, sie sind schon da.',
+  p2:'Manche zeigst du ganz offen, andere wirken eher leise im Hintergrund. Beide gehören zu dir und wollen gelebt werden.',
+  dunkel:'Dieses Talent kennst du von dir',
+  hell:'Dieses Talent sehen oft zuerst die anderen',
+  tipp:'Jedes Kärtchen in diesem Heft hat eine Nummer. Mit ihr findest du das Talent im Bild wieder.'
  }:{
-  p1:'Der Bodygraph zeigt, wie '+n+' von Geburt an gebaut ist. Er wird aus Geburtsdatum, Geburtszeit und Geburtsort berechnet.',
-  farbig:'Farbiges Zentrum, hier ist die Energie beständig, darauf kann sich dein Kind verlassen',
-  weiss:'Weißes Zentrum, hier nimmt dein Kind viel von anderen auf',
-  dunkel:'Dunkles Tor, dieses Talent kennt dein Kind von sich',
-  tipp:'Jedes Talent in diesem Heft hat eine Tornummer. Mit ihr findest du es im Bodygraph wieder und siehst, wo es bei '+n+' sitzt.'
+  h:'Wo die Talente sitzen',
+  p1:'Jede Zahl in diesem Bild steht für ein Talent. Die farbigen Kreise sind die Talente von '+n+'. Sie müssen nicht erarbeitet werden, sie sind schon da.',
+  p2:'Manche zeigt '+n+' ganz offen, andere wirken eher leise im Hintergrund. Beide gehören dazu und wollen gesehen werden.',
+  dunkel:'Dieses Talent kennt dein Kind von sich',
+  hell:'Dieses Talent sehen oft zuerst die anderen',
+  tipp:'Jedes Kärtchen in diesem Heft hat eine Nummer. Mit ihr findest du das Talent im Bild wieder.'
  };
- const p2='Die neun Formen sind die Energiezentren. Die Zahlen darauf sind die 64 Tore. Jedes Tor steht für ein Talent. Die Linien zwischen zwei Toren heißen Kanäle.';
+ const typ=!ERW&&TYP_KIND[c.type];
  return '<section class="seite bgseite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+nr+' von '+gesamt+'</span></div>'
   +'<div class="inhalt"><div class="graph">'+bodygraph(c)+'</div><div class="text">'
-  +'<div><h2>Was ist ein Bodygraph?</h2><p>'+t.p1+'</p><p>'+p2+'</p></div><div><h2>So liest du ihn</h2>'
-  +'<div class="zeichen"><span><i style="background:linear-gradient(90deg,#F6D365,#9CCB86,#7FB3E0,#EE96AE,#F49E7A)"></i>'+t.farbig+'</span><span><i style="background:#fff"></i>'+t.weiss+'</span>'
-  +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span><span><i class="rund" style="background:'+f.hell+';border-color:'+f.dunkel+'"></i>Helles Tor, dieses Talent sehen oft zuerst die anderen</span></div></div>'
-  +'<div class="tipp">'+t.tipp+'</div></div>'
-  +(!ERW&&TYP_KIND[c.type]?'<div class="typbox"><div class="symbol" style="background:var(--beere-t)">'+TYP_KIND[c.type].i+'</div><div><div class="typtitel">Energietyp <b>'+TYP_KIND[c.type].n+'</b><span>'+esc(c.type)+'</span></div><p class="ich" style="margin:1.5mm 0 1.5mm;background:none;padding:0">„'+TYP_KIND[c.type].du+'“</p><p class="typel"><b>Für Mama und Papa</b> '+TYP_KIND[c.type].el+'</p></div></div>':'')
+  +'<div><h2>'+t.h+'</h2><p>'+t.p1+'</p><p>'+t.p2+'</p></div>'
+  +'<div><h2>So findest du sie</h2><div class="zeichen">'
+  +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span>'
+  +'<span><i class="rund" style="background:'+f.hell+';border-color:'+f.dunkel+'"></i>'+t.hell+'</span></div>'
+  +'<p>'+t.tipp+'</p></div></div>'
+  +(typ?'<div class="typbox"><div class="symbol" style="background:var(--beere-t)">'+typ.i+'</div><div><div class="typtitel">Energietyp <b>'+typ.n+'</b><span>'+esc(c.type)+'</span></div><p class="ich" style="margin:1.5mm 0 1.5mm;background:none;padding:0">„'+typ.du+'“</p><p class="typel"><b>Für Mama und Papa</b> '+typ.el+'</p></div></div>':'')
   +'</div>'+fuss+'</section>';
 }
 
@@ -1486,14 +1489,14 @@ function heftBauen(c,info){
   +'<div class="marken"><span class="marke">'+(!ERW&&TYP_KIND[c.type]?'Energietyp '+TYP_KIND[c.type].n+' · ':'')+esc(c.type)+'</span><span class="marke">Profil '+esc(c.profile)+'</span><span class="marke">'+tore.length+' Talente</span></div>'
   +(ERW?
    '<div class="lesen"><h2>Hallo du '+(farbe==='blau'?'lieber ':'liebe ')+esc(info.name)+'</h2>'
-   +'<p>Jedes Kärtchen in diesem Heft ist ein Talent, das schon in dir steckt. Du musst es dir nicht erarbeiten. Es ist da und will gelebt werden.</p>'
-   +'<p>Viele von uns haben ihre Talente irgendwann abgelegt, weil sie nicht gepasst haben, in die Familie, in die Schule oder in den Job. Dieses Heft zeigt dir, was du wieder hervorholen darfst. Das Talent mit der Sonne ist dein größtes, deine Lebensaufgabe.</p>'
-   +'<p>Auf jedem Kärtchen findest du, wie sich das Talent im Alltag zeigt, wo es dich im Beruf stark macht und was dir dabei guttut.</p>'
+   +'<p>Jeder Mensch kommt mit Talenten auf die Welt. Viele von uns haben sie irgendwann versteckt, weil wir gehört haben, dass wir zu viel, zu laut, zu langsam oder zu anders sind. Und irgendwann wissen wir selbst nicht mehr, was wir eigentlich können.</p>'
+   +'<p>Dieses Heft ist dein Talente Check. Nimm es zur Hand, wenn du an dir zweifelst oder dir jemand das Gefühl gibt, dass du so nicht passt. Schau nach, welches Talent dahintersteckt.</p>'
+   +'<p>Fragst du zum Beispiel immer nach dem Warum, bist du nicht schwierig. Du willst Dinge verstehen, und das ist ein Talent. Das Talent mit der Sonne ist dein größtes, deine Lebensaufgabe.</p>'
    +'<div class="legende"><span><b>kennst du von dir</b>, das spürst du selbst</span><span><b>sehen oft zuerst die anderen</b>, das wirkt eher leise im Hintergrund</span></div></div>'
   :'<div class="lesen"><h2>Liebe Mama, lieber Papa</h2>'
-  +'<p>Jedes Kärtchen in diesem Heft ist ein Talent, das schon in '+esc(info.name)+' steckt. Es muss nicht erarbeitet werden. Es ist da und will gelebt werden.</p>'
-  +'<p>Talente werden manchmal abtrainiert, von Eltern, Großeltern und Lehrern, meistens in bester Absicht. Dieses Heft zeigt dir, was du nicht wegerziehen solltest. Das Talent mit der Sonne ist das größte, die Lebensaufgabe.</p>'
-  +'<p>Den Satz in der Mitte jedes Kärtchens kannst du deinem Kind vorlesen. Der Tipp unten ist für dich.</p>'
+  +'<p>Jedes Kind kommt mit Talenten auf die Welt. Werden sie nicht erkannt, versteckt das Kind sie irgendwann. Es passt sich an, wird leiser oder eckt an, und später weiß es oft selbst nicht mehr, was es eigentlich kann.</p>'
+  +'<p>Dieses Heft ist euer Talente Check. Nimm es zur Hand, wenn '+esc(info.name)+' unsicher ist, weil es von außen gehört hat, dass es so nicht in Ordnung ist. Dann schaut gemeinsam nach, welches Talent dahintersteckt.</p>'
+  +'<p>Fragt dein Kind zum Beispiel ständig warum, ist es nicht anstrengend. Es will die Welt verstehen, und das ist ein Talent, kein Fehler. Das Talent mit der Sonne ist das größte, die Lebensaufgabe. Den Satz in der Mitte jedes Kärtchens kannst du deinem Kind vorlesen, der Tipp unten ist für dich.</p>'
   +'<div class="legende"><span><b>kennt es von sich</b>, das spürt dein Kind selbst</span><span><b>sehen oft zuerst die anderen</b>, das wirkt eher leise im Hintergrund</span></div></div>')
   +'<div class="blick"><h2>Auf einen Blick</h2><div class="chips">'
   +tore.map(t=>{const k=gk(TAL[t]); return '<span class="chip'+(t===sonne?' sonne':'')+'"'+(ERW?'':' style="background:'+PASTELL[TOR_Z[t]][1]+';border-color:'+PASTELL[TOR_Z[t]][1]+'"')+'>'+k.i+' '+esc(k.n)+'</span>';}).join('')
