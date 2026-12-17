@@ -86,6 +86,7 @@ input:focus{outline:2px solid var(--beere-h);border-color:var(--beere-h)}
 .karte{background:#fff;border-radius:4.5mm;border:1px solid var(--beere-l);border-top:2.2mm solid var(--akz);padding:4mm 4.5mm 3.5mm;display:flex;flex-direction:column;overflow:hidden}
 .karte .oben{display:flex;gap:3mm;align-items:center}
 .symbol{flex:0 0 13mm;height:13mm;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17pt;background:var(--hell)}
+.kind-k .ich{color:#544A42}
 .karte h4{font-family:'Lora',serif;font-weight:600;font-size:12pt;margin:0;color:var(--beere);line-height:1.15}
 .karte .tor{font-size:6.8pt;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;margin-top:.8mm}
 .ich{margin:3mm 0 2.6mm;background:var(--beere-t);border-radius:3mm;padding:2.4mm 3.2mm;font-family:'Lora',serif;font-style:italic;font-size:10.2pt;color:var(--beere);line-height:1.35}
@@ -151,7 +152,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 8 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 9 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1274,6 +1275,8 @@ const ZENTREN={Kopf:[64,61,63],Ajna:[47,24,4,17,43,11],Kehle:[62,23,56,35,12,45,
 const FARBE={Kopf:['#6E3A5E','#F3E8F0'],Ajna:['#6E3A5E','#F3E8F0'],Kehle:['#C2577D','#F8EAF0'],G:['#C2577D','#F8EAF0'],Herz:['#8E2F57','#F5E4EC'],Emotional:['#8E2F57','#F5E4EC'],Sakral:['#D98BA8','#FBEFF4'],Milz:['#D98BA8','#FBEFF4'],Wurzel:['#A8758F','#F4ECF0']};
 const FARBE_ROSA={Kopf:['#9C4A7A','#F7EAF2'],Ajna:['#9C4A7A','#F7EAF2'],Kehle:['#E07AA2','#FCEBF2'],G:['#E07AA2','#FCEBF2'],Herz:['#B03A6B','#F9E4EE'],Emotional:['#B03A6B','#F9E4EE'],Sakral:['#EFA3C0','#FDF1F6'],Milz:['#EFA3C0','#FDF1F6'],Wurzel:['#C98AA8','#F8EEF3']};
 const FARBE_BLAU={Kopf:['#3E5C8A','#EAF0F8'],Ajna:['#3E5C8A','#EAF0F8'],Kehle:['#5B9BD5','#EAF3FB'],G:['#5B9BD5','#EAF3FB'],Herz:['#2F5F8E','#E6EEF6'],Emotional:['#2F5F8E','#E6EEF6'],Sakral:['#8DBFE6','#F0F6FC'],Milz:['#8DBFE6','#F0F6FC'],Wurzel:['#7A9CC0','#EFF3F8']};
+const PASTELL={Kopf:['#E8B931','#FDF3D3'],Ajna:['#7FAF6A','#E9F3E3'],Kehle:['#5B9BD5','#E4EFFA'],G:['#F2A65A','#FDEBD8'],Herz:['#E0708F','#FBE4EA'],Milz:['#A98BD3','#EFE7F8'],Emotional:['#4FB3A9','#DFF3F1'],Sakral:['#EF8354','#FDE6DB'],Wurzel:['#D9534F','#F9E0DF']};
+const ZFARBE={Kopf:'#F6D365',Ajna:'#9CCB86',Kehle:'#7FB3E0',G:'#F7B977',Herz:'#EE96AE',Milz:'#BBA3E0',Emotional:'#78C8BF',Sakral:'#F49E7A',Wurzel:'#E57B78'};
 const TOR_Z={}; for(const z in ZENTREN) for(const t of ZENTREN[z]) TOR_Z[t]=z;
 
 /* Datum und Zeit tolerant lesen */
@@ -1409,6 +1412,8 @@ const BGF={rosa:{dunkel:'#B03A6B',hell:'#EFA3C0'},blau:{dunkel:'#2F5F8E',hell:'#
 function bodygraph(c){
  const f=BGF[farbe]||BGF.rosa;
  let svg=HumanDesign.bodygraphSVG(c,{dunkel:f.dunkel,hell:f.hell,grey:'#E3DEE2',ink:'#8C8077',bg:'none'});
+ const ZN=['Kopf','Ajna','Kehle','G','Herz','Milz','Sakral','Emotional','Wurzel']; let zi=0;
+ svg=svg.replace(/<(rect|path) ([^>]*?)fill="([^"]+)" stroke="#8C8077" stroke-width="3"/g,(m,tag,vor,fill)=>{const name=ZN[zi++]; const nf=(fill==='#ffffff')?'#ffffff':(ZFARBE[name]||fill); return '<'+tag+' '+vor+'fill="'+nf+'" stroke="#8C8077" stroke-width="3"';});
  svg=svg.replace('viewBox="0 0 848 1200"','viewBox="135 112 605 982"').replace(/<circle ([^>]*?)fill="#fff" stroke="#b9a8d6"([^>]*)\/><text ([^>]*?)fill="#3a3550"([^>]*)>(\d+)<\/text>/g,(m,a,b,t1,t2,g)=>{
   const q=c.gate_source[g]; if(!q) return m;
   if(q==='des') return '<circle '+a+'fill="'+f.hell+'" stroke="'+f.dunkel+'"'+b.replace(/stroke-width="[\d.]+"/,'stroke-width="2"')+'/><text '+t1+'fill="'+f.dunkel+'"'+t2+'>'+g+'</text>';
@@ -1434,7 +1439,7 @@ function bgSeite(c,info,titel,nr,gesamt,fuss){
  return '<section class="seite bgseite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+nr+' von '+gesamt+'</span></div>'
   +'<div class="inhalt"><div class="graph">'+bodygraph(c)+'</div><div class="text">'
   +'<div><h2>Was ist ein Bodygraph?</h2><p>'+t.p1+'</p><p>'+p2+'</p></div><div><h2>So liest du ihn</h2>'
-  +'<div class="zeichen"><span><i style="background:'+f.hell+'"></i>'+t.farbig+'</span><span><i style="background:#fff"></i>'+t.weiss+'</span>'
+  +'<div class="zeichen"><span><i style="background:linear-gradient(90deg,#F6D365,#9CCB86,#7FB3E0,#EE96AE,#F49E7A)"></i>'+t.farbig+'</span><span><i style="background:#fff"></i>'+t.weiss+'</span>'
   +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span><span><i class="rund" style="background:'+f.hell+';border-color:'+f.dunkel+'"></i>Helles Tor, dieses Talent sehen oft zuerst die anderen</span></div></div>'
   +'<div class="tipp">'+t.tipp+'</div></div></div>'+fuss+'</section>';
 }
@@ -1477,12 +1482,12 @@ function heftBauen(c,info){
  seiten.forEach((s,si)=>{
   h+='<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(si+3)+' von '+gesamt+'</span></div><div class="raster">';
   s.forEach(t=>{
-   const k=gk(TAL[t]), f=(farbe==='blau'?FARBE_BLAU:FARBE_ROSA)[TOR_Z[t]]||FARBE.G, ist=t===sonne;
-   h+='<div class="karte'+(ist?' sonne':'')+'" style="--akz:'+f[0]+';--hell:'+f[1]+'">'
+   const k=gk(TAL[t]), f=(ERW?(farbe==='blau'?FARBE_BLAU:FARBE_ROSA):PASTELL)[TOR_Z[t]]||FARBE.G, ist=t===sonne;
+   h+='<div class="karte'+(ERW?'':' kind-k')+(ist?' sonne':'')+'" style="--akz:'+f[0]+';--hell:'+f[1]+'">'
     +'<div class="oben"><div class="symbol">'+k.i+'</div><div><h4>'+esc(k.n)+'</h4>'
     +'<div class="tor">Tor '+t+' · '+WO[q[t]]+'</div>'
     +(ist?'<span class="lebens">☀ Lebensaufgabe</span>':'')+'</div></div>'
-    +'<div class="ich">„'+esc(k.ich)+'“</div>'
+    +'<div class="ich" style="background:'+f[1]+'">„'+esc(k.ich)+'“</div>'
     +'<p class="du">'+esc(k.du)+'</p>'
     +(ERW?'<div class="eltern"><b>Im Beruf</b><br>'+esc(k.job)+'</div><div class="eltern zwei"><b>Das tut dir gut</b><br>'+esc(k.tipp)+'</div>'
         :'<div class="eltern"><b>Für Mama und Papa</b><br>'+esc(k.el)+'</div>')+'</div>';
