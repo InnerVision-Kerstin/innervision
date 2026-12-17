@@ -34,6 +34,13 @@ input:focus{outline:2px solid var(--beere-h);border-color:var(--beere-h)}
 .ortliste button{display:block;width:100%;text-align:left;font:inherit;font-size:14px;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
 .ortliste button:last-child{border-bottom:0}
 .ortliste button:hover{background:var(--beere-t)}
+.wahl{display:flex;gap:8px;flex-wrap:wrap}
+.wbtn{font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--beere-l);background:#fff;color:var(--ink);cursor:pointer}
+.wbtn.an{background:var(--beere);border-color:var(--beere);color:#fff}
+#heft.rosa{--beere:#B03A6B;--beere-h:#D9638F;--beere-t:#FCEBF2;--beere-l:#F2C6D8}
+#heft.blau{--beere:#2F5F8E;--beere-h:#4F86BE;--beere-t:#EAF2F9;--beere-l:#C6D9EA}
+.deck .motiv{width:128mm;height:70mm;margin:0 0 5mm}
+.deck.kind{padding-top:15mm}
 .knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .knopf{font:inherit;font-weight:500;font-size:15px;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;background:var(--beere);color:#fff}
 .knopf.zwei{background:#fff;color:var(--beere);border:1.5px solid var(--beere)}
@@ -117,6 +124,8 @@ body.erw .raster{gap:4mm}
   <div class="feld breit"><label for="name">Vorname des Kindes</label><input id="name" autocomplete="off" placeholder="zum Beispiel Mia"></div>
   <div class="feld"><label for="datum">Geburtsdatum</label><input id="datum" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="14.05.2016"></div>
   <div class="feld"><label for="zeit">Geburtszeit</label><input id="zeit" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="09:20"></div>
+  <div class="feld breit" id="farbfeld"><label>Farbe des Heftes</label>
+   <div class="wahl"><button type="button" class="wbtn an" data-f="rosa">Mädchen, rosa</button><button type="button" class="wbtn" data-f="blau">Bub, blau</button></div></div>
   <div class="feld breit"><label for="ort">Geburtsort</label><input id="ort" autocomplete="off" placeholder="zum Beispiel Tulln">
    <div class="ortliste" id="ortliste"></div></div>
  </div>
@@ -129,7 +138,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 4 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 5 · InnerVision</p>
 
 <script>/*
  MIT
@@ -832,6 +841,8 @@ $('logoklein').src=LOGO.markW||LOGO.full;
 /* Zentrum je Tor, für die Farbe der Karte */
 const ZENTREN={Kopf:[64,61,63],Ajna:[47,24,4,17,43,11],Kehle:[62,23,56,35,12,45,33,8,31,20,16],G:[1,13,25,46,2,15,10,7],Herz:[21,40,26,51],Milz:[48,57,44,50,32,28,18],Sakral:[34,5,14,29,59,9,3,42,27],Emotional:[36,22,37,6,49,55,30],Wurzel:[58,38,54,53,60,52,19,39,41]};
 const FARBE={Kopf:['#6E3A5E','#F3E8F0'],Ajna:['#6E3A5E','#F3E8F0'],Kehle:['#C2577D','#F8EAF0'],G:['#C2577D','#F8EAF0'],Herz:['#8E2F57','#F5E4EC'],Emotional:['#8E2F57','#F5E4EC'],Sakral:['#D98BA8','#FBEFF4'],Milz:['#D98BA8','#FBEFF4'],Wurzel:['#A8758F','#F4ECF0']};
+const FARBE_ROSA={Kopf:['#9C4A7A','#F7EAF2'],Ajna:['#9C4A7A','#F7EAF2'],Kehle:['#E07AA2','#FCEBF2'],G:['#E07AA2','#FCEBF2'],Herz:['#B03A6B','#F9E4EE'],Emotional:['#B03A6B','#F9E4EE'],Sakral:['#EFA3C0','#FDF1F6'],Milz:['#EFA3C0','#FDF1F6'],Wurzel:['#C98AA8','#F8EEF3']};
+const FARBE_BLAU={Kopf:['#3E5C8A','#EAF0F8'],Ajna:['#3E5C8A','#EAF0F8'],Kehle:['#5B9BD5','#EAF3FB'],G:['#5B9BD5','#EAF3FB'],Herz:['#2F5F8E','#E6EEF6'],Emotional:['#2F5F8E','#E6EEF6'],Sakral:['#8DBFE6','#F0F6FC'],Milz:['#8DBFE6','#F0F6FC'],Wurzel:['#7A9CC0','#EFF3F8']};
 const TOR_Z={}; for(const z in ZENTREN) for(const t of ZENTREN[z]) TOR_Z[t]=z;
 
 /* Datum und Zeit tolerant lesen */
@@ -913,6 +924,29 @@ $('los').addEventListener('click',erstellen);
 const imRahmen=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 $('drucken').addEventListener('click',()=>{ if(imRahmen){fehler('In dieser Vorschau kann ich nicht drucken. Öffne die Datei Talenteheft_Kinder.html am Computer im Browser, dort funktioniert der Druckknopf.');return;} try{window.print();}catch(e){fehler('Drucken geht hier nicht. Öffne die Datei direkt im Browser und drucke von dort.');} });
 
+function motiv(){
+ return '<svg class="motiv" viewBox="0 0 300 164" xmlns="http://www.w3.org/2000/svg">'
+ +'<defs><clipPath id="mk"><rect x="0" y="0" width="300" height="164" rx="18"/></clipPath></defs>'
+ +'<g clip-path="url(#mk)"><rect width="300" height="164" fill="var(--beere-t)"/>'
+ +'<g fill="#fff" opacity=".95"><ellipse cx="62" cy="40" rx="22" ry="10"/><ellipse cx="78" cy="34" rx="16" ry="11"/><ellipse cx="226" cy="54" rx="20" ry="9"/><ellipse cx="240" cy="48" rx="13" ry="9"/></g>'
+ +'<g transform="translate(250 30)"><g stroke="#F2C14E" stroke-width="3" stroke-linecap="round">'
+ +[0,45,90,135,180,225,270,315].map(w=>'<line x1="0" y1="-24" x2="0" y2="-31" transform="rotate('+w+')"/>').join('')+'</g>'
+ +'<circle r="18" fill="#F6CF5E"/><circle cx="-6" cy="-3" r="2" fill="#6B5D52"/><circle cx="6" cy="-3" r="2" fill="#6B5D52"/>'
+ +'<path d="M-7 5 Q0 11 7 5" stroke="#6B5D52" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="-11" cy="4" r="3" fill="#F0A58A" opacity=".7"/><circle cx="11" cy="4" r="3" fill="#F0A58A" opacity=".7"/></g>'
+ +'<path d="M-10 128 Q70 92 160 122 T310 112 V170 H-10Z" fill="#BFD6A6"/>'
+ +'<path d="M-10 146 Q90 116 190 140 T310 134 V170 H-10Z" fill="#9EC08A"/>'
+ +'<path d="M150 46 L176 22 L198 50 L172 74Z" fill="var(--beere-h)"/><path d="M150 46 L198 50" stroke="#fff" stroke-width="1.6"/><path d="M176 22 L172 74" stroke="#fff" stroke-width="1.6"/>'
+ +'<path d="M172 74 Q160 96 176 108 T168 138" stroke="var(--beere)" stroke-width="1.6" fill="none"/>'
+ +'<g fill="var(--beere)"><path d="M163 90 l6 -3 l-2 6z"/><path d="M174 105 l6 -1 l-4 5z"/><path d="M169 122 l6 0 l-4 5z"/></g>'
+ +'<g fill="#F6CF5E">'+[[40,78],[112,30],[205,92],[22,22]].map(p=>'<path transform="translate('+p[0]+' '+p[1]+')" d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z"/>').join('')+'</g>'
+ +'<g transform="translate(70 128)"><path d="M0 0 V-14" stroke="#6F9A5E" stroke-width="2"/><g fill="var(--beere-h)"><circle cy="-19" r="4"/><circle cx="-5" cy="-14" r="4"/><circle cx="5" cy="-14" r="4"/><circle cy="-10" r="4"/></g><circle cy="-14" r="3" fill="#F6CF5E"/></g>'
+ +'<g transform="translate(236 138)"><path d="M0 0 V-12" stroke="#6F9A5E" stroke-width="2"/><g fill="#F6CF5E"><circle cy="-17" r="3.5"/><circle cx="-4.5" cy="-12" r="3.5"/><circle cx="4.5" cy="-12" r="3.5"/><circle cy="-8" r="3.5"/></g><circle cy="-12" r="2.6" fill="#fff"/></g>'
+ +'</g></svg>';
+}
+let farbe='rosa';
+document.querySelectorAll('.wbtn').forEach(b=>b.addEventListener('click',()=>{farbe=b.dataset.f;document.querySelectorAll('.wbtn').forEach(x=>x.classList.toggle('an',x===b));$('heft').classList.remove('rosa','blau');if(!ERW)$('heft').classList.add(farbe);}));
+if(ERW) $('farbfeld').style.display='none'; else $('heft').classList.add(farbe);
+
 const WO=ERW?{pers:'kennst du von dir',des:'sehen oft zuerst die anderen',both:'kennst du von dir, andere sehen es auch'}:{pers:'kennt es von sich',des:'sehen oft zuerst die anderen',both:'kennt es von sich, andere sehen es auch'};
 
 function heftBauen(c,info){
@@ -925,8 +959,8 @@ function heftBauen(c,info){
  const fuss='<div class="sfuss">Talenteheft von '+esc(info.name)+' · InnerVision · Kerstin Püringer · innervision.at</div>';
  const titel='Das Talenteheft von '+esc(info.name);
 
- let h='<section class="seite deck"><div class="rahmen"></div>'
-  +'<img class="logo" src="'+LOGO.full+'" alt="InnerVision">'
+ let h='<section class="seite deck'+(ERW?'':' kind')+'"><div class="rahmen"></div>'
+  +(ERW?'<img class="logo" src="'+LOGO.full+'" alt="InnerVision">':motiv())
   +'<div class="ueber">Talenteheft</div>'
   +'<h1>'+titel+'</h1>'
   +'<div class="unter">Was schon alles in dir steckt</div>'
@@ -950,7 +984,7 @@ function heftBauen(c,info){
  seiten.forEach((s,si)=>{
   h+='<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(si+2)+' von '+gesamt+'</span></div><div class="raster">';
   s.forEach(t=>{
-   const k=TAL[t], f=FARBE[TOR_Z[t]]||FARBE.G, ist=t===sonne;
+   const k=TAL[t], f=(ERW?FARBE:(farbe==='blau'?FARBE_BLAU:FARBE_ROSA))[TOR_Z[t]]||FARBE.G, ist=t===sonne;
    h+='<div class="karte'+(ist?' sonne':'')+'" style="--akz:'+f[0]+';--hell:'+f[1]+'">'
     +'<div class="oben"><div class="symbol">'+k.i+'</div><div><h4>'+esc(k.n)+'</h4>'
     +'<div class="tor">Tor '+t+' · '+WO[q[t]]+'</div>'
