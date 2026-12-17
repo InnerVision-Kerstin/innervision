@@ -110,7 +110,7 @@ body.erw .raster{gap:4mm}
 
 #heft.foto .seite{box-shadow:none}
 .bgseite .inhalt{position:relative}
-.bgseite .graph svg{width:84mm;height:auto;display:block;margin:0 auto 4mm}
+.bgseite .graph img{width:84mm;height:auto;display:block;margin:0 auto 4mm}
 .bgseite .text{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;font-size:9.2pt;line-height:1.55}
 .bgseite .text .tipp{grid-column:1/-1}
 .bgseite .text h2{font-size:13pt;color:var(--beere);margin:0 0 2mm}
@@ -163,7 +163,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 13 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 14 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1433,7 +1433,7 @@ function bodygraph(c){
  let svg=HumanDesign.bodygraphSVG(c,{dunkel:f.dunkel,hell:f.hell,grey:'#E3DEE2',ink:'#8C8077',bg:'none'});
  const ZN=['Kopf','Ajna','Kehle','G','Herz','Milz','Sakral','Emotional','Wurzel']; let zi=0;
  svg=svg.replace(/<(rect|path) ([^>]*?)fill="([^"]+)" stroke="#8C8077" stroke-width="3"/g,(m,tag,vor,fill)=>{const name=ZN[zi++]; const nf=(fill==='#ffffff')?'#ffffff':(ZFARBE[name]||fill); return '<'+tag+' '+vor+'fill="'+nf+'" stroke="#8C8077" stroke-width="3"';});
- svg=svg.replace('viewBox="0 0 848 1200"','viewBox="135 112 605 982"').replace(/<circle ([^>]*?)fill="#fff" stroke="#b9a8d6"([^>]*)\/><text ([^>]*?)fill="#3a3550"([^>]*)>(\d+)<\/text>/g,(m,a,b,t1,t2,g)=>{
+ svg=svg.replace('viewBox="0 0 848 1200"','viewBox="135 112 605 982" width="605" height="982"').replace(/<circle ([^>]*?)fill="#fff" stroke="#b9a8d6"([^>]*)\/><text ([^>]*?)fill="#3a3550"([^>]*)>(\d+)<\/text>/g,(m,a,b,t1,t2,g)=>{
   const q=c.gate_source[g]; if(!q) return m;
   if(q==='des') return '<circle '+a+'fill="'+f.hell+'" stroke="'+f.dunkel+'"'+b.replace(/stroke-width="[\d.]+"/,'stroke-width="2"')+'/><text '+t1+'fill="'+f.dunkel+'"'+t2+'>'+g+'</text>';
   return '<circle '+a+'fill="'+f.dunkel+'" stroke="'+f.dunkel+'"'+b+'/><text '+t1+'fill="#fff"'+t2+'>'+g+'</text>';});
@@ -1458,7 +1458,7 @@ function bgSeite(c,info,titel,nr,gesamt,fuss){
  };
  const typ=!ERW&&TYP_KIND[c.type];
  return '<section class="seite bgseite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+nr+' von '+gesamt+'</span></div>'
-  +'<div class="inhalt"><div class="graph">'+bodygraph(c)+'</div><div class="text">'
+  +'<div class="inhalt"><div class="graph"><img alt="Bodygraph" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(bodygraph(c))+'"></div><div class="text">'
   +'<div><h2>'+t.h+'</h2><p>'+t.p1+'</p><p>'+t.p2+'</p></div>'
   +'<div><h2>So findest du sie</h2><div class="zeichen">'
   +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span>'
