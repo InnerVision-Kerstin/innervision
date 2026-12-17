@@ -103,6 +103,17 @@ body.erw .raster{gap:4mm}
 .karte .lebens{display:inline-block;font-size:6.6pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--beere);border-radius:99px;padding:.6mm 2.4mm;margin-top:1mm}
 
 #heft.foto .seite{box-shadow:none}
+.bgseite .inhalt{position:relative}
+.bgseite .graph svg{width:98mm;height:auto;display:block;margin:0 auto 4mm}
+.bgseite .text{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;font-size:9.2pt;line-height:1.55}
+.bgseite .text .tipp{grid-column:1/-1}
+.bgseite .text h2{font-size:13pt;color:var(--beere);margin:0 0 2mm}
+.bgseite .text p{margin:0 0 3.5mm}
+.bgseite .zeichen{display:flex;flex-direction:column;gap:1.8mm;margin:0 0 3.5mm;font-size:8.8pt}
+.bgseite .zeichen span{display:flex;align-items:center;gap:2.5mm}
+.bgseite .zeichen i{flex:0 0 7mm;height:4.5mm;border-radius:1.2mm;display:inline-block;border:1px solid #8C8077}
+.bgseite .zeichen i.rund{flex-basis:4.5mm;border-radius:50%}
+.bgseite .tipp{background:var(--beere-t);border-radius:3mm;padding:3mm 4mm;font-size:9pt}
 @page{size:A4;margin:0}
 @media print{
  html,body{background:#fff}
@@ -140,7 +151,7 @@ body.erw .raster{gap:4mm}
 </div>
 <p class="leer" id="leer">Hier erscheint das Talenteheft, sobald du die Geburtsdaten eingetragen hast.</p>
 <div id="heft"></div>
-<p class="fuss-screen">Talenteheft · Fassung 7 · InnerVision</p>
+<p class="fuss-screen">Talenteheft · Fassung 8 · InnerVision</p>
 
 <script>/*
  MIT
@@ -1394,6 +1405,40 @@ async function pdfSpeichern(){
 }
 $('speichern').addEventListener('click',()=>{ if(imRahmen){fehler('In dieser Vorschau kann ich nichts speichern. Öffne den Rechner über deinen GitHub Link, dort funktioniert PDF speichern.');return;} pdfSpeichern(); });
 
+const BGF={rosa:{dunkel:'#B03A6B',hell:'#EFA3C0'},blau:{dunkel:'#2F5F8E',hell:'#8DBFE6'}};
+function bodygraph(c){
+ const f=BGF[farbe]||BGF.rosa;
+ let svg=HumanDesign.bodygraphSVG(c,{dunkel:f.dunkel,hell:f.hell,grey:'#E3DEE2',ink:'#8C8077',bg:'none'});
+ svg=svg.replace('viewBox="0 0 848 1200"','viewBox="135 112 605 982"').replace(/<circle ([^>]*?)fill="#fff" stroke="#b9a8d6"([^>]*)\/><text ([^>]*?)fill="#3a3550"([^>]*)>(\d+)<\/text>/g,(m,a,b,t1,t2,g)=>{
+  const q=c.gate_source[g]; if(!q) return m;
+  if(q==='des') return '<circle '+a+'fill="'+f.hell+'" stroke="'+f.dunkel+'"'+b.replace(/stroke-width="[\d.]+"/,'stroke-width="2"')+'/><text '+t1+'fill="'+f.dunkel+'"'+t2+'>'+g+'</text>';
+  return '<circle '+a+'fill="'+f.dunkel+'" stroke="'+f.dunkel+'"'+b+'/><text '+t1+'fill="#fff"'+t2+'>'+g+'</text>';});
+ return svg;
+}
+function bgSeite(c,info,titel,nr,gesamt,fuss){
+ const f=BGF[farbe]||BGF.rosa, n=esc(info.name);
+ const t=ERW?{
+  p1:'Der Bodygraph zeigt, wie du von Geburt an gebaut bist. Er wird aus deinem Geburtsdatum, deiner Geburtszeit und deinem Geburtsort berechnet.',
+  farbig:'Farbiges Zentrum, hier ist deine Energie beständig, darauf kannst du dich verlassen',
+  weiss:'Weißes Zentrum, hier nimmst du viel von anderen auf',
+  dunkel:'Dunkles Tor, dieses Talent kennst du von dir',
+  tipp:'Jedes Talent in diesem Heft hat eine Tornummer. Mit ihr findest du es im Bodygraph wieder und siehst, wo es bei dir sitzt.'
+ }:{
+  p1:'Der Bodygraph zeigt, wie '+n+' von Geburt an gebaut ist. Er wird aus Geburtsdatum, Geburtszeit und Geburtsort berechnet.',
+  farbig:'Farbiges Zentrum, hier ist die Energie beständig, darauf kann sich dein Kind verlassen',
+  weiss:'Weißes Zentrum, hier nimmt dein Kind viel von anderen auf',
+  dunkel:'Dunkles Tor, dieses Talent kennt dein Kind von sich',
+  tipp:'Jedes Talent in diesem Heft hat eine Tornummer. Mit ihr findest du es im Bodygraph wieder und siehst, wo es bei '+n+' sitzt.'
+ };
+ const p2='Die neun Formen sind die Energiezentren. Die Zahlen darauf sind die 64 Tore. Jedes Tor steht für ein Talent. Die Linien zwischen zwei Toren heißen Kanäle.';
+ return '<section class="seite bgseite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+nr+' von '+gesamt+'</span></div>'
+  +'<div class="inhalt"><div class="graph">'+bodygraph(c)+'</div><div class="text">'
+  +'<div><h2>Was ist ein Bodygraph?</h2><p>'+t.p1+'</p><p>'+p2+'</p></div><div><h2>So liest du ihn</h2>'
+  +'<div class="zeichen"><span><i style="background:'+f.hell+'"></i>'+t.farbig+'</span><span><i style="background:#fff"></i>'+t.weiss+'</span>'
+  +'<span><i class="rund" style="background:'+f.dunkel+';border-color:'+f.dunkel+'"></i>'+t.dunkel+'</span><span><i class="rund" style="background:'+f.hell+';border-color:'+f.dunkel+'"></i>Helles Tor, dieses Talent sehen oft zuerst die anderen</span></div></div>'
+  +'<div class="tipp">'+t.tipp+'</div></div></div>'+fuss+'</section>';
+}
+
 const WO=ERW?{pers:'kennst du von dir',des:'sehen oft zuerst die anderen',both:'kennst du von dir, andere sehen es auch'}:{pers:'kennt es von sich',des:'sehen oft zuerst die anderen',both:'kennt es von sich, andere sehen es auch'};
 
 function heftBauen(c,info){
@@ -1402,7 +1447,7 @@ function heftBauen(c,info){
  let tore=Object.keys(q).map(Number).sort((a,b)=>a-b);
  if(sonne) tore=[sonne].concat(tore.filter(t=>t!==sonne));
  const seiten=[]; for(let i=0;i<tore.length;i+=6) seiten.push(tore.slice(i,i+6));
- const gesamt=seiten.length+1;
+ const gesamt=seiten.length+2;
  const fuss='<div class="sfuss">Talenteheft von '+esc(info.name)+' · InnerVision · Kerstin Püringer · innervision.at</div>';
  const titel='Das Talenteheft von '+esc(info.name);
 
@@ -1427,9 +1472,10 @@ function heftBauen(c,info){
   +'<div class="blick"><h2>Auf einen Blick</h2><div class="chips">'
   +tore.map(t=>{const k=gk(TAL[t]); return '<span class="chip'+(t===sonne?' sonne':'')+'">'+k.i+' '+esc(k.n)+'</span>';}).join('')
   +'</div></div>'+fuss+'</section>';
+ h+=bgSeite(c,info,titel,2,gesamt,fuss);
 
  seiten.forEach((s,si)=>{
-  h+='<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(si+2)+' von '+gesamt+'</span></div><div class="raster">';
+  h+='<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+(si+3)+' von '+gesamt+'</span></div><div class="raster">';
   s.forEach(t=>{
    const k=gk(TAL[t]), f=(farbe==='blau'?FARBE_BLAU:FARBE_ROSA)[TOR_Z[t]]||FARBE.G, ist=t===sonne;
    h+='<div class="karte'+(ist?' sonne':'')+'" style="--akz:'+f[0]+';--hell:'+f[1]+'">'
