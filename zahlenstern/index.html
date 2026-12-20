@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Zahlenstern</title>
+<meta name="claude:search" content="Ein Numerologie Rechner, der aus dem Geburtsdatum einen Stern mit fünf Zahlen berechnet. Er zeigt Persönlichkeit, Familienthema, Geld und Beruf, Lebensweg und das persönliche Jahr 2027, dazu Talente, typische Fallen, Tipps für Selbstständige und Angestellte und eine Frage für die Woche. Moosgrüne Gestaltung mit goldenem Pentagramm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1b2820,#e8efe9);--soft:light-dark(#5a6b60,#a9b8ad);--moss:#2f5d46;--moss2:light-dark(#eef4f0,#18251d);--gold:#e8b33a;--card:light-dark(#ffffff,#16211a);--line:light-dark(#d6e2da,#2a3a30);--hi:light-dark(#2f5d46,#8fc7a7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.hand{font-family:Caveat,cursive;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--moss);color:#fff;padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,54px)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#dce9e1;max-width:34em}
+.brand{font-weight:800;color:#cfe0d6;margin-bottom:18px}
+.form{background:#fff;color:#1b2820;border-radius:22px;padding:24px;margin-top:22px;max-width:480px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:10px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select,input{width:100%;font:inherit;font-size:17px;padding:12px 10px;border-radius:12px;border:2px solid #cfdcd4;background:#fff;color:#1b2820;min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{margin-top:16px;width:100%;font:inherit;font-weight:800;font-size:17px;background:var(--gold);color:#1b2820;border:0;border-radius:999px;padding:14px;min-height:50px;cursor:pointer}
+.err{color:#b3261e;font-size:15px;margin:10px 0 0;min-height:1em}
+.star{width:100%;max-width:420px;justify-self:center}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.star{max-width:300px;order:-1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="brand">InnerVision · Kerstin Püringer</div>
+   <h1>Dein <span>Zahlenstern</span></h1>
+   <p>Fünf Zahlen aus deinem Geburtsdatum. Wer du bist, was du aus deiner Familie mitbringst, wie Geld zu dir kommt, welchen Weg du gehst und was 2027 für dich bereithält.</p>
+   <form class="form" id="f">
+    <div class="row">
+     <div><label for="tag">Tag</label><select id="tag"></select></div>
+     <div><label for="monat">Monat</label><select id="monat"></select></div>
+     <div><label for="jahr">Jahr</label><input id="jahr" inputmode="numeric" maxlength="4" placeholder="1980" autocomplete="off"></div>
+    </div>
+    <button class="go" type="submit">Meinen Stern berechnen</button>
+    <p class="err" id="err" role="alert"></p>
+   </form>
+  </div>
+  <svg class="star" id="hstar" viewBox="0 0 400 400" aria-hidden="true"></svg>
+ </div>
+</header>
+
+<style>
+.res{display:none;padding:44px 0 20px}
+.res.on{display:block}
+.head{text-align:center}
+.head .hand{font-size:30px;color:var(--hi)}
+.head h2{font-size:clamp(32px,5vw,46px)}
+.date{font-family:Caveat,cursive;font-size:34px;color:var(--hi)}
+.rstar{display:block;width:100%;max-width:460px;margin:10px auto 0}
+.rstar text{font-family:"DM Serif Display",serif}
+.formula{background:var(--moss);color:#fff;border-radius:22px;padding:26px;text-align:center;margin:20px 0 34px}
+.formula .hand{color:var(--gold);font-size:30px}
+.formula p{font:clamp(21px,3.2vw,28px)/1.3 "DM Serif Display",serif;margin:8px 0 0}
+.sec{font-size:clamp(28px,4.4vw,38px);text-align:center;margin:36px 0 16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:24px}
+.ch{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.ring{width:72px;height:72px;flex:none;border-radius:50%;border:3px solid var(--hi);display:grid;place-items:center;font:34px Caveat,cursive;font-weight:600;color:var(--hi)}
+.lab{font-size:14px;font-weight:800;color:var(--soft)}
+.ch h3{font-size:clamp(26px,4vw,32px);color:var(--hi)}
+.card h4{font-size:19px;color:var(--hi);margin:20px 0 6px}
+.card p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--moss2);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.felder{color:var(--soft);margin-top:10px}
+.felder b{color:var(--hi)}
+.quote{font-family:Caveat,cursive;font-weight:600;font-size:clamp(26px,4vw,32px);line-height:1.2;color:var(--hi);margin:22px 0 0}
+.week{background:var(--moss2);border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;margin-top:18px}
+.week b{display:block}
+.note{color:var(--soft);margin-top:12px}
+.master{border:2px solid var(--gold);border-radius:14px;padding:14px 16px;margin-top:14px}
+.al{margin:0;padding-left:20px}.al li{margin:4px 0}
+.try{background:var(--moss2);border-radius:14px;padding:16px 18px;margin-top:20px}
+.try>b{display:block;color:var(--hi);margin-bottom:8px}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tg span{display:block;font-weight:800;font-size:14px;color:var(--soft)}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.year a{color:var(--hi);font-weight:800}
+.acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:32px 0 10px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;border:2px solid var(--moss);background:transparent;color:var(--ink)}
+.btn.main{background:var(--moss);color:#fff}
+.ok{color:var(--soft);font-size:15px;align-self:center}
+</style>
+<section class="res" id="res" aria-live="polite"><div class="wrap" id="out"></div></section>
+
+<style>
+.info{background:var(--moss2);padding:44px 0}
+.info h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.pts div{background:var(--card);border-radius:16px;padding:16px}
+.pts b{display:block;font:21px "DM Serif Display",serif;color:var(--hi)}
+.pts small{color:var(--soft);font-size:14px}
+.small{color:var(--soft);font-size:15px}
+.foot{background:var(--moss);color:#fff;padding:44px 0}
+.foot h2{font-size:clamp(28px,4vw,38px)}
+.foot p{color:#dce9e1;max-width:40em}
+.foot a{color:var(--gold);font-weight:800}
+</style>
+<section class="info">
+ <div class="wrap">
+  <h2>So entsteht dein Stern</h2>
+  <div class="pts">
+   <div><b>Wer du bist</b><small>aus deinem Geburtstag</small></div>
+   <div><b>Deine Familie</b><small>aus deinem Geburtsmonat</small></div>
+   <div><b>Geld und Beruf</b><small>aus deinem Geburtsjahr</small></div>
+   <div><b>Dein Lebensweg</b><small>aus allen Ziffern zusammen</small></div>
+   <div><b>Dein Jahr 2027</b><small>Tag und Monat plus 2027</small></div>
+  </div>
+  <p>Die drei oberen Spitzen, also Tag, Monat und Jahr, kommen aus dem klassischen Numerologie Pentagramm. Die zwei unteren Spitzen, Lebensweg und Jahr 2027, sind meine eigene Ergänzung, damit dein Stern vollständig ist und dir auch zeigt, wo du gerade stehst.</p>
+  <p>Jede Zahl wird so lange zusammengezählt, bis eine Ziffer von 1 bis 9 übrig bleibt. Kommt unterwegs genau 11 oder 22 heraus, ist das eine Meisterzahl und bekommt eine eigene Deutung dazu.</p>
+  <p class="small">Numerologie ist ein Werkzeug, um dich selbst besser zu verstehen. Sie nimmt dir keine Entscheidung ab.</p>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap">
+  <h2>Hallo du Liebe, ich bin Kerstin</h2>
+  <p>Mentaltrainerin, Human Design Mentorin und Bewusstseinstrainerin für Frequenzen aus dem Weinviertel. Deine Zahlen zeigen dir, was in dir steckt. Wie du es im Alltag wirklich lebst, schauen wir uns gern gemeinsam an.</p>
+  <p><a href="https://innervision.at">innervision.at</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const P={
+1:{n:"Die Mutige",wer:"Du gehst gern voran und brauchst niemanden, der dir sagt, wie es geht. Du hast Ideen, Antrieb und einen eigenen Kopf. Schwer wird es dann, wenn du glaubst, du musst alles allein schaffen.",fam:"In deiner Familie hieß es oft, zusammenhalten und nicht aus der Reihe tanzen. Du bist die, die zeigen darf, dass man seinen eigenen Weg gehen kann, ohne die anderen zu verlieren.",geld:"Dein Geld kommt über eigene Ideen und Projekte, bei denen du selbst entscheidest. Je mehr du nach fremden Regeln arbeitest, desto zäher wird es.",fe:"Selbstständigkeit, Gründung, Projektleitung, Sport, alles, wo du vorne stehst",t:["Neues anfangen","Entscheidungen treffen","Andere mitreißen","Mut, wo andere zögern"],fa:"Du machst alles allein, weil Fragen sich wie Schwäche anfühlt. Und du startest zehn Sachen und bleibst an keiner dran, sobald es mühsam wird.",s:"Mach dein eigenes Ding, aber hol dir Hilfe für das, was dich auslaugt. Buchhaltung, Technik, Routine. Du bist zum Anfangen da, nicht für den Kleinkram.",a:"Such dir Aufgaben, bei denen du Neues aufbauen darfst. Ein Job, in dem du nur abarbeitest, macht dich auf Dauer unrund.",z:"Fülle kommt, wenn du dir erlaubst, Unterstützung anzunehmen.",q:"Wo mache ich etwas allein, das ich eigentlich abgeben könnte?",via:"deine eigenen Ideen",flow:"du dich traust, als Erste loszugehen",w:"Dein Weg ist, dich selbst zu führen. Du bist da, um deinen eigenen Weg zu finden und anderen zu zeigen, dass das geht."},
+2:{n:"Die Feinfühlige",wer:"Du spürst sofort, wie es anderen geht, oft schon bevor sie es selbst wissen. Du verbindest Menschen und sorgst für ein gutes Miteinander. Schwer wird es, wenn du dich so sehr anpasst, dass du dich selbst nicht mehr spürst.",fam:"In deiner Familie war Harmonie wichtig, manchmal wichtiger als die Wahrheit. Du darfst lernen, dass man seine Meinung sagen kann und trotzdem geliebt wird.",geld:"Dein Geld kommt über Menschen. Über Zusammenarbeit, Empfehlungen und Beziehungen, die auf Vertrauen bauen. Allein im stillen Kämmerlein ist nicht deins.",fe:"Beratung, Begleitung, Mediation, Assistenz, Teamarbeit, Kooperationen",t:["Zuhören","Zwischen den Zeilen lesen","Menschen zusammenbringen","Fingerspitzengefühl"],fa:"Du sagst ja, wenn du nein meinst, nur damit keiner enttäuscht ist. Und du stellst dein Licht unter den Scheffel, damit sich niemand übergangen fühlt.",s:"Arbeite mit anderen zusammen, statt alles allein zu stemmen. Kooperationen und ein gutes Netzwerk sind für dich Gold wert.",a:"Du bist oft der Kitt im Team. Sag das ruhig laut, ohne dich würde vieles nicht so rund laufen.",z:"Fülle kommt, wenn dein Nein genauso ehrlich ist wie dein Ja.",q:"Wo habe ich zuletzt ja gesagt und nein gemeint?",via:"Menschen und gute Zusammenarbeit",flow:"du für dich selbst genauso gut sorgst wie für andere",w:"Dein Weg ist das Miteinander. Du bist da, um Brücken zu bauen und dich dabei selbst nicht zu vergessen."},
+3:{n:"Die Strahlende",wer:"Du bringst Leichtigkeit in jeden Raum. Du redest gern, lachst gern und hast tausend Ideen. Schwer wird es, wenn du dich hinter einem Lächeln versteckst.",fam:"In deiner Familie wurde wenig über Gefühle geredet, oder man durfte nicht zu laut sein. Du darfst zeigen, was in dir steckt, und deine Stimme wirklich benutzen.",geld:"Dein Geld kommt über Sichtbarkeit. Reden, schreiben, gestalten, dich zeigen. Wenn dich keiner sieht, kann dich auch keiner buchen.",fe:"Social Media, Texte, Design, Kunst, Vorträge, Kommunikation",t:["Begeistern","Kreativ sein","Gute Laune verbreiten","Die richtigen Worte finden"],fa:"Du verzettelst dich in zu vielen Ideen und bringst wenig fertig. Und du fragst dich, wer das überhaupt hören will.",s:"Zeig dich regelmäßig. Beiträge, Lives, Vorträge. Deine Art, Dinge zu erklären, ist dein bestes Verkaufsargument.",a:"Such dir einen Platz, wo du reden und gestalten darfst. Ein stiller Schreibtischjob ohne Kontakt lässt dich verwelken.",z:"Fülle kommt, wenn du aufhörst, dich kleiner zu machen, als du bist.",q:"Was würde ich sagen, wenn mir egal wäre, was andere denken?",via:"deine Sichtbarkeit und deine Worte",flow:"du dich so zeigst, wie du wirklich bist",w:"Dein Weg ist der Ausdruck. Du bist da, um Freude zu bringen und dich nicht zu verstecken."},
+4:{n:"Die Verlässliche",wer:"Auf dich kann man bauen. Du bist ordentlich, ehrlich und bringst Dinge zu Ende. Schwer wird es, wenn alles nur noch Pflicht ist und die Freude fehlt.",fam:"In deiner Familie hieß es, zuerst die Arbeit, dann das Vergnügen. Sicherheit war wichtig. Du darfst zeigen, dass Stabilität und Leichtigkeit zusammenpassen.",geld:"Dein Geld kommt über Beständigkeit. Über klare Abläufe, gute Qualität und Kundinnen, die bleiben. Schnelles Geld ist nicht deins, Geld, das bleibt, schon.",fe:"Organisation, Finanzen, Handwerk, Verwaltung, Planung, alles mit Struktur",t:["Ordnung schaffen","Durchhalten","Zuverlässigkeit","Dinge fertig machen"],fa:"Du arbeitest und arbeitest und gönnst dir nichts. Und du hältst an Dingen fest, nur weil sie sicher sind.",s:"Bau dir Systeme. Feste Pakete, klare Preise, Abläufe, die auch ohne dich laufen. Dann musst du nicht jede Stunde einzeln verkaufen.",a:"Du bist die, auf die sich alle verlassen. Lass dir das bezahlen und schau, dass du nicht die ganze Last allein trägst.",z:"Fülle kommt, wenn du dir neben der Arbeit auch Freude erlaubst.",q:"Was mache ich nur noch aus Pflicht?",via:"Beständigkeit und gute Struktur",flow:"du dir zwischendurch auch Leichtigkeit gönnst",w:"Dein Weg ist das Fundament. Du bist da, um etwas aufzubauen, das hält."},
+5:{n:"Die Freie",wer:"Du brauchst Abwechslung wie die Luft zum Atmen. Du bist neugierig, beweglich und lernst schnell. Schwer wird es, wenn du davonläufst, sobald es eng wird.",fam:"In deiner Familie gab es viele Regeln, oder es war unruhig und nichts war sicher. Du darfst zeigen, dass Freiheit und Verbindlichkeit zusammengehen.",geld:"Dein Geld kommt über Bewegung. Neue Themen, Verkauf, Reisen, viele Kontakte. Wenn dein Alltag zu eng wird, wird auch dein Geldfluss eng.",fe:"Verkauf, Online Business, Reisen, Medien, Netzwerken, alles mit Abwechslung",t:["Sich schnell anpassen","Neugier","Verkaufen","Menschen begeistern"],fa:"Du schmeißt hin, sobald es langweilig wird. Und du lässt dich ablenken, bevor etwas fertig ist.",s:"Bau dir ein Business mit Abwechslung, lieber mehrere kleine Angebote als ein starres. Aber gib jedem eine faire Chance, bevor du weiterziehst.",a:"Such dir einen Job mit Freiraum, Außendienst oder wechselnden Projekten. Starre Zeiten und immer dasselbe machen dich unglücklich.",z:"Fülle kommt, wenn du bleibst, auch wenn es kurz mal fad wird.",q:"Wovor laufe ich gerade davon?",via:"Bewegung und Abwechslung",flow:"du frei bist, ohne vor dir selbst davonzulaufen",w:"Dein Weg ist die Freiheit. Du bist da, um das Leben in all seinen Farben zu erleben."},
+6:{n:"Die Herzliche",wer:"Bei dir fühlen sich Menschen aufgehoben. Du kümmerst dich, machst es schön und übernimmst Verantwortung. Schwer wird es, wenn du dich selbst dabei ganz hinten anstellst.",fam:"In deiner Familie hast du früh Verantwortung übernommen, vielleicht mehr, als für ein Kind gut war. Du darfst lernen, dass Liebe nicht verdient werden muss.",geld:"Dein Geld kommt über deine Fürsorge. Begleiten, pflegen, verschönern, ein Zuhause schaffen. Und ja, dafür darfst du richtig gut bezahlt werden.",fe:"Coaching, Begleitung, Gesundheit, Pädagogik, Wohnen, Schönheit, Familie",t:["Fürsorge","Wohlfühlorte schaffen","Verantwortung tragen","Vertrauen schenken"],fa:"Du hilfst gern und verrechnest dann zu wenig. Noch eine Viertelstunde extra, noch ein Freundschaftspreis. Kenn ich gut.",s:"Schau dir deine Preise ehrlich an. Wer sich bei dir gut aufgehoben fühlt, zahlt gern dafür. Schenk lieber gezielt, statt alles dazuzugeben.",a:"Du sorgst dafür, dass sich alle wohlfühlen. Das ist echte Arbeit, auch wenn sie auf keiner Liste steht. Nimm sie ins nächste Gehaltsgespräch mit.",z:"Fülle kommt, wenn du dir selbst genauso viel gibst wie den anderen.",q:"Wo verschenke ich etwas, das eigentlich etwas wert ist?",via:"deine Fürsorge und dein Herz",flow:"du dich selbst genauso wichtig nimmst wie die anderen",w:"Dein Weg ist die Liebe. Du bist da, um für andere da zu sein, ohne dich selbst zu verlieren."},
+7:{n:"Die Tiefgründige",wer:"Du willst verstehen, warum Dinge so sind, wie sie sind. Du denkst tief, spürst viel und brauchst Zeit für dich. Schwer wird es, wenn du dich zurückziehst und keinen mehr reinlässt.",fam:"In deiner Familie wurde viel geschwiegen oder nicht nachgefragt. Du darfst die Fragen stellen, die sich keiner getraut hat.",geld:"Dein Geld kommt über dein Wissen. Fachwissen, Durchblick, Tiefe. Menschen zahlen dir für das, was du durchschaut hast.",fe:"Forschung, Analyse, Spiritualität, Psychologie, Schreiben, Fachwissen",t:["Tiefe Fragen stellen","Zusammenhänge erkennen","Genau hinschauen","Ein feines Bauchgefühl"],fa:"Du lernst und lernst und fühlst dich nie gut genug, um es zu zeigen. Und du misstraust lieber, bevor du dich öffnest.",s:"Pack dein Wissen in Bücher, Kurse oder Produkte. So verdienst du, ohne ständig unter Leuten sein zu müssen.",a:"Werde die Expertin in deinem Bereich. Spezialwissen wird gut bezahlt, oberflächliche Allerweltsjobs ermüden dich.",z:"Fülle kommt, wenn du deinem Wissen genauso vertraust wie deinem Gefühl.",q:"Was behalte ich für mich, obwohl es anderen helfen würde?",via:"dein Wissen und deine Tiefe",flow:"du andere an deinem Wissen teilhaben lässt",w:"Dein Weg ist die Suche nach der Wahrheit. Du bist da, um tiefer zu schauen als die anderen."},
+8:{n:"Die Macherin",wer:"Du packst an und willst Ergebnisse sehen. Du hast Kraft, Ausdauer und den Mut, Verantwortung zu übernehmen. Schwer wird es, wenn du deinen Wert nur noch an deiner Leistung misst.",fam:"In deiner Familie wurde über Geld gestritten, geschwiegen oder gejammert. Du darfst einen neuen Umgang damit finden, bei dem sich Erfolg gut anfühlt.",geld:"Dein Geld kommt über Führung und Umsetzung. Große Projekte, Verantwortung, sichtbare Ergebnisse. Kleine Brötchen backen passt nicht zu dir.",fe:"Führung, Unternehmertum, Finanzen, Management, Immobilien, Verhandlung",t:["Umsetzungskraft","Ausdauer","Führen","Ein gutes Gespür für Geld"],fa:"Du arbeitest bis zum Umfallen und bist trotzdem nie zufrieden. Und an schlechten Tagen fühlst du dich als ganzer Mensch nichts wert.",s:"Denk größer. Angebote für viele Menschen, höhere Preise, Unterstützung im Team. Nur Stunden gegen Geld tauschen bremst dich aus.",a:"Geh Richtung Führung oder verhandle eine Beteiligung am Erfolg. Du willst sehen, was deine Arbeit bewirkt.",z:"Fülle kommt, wenn dein Wert nicht mehr an deinem Kontostand hängt.",q:"Woran merke ich, dass ich genug getan habe?",via:"deine Umsetzungskraft",flow:"du deinen Erfolg genießt, statt ihn kleinzureden",w:"Dein Weg ist die Kraft. Du bist da, um etwas zu bewegen und Fülle anzunehmen."},
+9:{n:"Die Weise",wer:"Du hast ein großes Herz und einen weiten Blick. Du siehst das Ganze und willst etwas Sinnvolles tun. Schwer wird es, wenn du dich für die ganze Welt verantwortlich fühlst.",fam:"In deiner Familie gab es Abschiede, Verluste oder Dinge, die nie ausgesprochen wurden. Du darfst abschließen, was offen geblieben ist, und deinen Frieden damit machen.",geld:"Dein Geld kommt über Sinn. Wenn du weißt, wofür du arbeitest, fließt es. Arbeit ohne Sinn bringt dir weder Freude noch Geld.",fe:"Soziales, Lehren, Heilberufe, Kunst, Nachhaltigkeit, Arbeit mit Sinn",t:["Mitgefühl","Das große Ganze sehen","Loslassen können","Lebensweisheit"],fa:"Du hilfst allen und vergisst dich selbst. Und Geld fühlt sich für dich irgendwie unanständig an.",s:"Verbinde dein Angebot mit etwas, das dir wirklich am Herzen liegt. Und vergiss nicht, auch Arbeit mit Sinn darf fair bezahlt werden.",a:"Such dir einen Arbeitgeber, hinter dessen Werten du stehst. Sonst fühlst du dich leer, egal wie gut das Gehalt ist.",z:"Fülle kommt, wenn du Geld als Mittel siehst, um noch mehr Gutes zu tun.",q:"Was darf ich endlich abschließen?",via:"Arbeit, die für dich Sinn macht",flow:"du Geld annehmen kannst, ohne dich dafür zu schämen",w:"Dein Weg ist das Mitgefühl. Du bist da, um zu teilen, loszulassen und Frieden zu stiften."}
+};
+const EX={
+1:{al:["Du sagst lieber „mach ich selber“ als „kannst du mir helfen“.","Du hast schon die nächste Idee, bevor die alte fertig ist.","Wenn dir jemand sagt, wie du etwas machen sollst, gehen bei dir die Rollos runter."],us:"Schreib dir drei Aufgaben auf, die dich jede Woche Kraft kosten. Such dir eine aus und gib sie diesen Monat ab, an eine Assistenz, ein Programm oder eine Kollegin.",ua:"Bitte diese Woche einmal bewusst um Hilfe, auch wenn du es allein schaffen würdest. Und schau, was passiert.",fx:"Das merkst du zum Beispiel, wenn du ein schlechtes Gewissen hast, weil du etwas anders machst als deine Eltern."},
+2:{al:["Du merkst sofort, wenn im Raum dicke Luft ist.","Du sagst ja zum Kuchenbacken, obwohl du eigentlich keine Zeit hast.","Nach einem Treffen mit vielen Leuten bist du ausgelaugt und weißt nicht genau, warum."],us:"Übe ein freundliches Nein. Schreib dir einen Satz auf, den du sagen kannst, wenn eine Anfrage nicht passt. Zum Beispiel „Danke, das passt gerade nicht für mich.“",ua:"Sag in der nächsten Besprechung einmal deine ehrliche Meinung, bevor du hörst, was die anderen denken.",fx:"Das merkst du zum Beispiel, wenn du bei Familienfesten lieber schweigst, damit es keinen Streit gibt."},
+3:{al:["Du hast zehn angefangene Projekte und keins ist fertig.","Du bringst andere zum Lachen, auch wenn es dir selbst nicht gut geht.","Du schreibst einen Beitrag und löschst ihn wieder, weil du denkst, das interessiert eh keinen."],us:"Such dir eine Idee aus und mach sie diese Woche fertig, bevor du eine neue anfängst. Und dann zeig sie her, auch wenn sie nicht perfekt ist.",ua:"Erzähl in der Arbeit von einer Idee, die du schon länger im Kopf hast. Einfach erzählen, ohne fertigen Plan.",fx:"Das merkst du zum Beispiel, wenn du als Kind oft gehört hast „sei nicht so laut“ oder „stell dich nicht so an“."},
+4:{al:["Dein Kalender ist voll mit Pflichten und leer mit Dingen, die dir Freude machen.","Urlaub fühlt sich für dich fast nach schlechtem Gewissen an.","Du bleibst in einer Situation, die dir nicht guttut, weil sie sicher ist."],us:"Trag dir diese Woche zwei Stunden nur für dich in den Kalender ein, so fix wie einen Kundentermin. Und halte den Termin ein.",ua:"Schau dir deine Aufgabenliste an und streich eine Sache, die eigentlich gar nicht deine Aufgabe ist.",fx:"Das merkst du zum Beispiel, wenn du dir erst etwas gönnen darfst, wenn alles erledigt ist."},
+5:{al:["Du hast schon öfter den Job, die Wohnung oder das Hobby gewechselt.","Wenn alles gleich bleibt, wirst du unruhig.","Du sagst spontan zu und bereust es später, weil du dich festgelegt hast."],us:"Gib jedem neuen Angebot eine feste Zeit, zum Beispiel drei Monate. Erst danach entscheidest du, ob es bleibt oder geht.",ua:"Bau dir diese Woche eine kleine Abwechslung in den Arbeitsalltag ein. Ein anderer Weg zur Arbeit, ein neuer Platz, eine neue Aufgabe.",fx:"Das merkst du zum Beispiel, wenn du dich eingeengt fühlst, sobald jemand Erwartungen an dich hat."},
+6:{al:["Du hilfst allen, und wenn du selbst Hilfe brauchst, traust du dich nicht zu fragen.","Wenn du deinen Preis sagst, wirst du leiser.","Du merkst erst, dass du müde bist, wenn gar nichts mehr geht."],us:"Schreib deinen Preis auf einen Zettel und sag ihn dreimal laut vor dem Spiegel, ohne dich zu entschuldigen. Klingt komisch, hilft aber.",ua:"Schreib dir eine Woche lang auf, was du alles für andere machst, das in keiner Stellenbeschreibung steht. Das ist dein Wert, schwarz auf weiß.",fx:"Das merkst du zum Beispiel, wenn du schon als Kind auf die Geschwister aufgepasst oder die Eltern getröstet hast."},
+7:{al:["Du hast schon viele Kurse gemacht und fühlst dich trotzdem nicht bereit.","Du brauchst Zeit allein, um wieder du selbst zu sein.","Du vertraust anderen erst, wenn sie es sich verdient haben."],us:"Nimm ein Thema, über das du viel weißt, und erklär es diese Woche in einem kurzen Beitrag oder einer Sprachnachricht. Nur ein Gedanke, nicht alles auf einmal.",ua:"Biete einer Kollegin an, ihr etwas zu erklären, das du gut kannst. So merkst du selbst, wie viel du schon weißt.",fx:"Das merkst du zum Beispiel, wenn bei euch über manche Dinge einfach nie geredet wurde."},
+8:{al:["Ein freier Tag ohne Ergebnis fühlt sich für dich verloren an.","Du bist selten zufrieden, auch wenn andere dich loben.","An einem schlechten Tag zweifelst du gleich an dir als ganzem Menschen."],us:"Schreib am Ende jeder Woche drei Dinge auf, die du geschafft hast. Und eine Sache, die du dir dafür gönnst.",ua:"Bereite dein nächstes Gehaltsgespräch vor und schreib auf, was du dieses Jahr erreicht hast. Mit Zahlen, wenn es geht.",fx:"Das merkst du zum Beispiel, wenn du ein komisches Gefühl hast, sobald du Geld ausgibst oder gut verdienst."},
+9:{al:["Du fühlst mit allen mit, auch mit Fremden in den Nachrichten.","Geld verlangen fühlt sich für dich irgendwie falsch an.","Du hängst noch an Dingen oder Menschen, die eigentlich schon vorbei sind."],us:"Schreib auf, wofür du dein Geld verwenden würdest, wenn du mehr verdienst. Wenn du weißt, wofür, fällt dir das Verlangen leichter.",ua:"Bring diese Woche eine Sache zum Abschluss, die schon lange offen ist. Ein Gespräch, ein Stapel Ablage, eine Entscheidung.",fx:"Das merkst du zum Beispiel, wenn es in deiner Familie Abschiede gab, über die nie richtig gesprochen wurde."}
+};
+const MS={11:"Hier steckt eine Meisterzahl 11 dahinter. Eine 2 mit besonders viel Feingefühl und Intuition. Du spürst mehr als andere und wirkst auf Menschen, einfach weil du bist, wie du bist. Achte gut auf deine Kraft und plane Ruhezeiten fix ein.",22:"Hier steckt eine Meisterzahl 22 dahinter. Eine 4 mit großer Vision. Du kannst etwas aufbauen, das vielen Menschen dient. Der Anspruch ist hoch, also geh Schritt für Schritt."};
+const Y27={1:["Neubeginn","Ein neuer Neunjahreszyklus startet. Was du jetzt anfängst, wächst die nächsten Jahre mit dir."],2:["Geduld und Miteinander","Gesät ist schon, jetzt braucht es Zeit. Dein Bauchgefühl ist heuer besonders fein."],3:["Ausdruck und Sichtbarkeit","Was gewachsen ist, will gesehen werden. Zeig dich."],4:["Fundament und Struktur","Jetzt wird gebaut, was hält. Kleine Schritte jeden Tag."],5:["Veränderung und Freiheit","Es kommt Wind auf. Lass Luft im Kalender für Neues."],6:["Herz und Verantwortung","Familie, Zuhause und deine Herzensmenschen rücken nach vorne."],7:["Rückzug und Tiefe","Dein Zyklus holt Luft. Zeit zum Lernen und Nachspüren."],8:["Ernte und Fülle","Was du die letzten Jahre angelegt hast, kommt jetzt zurück."],9:["Abschluss und Loslassen","Aufräumen und Kapitel zumachen, damit 2028 frisch starten kann."]};
+const YEAR_URL="https://innervision-kerstin.github.io/innervision/dein-jahr-2027/";
+const MON=["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const $=i=>document.getElementById(i);
+const tag=$("tag"),mon=$("monat"),jahr=$("jahr");
+tag.innerHTML='<option value="">Tag</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}.</option>`).join('');
+mon.innerHTML='<option value="">Monat</option>'+MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+
+const dig=s=>String(s).split('').map(Number);
+function red(ds){let v=ds.reduce((a,b)=>a+b,0),m=(v===11||v===22)?v:0;while(v>9){v=dig(v).reduce((a,b)=>a+b,0);if(v===11||v===22)m=v}return{v,m}}
+const pad=n=>String(n).padStart(2,'0');
+
+const PTS=[-90,-18,54,126,198].map(a=>a*Math.PI/180);
+function star(svg,vals,big){
+ const c=200,R=150,r=big?34:30,xy=PTS.map(a=>[c+R*Math.cos(a),c+R*Math.sin(a)]);
+ let s='';
+ for(let i=0;i<5;i++){const [x1,y1]=xy[i],[x2,y2]=xy[(i+2)%5];s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e8b33a" stroke-width="3"/>`}
+ const lab=["Wer du bist","Geld","2027","Lebensweg","Familie"];
+ xy.forEach(([x,y],i)=>{
+  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${big?'#fff':'#24493a'}" stroke="#e8b33a" stroke-width="3"/>`;
+  s+=`<text x="${x}" y="${y+12}" text-anchor="middle" font-size="${big?36:30}" fill="${big?'#2f5d46':'#e8b33a'}" style="font-family:'DM Serif Display',serif">${vals?vals[i]:'?'}</text>`;
+  if(big){const ly=i===0?y+r+22:i>2?y+r+22:y+r+22;s+=`<text x="${x}" y="${ly}" text-anchor="middle" font-size="22" class="lt" style="font-family:Caveat,cursive;font-weight:600">${lab[i]}</text>`}
+ });
+ svg.innerHTML=s;
+}
+star($("hstar"),null,false);
+
+let last='';
+function card(label,num,m,title,body){
+ return `<div class="card"><div class="ch"><div class="ring">${num}${m?'<small style="font-size:18px">/'+m+'</small>':''}</div><div><div class="lab">${label}</div><h3>${title}</h3></div></div>${body}${m?`<div class="master">${MS[m]}</div>`:''}</div>`;
+}
+function full(x,k){
+ const e=EX[k];
+ return `<h4>Deine Talente</h4><div class="chips">${x.t.map(t=>`<span>${t}</span>`).join('')}</div>
+ <h4>Woran du das im Alltag merkst</h4><ul class="al">${e.al.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <h4>Da tappst du gern hinein</h4><p>${x.fa}</p>
+ <h4>Wenn du selbstständig bist</h4><p>${x.s}</p>
+ <h4>Wenn du angestellt bist</h4><p>${x.a}</p>
+ <div class="try"><b>Probier das diese Woche</b><div class="tg"><div><span>Selbstständig</span>${e.us}</div><div><span>Angestellt</span>${e.ua}</div></div></div>
+ <p class="quote">${x.z}</p>
+ <div class="week"><b>Deine Frage für diese Woche</b>${x.q}</div>`;
+}
+function show(d,mo,y){
+ const T=red(dig(pad(d))),M=red(dig(pad(mo))),J=red(dig(y)),L=red([...dig(pad(d)),...dig(pad(mo)),...dig(y)]),Z=red([...dig(pad(d)),...dig(pad(mo)),2,0,2,7]);
+ const p=P[T.v],f=P[M.v],g=P[J.v],l=P[L.v];
+ const vals=[T.v,J.v,Z.v,L.v,M.v];
+ const formel=`Dein Geld kommt über ${g.via}. Und es fließt leichter, wenn ${p.flow}.`;
+ last=`Mein Zahlenstern zum ${pad(d)}.${pad(mo)}.${y}. Wer ich bin ${T.v}, Familie ${M.v}, Geld und Beruf ${J.v}, Lebensweg ${L.v}, Jahr 2027 ${Z.v}. ${formel}`;
+ const same=J.v===T.v;
+ $("out").innerHTML=`
+ <div class="head"><div class="hand">Das bist du in Zahlen</div><h2>Dein Zahlenstern</h2><div class="date">${pad(d)}.${pad(mo)}.${y}</div></div>
+ <svg class="rstar" id="rstar" viewBox="-10 0 420 420" role="img" aria-label="Dein Zahlenstern mit fünf Zahlen"></svg>
+ <div class="formula"><div class="hand">Dein Geldsatz</div><p>${formel}</p></div>
+ <h2 class="sec">Wer du bist</h2>
+ ${card("Persönlichkeit · aus deinem Tag",T.v,T.m,p.n,`<p>${p.wer}</p>`+full(p,T.v))}
+ <h2 class="sec">Was du aus deiner Familie mitbringst</h2>
+ ${card("Familienthema · aus deinem Monat",M.v,M.m,f.n,`<p>${f.fam}</p><p class="felder">${EX[M.v].fx}</p>${M.v===T.v?'<p class="note">Diese Zahl hast du zweimal im Stern. Das verstärkt sie. Talente, Fallen und Tipps dazu findest du weiter oben.</p>':''}`)}
+ <h2 class="sec">Wie Geld zu dir kommt</h2>
+ ${card("Geld und Beruf · aus deinem Jahr",J.v,J.m,g.n,`<p>${g.geld}</p><p class="felder"><b>Passt gut zu dir</b> ${g.fe}</p>`+(same?'<p class="note">Diese Zahl kennst du schon aus deiner Persönlichkeit. Talente, Fallen und Tipps dazu findest du weiter oben.</p>':full(g,J.v)))}
+ <h2 class="sec">Dein Weg und dein Jahr</h2>
+ <p class="note" style="text-align:center;max-width:36em;margin:-6px auto 16px">Diese zwei Spitzen sind meine eigene Ergänzung zum klassischen Pentagramm.</p>
+ <div class="duo">
+  ${card("Lebensweg · alle Ziffern",L.v,L.m,l.n,`<p>${l.w}</p>`)}
+  ${card("Dein Jahr 2027",Z.v,Z.m,Y27[Z.v][0],`<p class="year">${Y27[Z.v][1]} <a href="${YEAR_URL}">Mehr zu deinem Jahr 2027</a></p>`)}
+ </div>
+ <div class="acts"><button class="btn main" id="again" type="button">Für einen lieben Menschen rechnen</button><button class="btn" id="copy" type="button">Ergebnis kopieren</button><span class="ok" id="ok"></span></div>`;
+ star($("rstar"),vals,true);
+ $("res").classList.add("on");
+ $("res").scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const d=+tag.value,mo=+mon.value,y=jahr.value.trim();
+ if(!d||!mo||!/^\d{4}$/.test(y)){$("err").textContent="Bitte gib Tag, Monat und das Jahr mit vier Ziffern ein.";return}
+ const dt=new Date(+y,mo-1,d);
+ if(dt.getMonth()!==mo-1){$("err").textContent=`Den ${d}. ${MON[mo-1]} ${y} gibt es nicht. Schau bitte noch einmal.`;return}
+ if(+y<1900||dt>new Date()){$("err").textContent="Dieses Jahr passt nicht. Schau bitte noch einmal.";return}
+ $("err").textContent="";show(d,mo,y);
+});
+$("out").addEventListener("click",async e=>{
+ if(e.target.id==="again"){tag.value="";mon.value="";jahr.value="";$("res").classList.remove("on");window.scrollTo({top:0});tag.focus()}
+ if(e.target.id==="copy"){try{await navigator.clipboard.writeText(last);$("ok").textContent="Kopiert"}catch(_){$("ok").textContent="Kopieren ging leider nicht"}}
+});
+}
+</script>
+<style>.lt{fill:var(--hi)}</style>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
