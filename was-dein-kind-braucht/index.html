@@ -1728,8 +1728,8 @@ function heftBauen(c,info){
  const energie=/Generator/.test(c.type), sl=SLAF[MODE][energie?'E':'N'];
  const typname=K&&TYP_KIND[c.type]?TYP_KIND[c.type].n+', ein '+c.type:c.type;
  const FS=t=>F(t).split('{typ}').join(esc(typname));
- const fuss='<div class="sfuss">Was '+n+' braucht · InnerVision · Kerstin Püringer · innervision.at</div>';
- const titel='Was '+n+' braucht';
+ const fuss='<div class="sfuss">'+(K?'Was '+n+' braucht':'Was du brauchst')+' · InnerVision · Kerstin Püringer · innervision.at</div>';
+ const titel=K?'Was '+n+' braucht':'Was du brauchst';
  const kopf=nr=>'<section class="seite"><div class="rahmen"></div><div class="skopf"><h3>'+titel+'</h3><span>Seite '+nr+' von '+gesamt+'</span></div>';
  const GR=['#7FAF6A','#E9F3E3','#4F7A3E'], OR=['#F2A65A','#FDEBD8','#A8601C'];
  const T=K?{uh:n+' ist ein '+un, eh:n+' ist ein '+en, fk:'Für dich, '+n, el:'Für Mama und Papa', side:'Bei '+n+' ist es die ', gut:'Was '+n+' guttut', statt:'Statt Theater', weg:'Was eher Theater macht', elab:'So isst '+n+' am liebsten',
@@ -1744,7 +1744,7 @@ function heftBauen(c,info){
    b2h:'Für dein Umfeld', b2:'Zeig diese Seite auch den Menschen, mit denen du lebst und arbeitest. Dann musst du nicht jedes Mal erklären, warum du etwas so brauchst.'};
  let h='<section class="seite deck'+(K?' kind':'')+'"><div class="rahmen"></div>'+(K?motiv():'<img class="logo" src="'+LOGO.full+'" alt="InnerVision">')
   +(K?'<div class="ueber">Was dein Kind braucht</div>':'')+'<h1>'+titel+'</h1>'
-  +'<div class="unter">Umgebung und Essen, einfach erklärt</div>'
+  +'<div class="unter">Umgebung, Essen, Schlaf und Lernen, einfach erklärt</div>'
   +'<div class="daten">'+esc(info.datum)+', '+esc(info.zeit)+' Uhr, '+esc(info.ort)+'</div>'
   +'<div class="marken"><span class="marke">'+u.sym+' '+un+'</span><span class="marke">'+e.sym+' '+en+'</span><span class="marke">🌙 '+sl.chip+'</span><span class="marke">'+sup[0]+' '+le.chip+'</span></div>'
   +(K?'<div class="lesen"><p class="kindgruss">Hallo '+(ga?ga+' ':'')+n+', in diesem Heft steht, was dir guttut.</p><h2>Liebe Mama, lieber Papa</h2>'
