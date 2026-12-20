@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dein Jahr 2027</title>
+<meta name="claude:search" content="Ein Numerologie Rechner für das persönliche Jahr 2027. Man wählt Geburtstag und Geburtsmonat und bekommt seine Jahreszahl von 1 bis 9 samt Rechenweg, Jahreszeit im Neunjahreszyklus, Themen für Job, Geld und Liebe und eine Jahresfrage. Moosgrüne Gestaltung mit einem Jahresrad aus neun Feldern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#1b2820,#e8efe9);--soft:light-dark(#5a6b60,#a9b8ad);--moss:#2f5d46;--moss2:light-dark(#eef4f0,#18251d);--gold:#e8b33a;--card:light-dark(#ffffff,#16211a);--line:light-dark(#dfe8e2,#2a3a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--moss);color:#fff;padding:44px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,54px)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#dce9e1;max-width:34em}
+.brand{font-weight:800;color:#cfe0d6;margin-bottom:18px}
+.form{background:#fff;color:#1b2820;border-radius:22px;padding:24px;margin-top:22px;max-width:460px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+select{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:12px;border:2px solid #cfdcd4;background:#fff;color:#1b2820;min-height:48px}
+select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{margin-top:16px;width:100%;font:inherit;font-weight:800;font-size:17px;background:var(--gold);color:#1b2820;border:0;border-radius:999px;padding:14px;min-height:50px;cursor:pointer}
+.err{color:#b3261e;font-size:15px;margin:10px 0 0;min-height:1em}
+.wheel{width:100%;max-width:440px;justify-self:center}
+.wheel text{font-family:"DM Serif Display",serif}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.wheel{max-width:320px;order:-1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <div class="brand">InnerVision · Kerstin Püringer</div>
+   <h1>Was hält <span>2027</span> für dich bereit?</h1>
+   <p>Gib deinen Geburtstag und deinen Geburtsmonat ein und du siehst in ein paar Sekunden, welches persönliche Jahr auf dich wartet. Dein Geburtsjahr brauchst du dafür nicht.</p>
+   <form class="form" id="f">
+    <div class="row">
+     <div><label for="tag">Tag</label><select id="tag"></select></div>
+     <div><label for="monat">Monat</label><select id="monat"></select></div>
+    </div>
+    <button class="go" type="submit">Mein Jahr 2027 zeigen</button>
+    <p class="err" id="err" role="alert"></p>
+   </form>
+  </div>
+  <svg class="wheel" id="wheel" viewBox="0 0 400 400" role="img" aria-label="Jahresrad mit den neun persönlichen Jahren"></svg>
+ </div>
+</header>
+
+<style>
+.res{padding:48px 0;display:none}
+.res.on{display:block}
+.top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.num{width:120px;height:120px;border-radius:50%;background:var(--moss);color:var(--gold);display:grid;place-items:center;font:64px/1 "DM Serif Display",serif;flex:none}
+.top h2{font-size:clamp(32px,5vw,48px)}
+.sub{color:var(--soft);font-style:italic;margin:4px 0 0}
+.calc{margin:22px 0 0;background:var(--moss2);border-radius:14px;padding:14px 18px;font-size:18px;overflow-wrap:anywhere}
+.calc b{background:var(--gold);color:#1b2820;border-radius:8px;padding:0 8px}
+.season{display:inline-block;margin-top:12px;font-weight:800;color:var(--moss)}
+:root[data-theme=dark] .season{color:#8fc7a7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .season{color:#8fc7a7}}
+.intro{font-size:19px;max-width:40em;margin:22px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.box{background:var(--moss2);border-radius:18px;padding:20px}
+.box h3{font-size:22px;margin-bottom:6px}
+.trap{border-left:4px solid var(--gold);padding:4px 0 4px 18px;margin:24px 0}
+.trap h3{font-size:22px}
+.q{background:var(--moss);color:#fff;border-radius:20px;padding:24px;margin-top:8px}
+.q small{color:var(--gold);font-weight:800;font-size:15px}
+.q p{font:clamp(22px,3.4vw,30px)/1.25 "DM Serif Display",serif;margin:6px 0 0}
+.master{border:2px solid var(--gold);border-radius:18px;padding:20px;margin-top:20px}
+.master h3{font-size:24px;margin-bottom:6px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{font:inherit;font-weight:800;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;border:2px solid var(--moss);background:transparent;color:var(--ink)}
+.btn.main{background:var(--moss);color:#fff}
+.ok{color:var(--soft);font-size:15px;align-self:center}
+</style>
+<section class="res" id="res" aria-live="polite">
+ <div class="wrap" id="out"></div>
+</section>
+
+<style>
+.info{background:var(--moss2);padding:48px 0}
+.info h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.info p{max-width:42em}
+.seas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:20px 0}
+.seas div{background:var(--card);border-radius:16px;padding:18px}
+.seas b{display:block;font:24px "DM Serif Display",serif}
+.note{color:var(--soft);font-size:15px}
+</style>
+<section class="info">
+ <div class="wrap">
+  <h2>2027 ist ein besonderes Jahr</h2>
+  <p>Zählst du die Ziffern von 2027 zusammen, kommt 2+0+2+7 = 11 heraus. Die 11 ist eine Meisterzahl und steht für Bauchgefühl, Feingefühl und Miteinander. Viele werden heuer spüren, dass sie nicht mehr gegen sich selbst leben wollen. Wie du persönlich dieses Jahr erlebst, zeigt dir deine eigene Jahreszahl.</p>
+  <div class="seas">
+   <div><b>1 bis 3</b>Frühling. Säen, keimen lassen, zeigen.</div>
+   <div><b>4 bis 6</b>Sommer. Bauen, bewegen, pflegen.</div>
+   <div><b>7 bis 9</b>Herbst und Winter. Nach innen gehen, ernten, loslassen.</div>
+  </div>
+  <p>Kein Jahr ist besser als ein anderes. Wer weiß, in welcher Jahreszeit sie gerade steht, hört auf, sich im Winter über fehlende Erdbeeren zu ärgern.</p>
+  <p class="note">Numerologie ist ein Werkzeug, um dich selbst besser zu verstehen. Sie nimmt dir keine Entscheidung ab. Ich rechne mit dem Kalenderjahr, also ab 1. Jänner.</p>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--moss);color:#fff;padding:44px 0}
+.foot h2{font-size:clamp(28px,4vw,40px)}
+.foot p{color:#dce9e1;max-width:40em}
+.foot a{color:var(--gold);font-weight:800}
+</style>
+<footer class="foot">
+ <div class="wrap">
+  <h2>Hallo du Liebe, ich bin Kerstin</h2>
+  <p>Mentaltrainerin, Human Design Mentorin und Bewusstseinstrainerin für Frequenzen aus dem Weinviertel. Deine Jahreszahl zeigt dir die Jahreszeit. Wie du sie mit deiner Energie gut lebst, schauen wir uns gern gemeinsam an.</p>
+  <p><a href="https://innervision.at">innervision.at</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const Y=[2,0,2,7];
+const D={
+1:{t:"Neubeginn",s:"Das Jahr der ersten Schritte",i:"2027 fängt bei dir etwas Neues an. Was du jetzt anpackst, begleitet dich die nächsten neun Jahre. Du hast Schwung und willst los.",d:"Das Ding, das du schon ewig im Kopf hast, darf jetzt starten. Und du musst vorher nicht alle fragen, ob das okay ist.",g:"Ein gutes Jahr für was Eigenes, einen neuen Job oder ein neues Angebot. Es muss nicht perfekt sein, es muss nur anfangen.",l:"Du brauchst mehr Platz für dich. Und es tauchen Menschen auf, die zu der Frau passen, die du gerade wirst.",f:"Warten, bis alles passt. Oder alles allein machen wollen, weil sich Hilfe annehmen komisch anfühlt.",q:"Womit würde ich anfangen, wenn mir egal wäre, was die anderen denken?"},
+2:{t:"Geduld und Miteinander",s:"Das Jahr der leisen Schritte",i:"Nach dem Start kommt die Wartezeit. Gesät ist schon, jetzt braucht es Zeit. Weil 2027 selbst eine 11 ist und die 11 zur 2 wird, spürst du die Energie des Jahres doppelt.",d:"Zuhören, Menschen pflegen, gemeinsam statt allein. Dein Bauchgefühl ist heuer richtig fein, hör drauf.",g:"Mit anderen geht heuer mehr als allein. Geld kommt über Menschen, über Empfehlungen und gute Zusammenarbeit.",l:"Ein Jahr fürs Herz. Was schon da ist, wird tiefer. Wer allein ist, zieht eher Menschen an, die bleiben wollen.",f:"Ungeduld. Und dich kleiner machen, damit ja keiner böse ist.",q:"Wo darf ich mich zurücklehnen und es wachsen lassen?"},
+3:{t:"Ausdruck und Sichtbarkeit",s:"Das Jahr, in dem du dich zeigst",i:"Leicht, bunt, verspielt. Was in den letzten zwei Jahren gewachsen ist, will jetzt raus und gesehen werden.",d:"Zeig dich. Schreib, red, poste, lach. Freude ist heuer kein Luxus, sie ist dein Antrieb.",g:"Sichtbarkeit bringt Geld. Gut für alles mit Kreativität, Social Media und Bühne. Nur geht das Geld heuer auch leicht wieder raus.",l:"Viel Kontakt, viel Lachen, neue Leute. Schau nur, dass es nicht beim Smalltalk bleibt.",f:"Zwanzig Ideen und keine fertig. Und die Stimme im Kopf, die fragt, wen das schon interessiert.",q:"Was will ich endlich zeigen?"},
+4:{t:"Fundament und Struktur",s:"Das Jahr zum Bauen",i:"Ärmel hoch. Jetzt wird gebaut, was hält. Stabil, verlässlich, auf Dauer.",d:"Routinen, Ordnung, Finanzen, Körper und Zuhause. Kleine Schritte jeden Tag statt großer Sprünge.",g:"Kein Jahr für schnelles Geld, dafür für Geld, das bleibt. Was du heuer an Abläufen aufsetzt, trägt dich später.",l:"Gemeinsame Pläne werden fix. Zusammenziehen, umbauen, sich festlegen.",f:"Alles fühlt sich nur noch nach Arbeit an und die Leichtigkeit bleibt auf der Strecke.",q:"Was brauche ich, damit mein Alltag mich trägt statt auslaugt?"},
+5:{t:"Veränderung und Freiheit",s:"Das Jahr in Bewegung",i:"Halbzeit im Zyklus und es kommt Wind auf. Unruhig, neugierig, voller Überraschungen. Stillstand hält die 5 nicht aus.",d:"Reisen, umziehen, Neues ausprobieren, alte Gewohnheiten über Bord werfen. Lass bewusst Luft im Kalender.",g:"Wer beweglich bleibt, wird belohnt. Gut für Jobwechsel, Verkauf und neue Wege. Die Einnahmen können schwanken, leg dir was auf die Seite.",l:"Was zu eng ist, hält nicht. Gute Beziehungen bekommen frischen Schwung.",f:"Davonlaufen statt frei sein. Alles hinschmeißen, nur weil es gerade unbequem ist.",q:"Was würde ich tun, wenn ich mich trauen würde, es anders zu machen?"},
+6:{t:"Herz und Verantwortung",s:"Das Jahr fürs Zuhause",i:"Warm, fürsorglich, harmonisch. Familie, Zuhause und die Menschen, die dir wichtig sind, rücken nach vorne.",d:"Mach es dir schön. Räume, Familie, Freundschaften. Kümmer dich um die, die dir am Herzen liegen, und zähl dich selbst dazu.",g:"Stark für alles, wo du Menschen begleitest und mit Herz arbeitest. Ein gutes Jahr, um deine Preise ehrlich anzuschauen.",l:"Verbindlich werden, sich versöhnen, oder ehrlich hinschauen, was nicht mehr passt.",f:"Alle retten wollen und dich selbst ganz hinten anstellen. Kenn ich gut.",q:"Wie bin ich für andere da, ohne mich dabei zu vergessen?"},
+7:{t:"Rückzug und Tiefe",s:"Das Jahr nach innen",i:"Still, nachdenklich, spirituell. Dein Zyklus holt Luft. Die 7 will nicht nur wissen, sie will verstehen.",d:"Lernen, lesen, Natur, Zeit allein. Die großen Fragen stellen. Wer bin ich und was will ich wirklich?",g:"Eher ein ruhiges Geldjahr, gewachsen wird innen. Perfekt, um dein Wissen in ein Angebot zu packen.",l:"Weniger Leute, mehr Tiefe. Die Menschen um dich dürfen wissen, dass du gerade mehr Ruhe brauchst.",f:"Grübeln und dich einigeln. Oder noch eine Ausbildung machen, statt endlich zu zeigen, was du kannst.",q:"Was spüre ich schon lange und trau mich nicht, es ernst zu nehmen?"},
+8:{t:"Ernte und Fülle",s:"Das Jahr der Ernte",i:"Kraftvoll und klar. Was du in den letzten sieben Jahren angelegt hast, kommt jetzt zurück.",d:"Groß denken, Verantwortung nehmen, vorangehen. Lob annehmen, ohne gleich abzuwinken.",g:"Dein Geldjahr. Preise rauf, gut verhandeln, investieren. Ehrlicherweise zeigt sich aber auch, wo du vorher gespart hast.",l:"Wer begegnet dir auf Augenhöhe und wer nicht? Das wird heuer deutlich.",f:"Nur noch Arbeit und Kontostand. Oder das Gegenteil, die Angst davor, dass es wirklich klappt.",q:"Was darf ich mir 2027 einfach gönnen?"},
+9:{t:"Abschluss und Loslassen",s:"Das Jahr zum Aufräumen",i:"Dein Zyklus geht zu Ende. Weise, mitfühlend, abschließend. Die 9 räumt auf, damit 2028 wirklich frisch starten kann.",d:"Ausmisten, Kapitel zumachen, verzeihen, Danke sagen. Was nicht mitkommen soll, darf gehen.",g:"Fertig machen statt neu anfangen. Angebote, Kundinnen und Jobs loslassen, die nicht mehr passen. Weitergeben bringt heuer Fluss.",l:"Manche gehen, manche verändern sich. Abschiede machen Platz.",f:"Festhalten, weil die Leere Angst macht. Oder schnell was Neues anfangen, nur damit das Loch zu ist.",q:"Was darf ich zurücklassen, damit 2028 Platz hat?"}
+};
+const M={
+11:{t:"Du hast ein Meisterjahr 11",x:"Eine 2 mit Turbo. Dein Bauchgefühl ist messerscharf, Zufälle häufen sich und du wirkst auf andere, einfach weil du bist, wie du bist. Weil 2027 selbst eine 11 ist, schwingst du doppelt mit. Pass gut auf dich auf, die 11 macht dünnhäutig. Plane Pausen fix ein und schütz dein Nervensystem."},
+22:{t:"Du hast ein Meisterjahr 22",x:"Eine 4 in groß. Die 22 baut nicht nur für sich, sie baut für viele. Große Projekte, ein Lebenswerk, etwas, das bleibt. Der Druck ist hoch. Wer sich heuer klein hält, fühlt sich schnell wie eingesperrt."}
+};
+const SEA=n=>n<=3?"Frühling":n<=6?"Sommer":"Herbst und Winter";
+const COL=n=>n<=3?"#9cc9a4":n<=6?"#e8b33a":"#8ea7b8";
+const MON=["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const MAX=[31,29,31,30,31,30,31,31,30,31,30,31];
+const $=id=>document.getElementById(id);
+const tag=$("tag"),mon=$("monat");
+tag.innerHTML='<option value="">Tag</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}.</option>`).join('');
+mon.innerHTML='<option value="">Monat</option>'+MON.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+
+function wheel(hi){
+ const cx=200,cy=200,r=170,ri=78;let s='';
+ for(let k=0;k<9;k++){
+  const a0=(k*40-110)*Math.PI/180,a1=((k+1)*40-110)*Math.PI/180,am=(a0+a1)/2,n=k+1,on=n===hi;
+  const p=(a,R)=>[cx+R*Math.cos(a),cy+R*Math.sin(a)];
+  const [x0,y0]=p(a0,r),[x1,y1]=p(a1,r),[x2,y2]=p(a1,ri),[x3,y3]=p(a0,ri),[tx,ty]=p(am,(r+ri)/2);
+  s+=`<path d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 0 0 ${x3} ${y3}Z" fill="${COL(n)}" opacity="${hi&&!on?.35:1}" stroke="#2f5d46" stroke-width="3"/>`;
+  s+=`<text x="${tx}" y="${ty+12}" text-anchor="middle" font-size="${on?40:32}" fill="#1b2820">${n}</text>`;
+ }
+ s+=`<circle cx="200" cy="200" r="${ri-8}" fill="#24493a"/><text x="200" y="${hi?212:215}" text-anchor="middle" font-size="${hi?46:40}" fill="#e8b33a">${hi||2027}</text>`;
+ if(hi)s+=`<text x="200" y="240" text-anchor="middle" font-size="15" fill="#dce9e1" style="font-family:'Nunito Sans',sans-serif">${SEA(hi)}</text>`;
+ $("wheel").innerHTML=s;
+}
+wheel(0);
+
+const digits=n=>String(n).split('').map(Number);
+function calc(d,m){
+ const ds=[...(d<10?[0,d]:digits(d)),...(m<10?[0,m]:digits(m)),...Y];
+ let sum=ds.reduce((a,b)=>a+b,0),steps=[ds.join('+')+' = '+sum],master=0,v=sum;
+ if(v===11||v===22)master=v;
+ while(v>9){const nd=digits(v);v=nd.reduce((a,b)=>a+b,0);steps.push(nd.join('+')+' = '+v);if(v===11||v===22)master=v}
+ return{n:v,master,steps};
+}
+
+let last='';
+function show(d,m){
+ const r=calc(d,m),x=D[r.n],mm=r.master?M[r.master]:null;
+ const steps=r.steps.map((s,i)=>i===r.steps.length-1?s.replace(/= (\d+)$/,'= <b>$1</b>'):s).join(' → ');
+ last=`Mein persönliches Jahr 2027 ist die ${r.n}${r.master?' (Meisterjahr '+r.master+')':''}, ${x.t}. Meine Jahresfrage ist ${x.q}`;
+ $("out").innerHTML=`
+ <div class="top"><div class="num">${r.n}</div><div><h2>${x.t}</h2><p class="sub">${x.s}</p><span class="season">Deine Jahreszeit ist ${SEA(r.n)}</span></div></div>
+ <div class="calc">${d}.${m}. → ${steps}</div>
+ ${mm?`<div class="master"><h3>${mm.t}</h3><p>${mm.x}</p></div>`:''}
+ <p class="intro">${x.i}</p>
+ <div class="grid">
+  <div class="box"><h3>Das steht 2027 an</h3><p>${x.d}</p></div>
+  <div class="box"><h3>Job und Geld</h3><p>${x.g}</p></div>
+  <div class="box"><h3>Liebe und Menschen</h3><p>${x.l}</p></div>
+ </div>
+ <div class="trap"><h3>Da darfst du aufpassen</h3><p>${x.f}</p></div>
+ <div class="q"><small>Deine Jahresfrage</small><p>${x.q}</p></div>
+ <p>Schreib dir deine Frage dort hin, wo du sie jeden Tag siehst. Am Spiegel, am Kühlschrank, im Handy.</p>
+ <div class="acts"><button class="btn main" id="again" type="button">Für einen lieben Menschen rechnen</button><button class="btn" id="copy" type="button">Ergebnis kopieren</button><span class="ok" id="ok"></span></div>`;
+ wheel(r.n);
+ $("res").classList.add("on");
+ $("res").scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+
+$("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const d=+tag.value,m=+mon.value;
+ if(!d||!m){$("err").textContent="Bitte wähl Tag und Monat aus.";return}
+ if(d>MAX[m-1]){$("err").textContent=`Den ${d}. ${MON[m-1]} gibt es nicht. Schau bitte noch einmal.`;return}
+ $("err").textContent="";show(d,m);
+});
+$("out").addEventListener("click",async e=>{
+ if(e.target.id==="again"){tag.value="";mon.value="";$("res").classList.remove("on");wheel(0);window.scrollTo({top:0});tag.focus()}
+ if(e.target.id==="copy"){try{await navigator.clipboard.writeText(last);$("ok").textContent="Kopiert"}catch(_){$("ok").textContent="Kopieren ging leider nicht"}}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
