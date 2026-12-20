@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wo du aufblühst · InnerVision</title>
+<title>Wo du auftankst · InnerVision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -151,8 +151,8 @@ details.alle summary{cursor:pointer;font-weight:700;color:var(--salbeid)}
  <div class="kopf">
   <img src="" id="logo" alt="InnerVision">
   <div class="marke">Inner<b>Vision</b></div>
-  <h1 id="titel">Wo dein Kind aufblüht</h1>
-  <p id="intro">Die Umgebung, in der sich dein Kind am wohlsten fühlt, nach Human Design und einfach erklärt.</p>
+  <h1 id="titel">Wo dein Kind auftankt</h1>
+  <p id="intro">Der Platz zum Ankommen für dein Kind. Die Umgebung, in der es sich am wohlsten fühlt, nach Human Design und einfach erklärt.</p>
  </div>
  <div class="card noprint" id="formular">
   <div class="form">
@@ -169,7 +169,7 @@ details.alle summary{cursor:pointer;font-weight:700;color:var(--salbeid)}
  <div id="ergebnis"></div>
  <div class="card info noprint" id="info">
   <div class="kicker">Über diesen Rechner</div>
-  <h3 style="margin-top:0">Wo du aufblühst</h3>
+  <h3 style="margin-top:0">Wo du auftankst</h3>
   <p class="von">von Kerstin Püringer · InnerVision</p>
   <p>Manche Kinder blühen am Spielplatz auf, andere brauchen ihre Höhle aus Decken. Manche Erwachsene schaffen im Kaffeehaus mehr als im Büro, andere brauchen eine Tür, die sie zumachen können. Das ist keine Laune, sondern so angelegt. Dieser Rechner zeigt dir, welche Umgebung dir oder deinem Kind guttut.</p>
   <h3>Was drinsteckt</h3>
@@ -179,7 +179,7 @@ details.alle summary{cursor:pointer;font-weight:700;color:var(--salbeid)}
   <p>Ich bin Kerstin, diplomierte Kinesiologin, Mentaltrainerin und Human Design Mentorin aus Niederösterreich. Ich begleite Menschen, die spüren, dass etwas nicht mehr passt, damit sie nicht so viele Umwege machen müssen wie ich. Mein Leitsatz ist einfach, damit die Selbstliebe bleibt.</p>
   <div class="links"><a class="h" href="https://www.innervision.at" target="_blank" rel="noopener">Mehr über InnerVision</a><a href="https://www.instagram.com/innervision_kerstinpueringer/" target="_blank" rel="noopener">Instagram</a><a href="mailto:office@innervision.at">E-Mail an mich</a></div>
  </div>
- <p class="fuss">Wo du aufblühst · InnerVision · Kerstin Püringer · innervision.at</p>
+ <p class="fuss">Wo du auftankst · InnerVision · Kerstin Püringer · innervision.at</p>
 </div>
 <div class="modal" id="modal"><div class="card">
  <div style="text-align:center"><span class="etikett">Kurz prüfen</span><h3 class="t" style="margin-top:12px">Passt alles?</h3><p class="unter">Schon ein paar Minuten bei der Geburtszeit können das Ergebnis verändern. Vergleich die Angaben am besten mit der Geburtsurkunde.</p></div>
@@ -829,9 +829,9 @@ $('logo').src=LOGO.markR||LOGO.full;
 let MODE=new URLSearchParams(location.search).get('fuer')==='mich'?'erw':'kind', gewaehlt=null, letzt=null;
 function modus(m){MODE=m;document.querySelectorAll('.wahl button').forEach(b=>b.classList.toggle('an',b.dataset.m===m));
  $('namelab').textContent=m==='erw'?'Dein Vorname':'Vorname des Kindes'; $('name').placeholder=m==='erw'?'zum Beispiel Kerstin':'zum Beispiel Mia';
- $('titel').textContent=m==='erw'?'Wo du aufblühst':'Wo dein Kind aufblüht';
- $('intro').textContent=m==='erw'?'Die Umgebung, in der du am meisten bei dir bist, nach Human Design und einfach erklärt.':'Die Umgebung, in der sich dein Kind am wohlsten fühlt, nach Human Design und einfach erklärt.';
- document.title=(m==='erw'?'Wo du aufblühst':'Wo dein Kind aufblüht')+' · InnerVision';
+ $('titel').textContent=m==='erw'?'Wo du auftankst':'Wo dein Kind auftankt';
+ $('intro').textContent=m==='erw'?'Dein Platz zum Ankommen. Die Umgebung, in der du am meisten bei dir bist, nach Human Design und einfach erklärt.':'Der Platz zum Ankommen für dein Kind. Die Umgebung, in der es sich am wohlsten fühlt, nach Human Design und einfach erklärt.';
+ document.title=(m==='erw'?'Wo du auftankst':'Wo dein Kind auftankt')+' · InnerVision';
  if(letzt) zeigen(letzt.c,letzt.info);}
 document.querySelectorAll('.wahl button').forEach(b=>b.addEventListener('click',()=>modus(b.dataset.m)));
 modus(MODE);
@@ -881,7 +881,7 @@ function zeigen(c,info){
  const wer=K?n+' ist ein '+u.n:'Du bist ein '+u.n;
  const dz=new Date(c.birth.design), dzt=new Intl.DateTimeFormat('de-AT',{timeZone:info.tz,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(dz).replace(',',',');
  const BG={1:'#E7EEE4',2:'#FBF1D8',3:'#F6E6E3',4:'#E5EDF3',5:'#E7EEE4',6:'#E5EDF3'}[f];
- const pf=[['Ernährung','Design Sonne',g(D,'Sonne'),'Wie dein Bauch am liebsten isst.'],['Umgebung','Design Mondknoten',kn,'Wo du aufblühst. Darum geht es auf dieser Seite.'],['Motivation','Persönlichkeit Sonne',g(P,'Sonne'),'Was dich innerlich antreibt.'],['Sichtweise','Persönlichkeit Mondknoten',g(P,'Nordknoten'),'Wie du auf die Welt schaust.']];
+ const pf=[['Ernährung','Design Sonne',g(D,'Sonne'),'Wie dein Bauch am liebsten isst.'],['Umgebung','Design Mondknoten',kn,'Wo du auftankst. Darum geht es auf dieser Seite.'],['Motivation','Persönlichkeit Sonne',g(P,'Sonne'),'Was dich innerlich antreibt.'],['Sichtweise','Persönlichkeit Mondknoten',g(P,'Nordknoten'),'Wie du auf die Welt schaust.']];
  const ai={'Rechtswinkliges Kreuz':0,'Juxtaposition-Kreuz':1,'Linkswinkliges Kreuz':2}[c.incarnation_cross.angle]||0, pS=g(P,'Sonne'), kreuz=(LA.THEMES[pS.gate]||[])[ai];
  let h='';
  h+='<div class="card held" style="--hell:'+BG+'"><div class="chips"><span class="chip d">Farbe '+f+'</span><span class="chip r">Ton '+kn.ton+' · '+(seite==='L'?'linke Seite':'rechte Seite')+'</span></div>'
@@ -928,7 +928,7 @@ function zeigen(c,info){
    +tore.map(([l,t,s])=>{const x=LA.TOR[t]||{t:'',d:''};return '<div class="'+s+'"><small>'+l+' · Tor '+t+'</small><b>'+esc(x.t)+'</b>'+esc(x.d)+'</div>';}).join('')+'</div></div>';
  }
  $('ergebnis').innerHTML=h; $('ergebnis').style.display='block';
- document.title=(K?'Die Umgebung von '+info.name:'Wo du aufblühst, '+info.name)+' · InnerVision';
+ document.title=(K?'Die Umgebung von '+info.name:'Wo du auftankst, '+info.name)+' · InnerVision';
 }
 function neu(){letzt=null;$('ergebnis').style.display='none';['name','datum','zeit','ort'].forEach(i=>$(i).value='');gewaehlt=null;window.scrollTo({top:0,behavior:'smooth'});}
 </script>
