@@ -1743,7 +1743,7 @@ function heftBauen(c,info){
    b1h:'Zum Erinnern', b1:'Beobachte dich eine Woche lang. Wann bist du ruhig und zufrieden, und wann fällt dir alles schwer? Oft liegt der Unterschied genau in der Umgebung oder beim Essen.',
    b2h:'Für dein Umfeld', b2:'Zeig diese Seite auch den Menschen, mit denen du lebst und arbeitest. Dann musst du nicht jedes Mal erklären, warum du etwas so brauchst.'};
  let h='<section class="seite deck'+(K?' kind':'')+'"><div class="rahmen"></div>'+(K?motiv():'<img class="logo" src="'+LOGO.full+'" alt="InnerVision">')
-  +'<div class="ueber">'+(K?'Was dein Kind braucht':'Was du brauchst')+'</div><h1>'+titel+'</h1>'
+  +(K?'<div class="ueber">Was dein Kind braucht</div>':'')+'<h1>'+titel+'</h1>'
   +'<div class="unter">Umgebung und Essen, einfach erklärt</div>'
   +'<div class="daten">'+esc(info.datum)+', '+esc(info.zeit)+' Uhr, '+esc(info.ort)+'</div>'
   +'<div class="marken"><span class="marke">'+u.sym+' '+un+'</span><span class="marke">'+e.sym+' '+en+'</span><span class="marke">🌙 '+sl.chip+'</span><span class="marke">'+sup[0]+' '+le.chip+'</span></div>'
