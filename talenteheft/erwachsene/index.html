@@ -138,6 +138,7 @@ body.erw .raster{gap:4mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (max-width:620px){.felder{grid-template-columns:1fr}.panel{margin:10px;padding:16px}}
+.kindgruss{font-weight:700;font-size:1.05em;margin:0 0 .6em}
 </style>
 </head>
 <body>
@@ -1282,6 +1283,20 @@ if(ERW){document.body.classList.add('erw');document.title='Talenteheft für Erwa
  document.querySelector('.panel h1').textContent='Talenteheft für Erwachsene';
  document.querySelector('label[for=name]').textContent='Vorname';
  $('name').placeholder='zum Beispiel Kerstin';}
+/* Anrede nach Vorname, liebe oder lieber */
+const NAMEN_W='anna,maria,sophie,sofia,lena,lea,leonie,laura,julia,hannah,hanna,emma,mia,lina,ella,clara,klara,sarah,sara,lisa,katharina,elena,valentina,johanna,magdalena,theresa,teresa,eva,nina,carina,karina,kerstin,karin,katrin,kathrin,christin,kristin,doris,iris,ingrid,gudrun,sigrid,astrid,ruth,birgit,brigitte,elisabeth,beate,petra,monika,sabine,susanne,andrea,claudia,daniela,manuela,martina,michaela,nicole,sandra,silvia,sylvia,tanja,ursula,ulrike,heidi,gabi,gabriele,renate,christa,christina,christine,carmen,miriam,marion,karoline,caroline,charlotte,isabel,isabell,isabella,jasmin,yasmin,kim,nadine,nathalie,natalie,melanie,stefanie,stephanie,jennifer,jessica,vanessa,verena,viktoria,victoria,barbara,helga,hilde,edith,elfriede,erika,herta,hertha,irmgard,margit,margarete,gertrud,waltraud,rosemarie,annemarie,marlene,helene,ida,frieda,greta,paula,emilia,amelie,marie,luisa,louisa,romy,lotte,zoe,ronja,mila,nora,elif,ayse,fatma,leni,fiona,lara,selina,alina,jana,tina,ines,agnes,beatrix,denise,elke,heike,silke,anke,maike,meike,ilse,lilly,lilli,liv,maja,maya,ivy,joy,yvonne,esther,rahel,rachel,mirjam,sunny,dagmar,annelie,josephine,josefine,emily,ruby,alice,anja,kathi,steffi,conny,uschi,gitti,lilo,rosi,resi,vroni,evi,sissi,susi,gerti,mariella,romana,simone,regina,roswitha,irene,gisela,angelika,jacqueline';
+const NAMEN_M='max,maximilian,paul,leon,lukas,lucas,luca,luka,felix,jonas,elias,noah,ben,finn,fynn,tim,tobias,david,daniel,simon,jakob,jacob,julian,florian,fabian,sebastian,stefan,stephan,michael,thomas,andreas,martin,markus,marcus,christian,christoph,peter,wolfgang,helmut,herbert,gerhard,franz,josef,joseph,johann,johannes,hans,karl,carl,kurt,walter,werner,manfred,günther,guenther,günter,roland,robert,richard,rudolf,alexander,alex,patrick,dominik,philipp,kevin,erwin,alfred,friedrich,fritz,heinz,horst,dieter,jürgen,juergen,uwe,ole,jesse,matthias,mathias,georg,gregor,bernhard,bernd,rainer,reinhard,gerald,harald,oliver,oskar,oscar,emil,anton,theo,theodor,mats,matteo,moritz,niklas,nico,niko,jan,lars,erik,eric,henrik,hendrik,konstantin,valentin,benjamin,samuel,mario,marco,marko,andre,rené,rene,dennis,sven,timo,mika,jona,joshua,elia,kilian,raphael,rafael,adrian,armin,arnold,leopold,ludwig,otto,vincent,viktor,victor,wilhelm,willi,sepp,toni,hannes,flo,basti,chris,flori,lorenz,clemens,klemens,ferdinand,albert,alois,ignaz,engelbert,ernst,erich,hubert,norbert,siegfried,gottfried,leo,liam,aaron,adam,ali,mehmet,mustafa,ahmed,omar,yusuf,can,deniz';
+const ANR_W=new Set(NAMEN_W.split(',')), ANR_M=new Set(NAMEN_M.split(','));
+function anrede(name){
+ const v=String(name||'').trim().split(/[\s\-]+/)[0].toLowerCase();
+ if(!v) return null;
+ if(ANR_W.has(v)) return 'liebe';
+ if(ANR_M.has(v)) return 'lieber';
+ if(/(a|ie|ine|ette|elle|y)$/.test(v)) return 'liebe';
+ if(/e$/.test(v)) return 'liebe';
+ if(/(o|us|er|ard|bert|old|olf|ian|an|en|el|ik|im|ias|is|ex|ax|ix|ul|ob)$/.test(v)) return 'lieber';
+ return null;
+}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('logoklein').src=LOGO.markW||LOGO.full;
 
@@ -1500,12 +1515,12 @@ function heftBauen(c,info){
   +'<div class="daten">'+esc(info.datum)+', '+esc(info.zeit)+' Uhr, '+esc(info.ort)+'</div>'
   +'<div class="marken"><span class="marke">'+(!ERW&&TYP_KIND[c.type]?'Energietyp '+TYP_KIND[c.type].n+' · ':'')+esc(c.type)+'</span><span class="marke">Profil '+esc(c.profile)+'</span><span class="marke">'+tore.length+' Talente</span></div>'
   +(ERW?
-   '<div class="lesen"><h2>Hallo du '+(farbe==='blau'?'lieber ':'liebe ')+esc(info.name)+'</h2>'
+   '<div class="lesen"><h2>Hallo '+(anrede(info.name)||(farbe==='blau'?'lieber':'liebe'))+' '+esc(info.name)+'</h2>'
    +'<p>Jeder Mensch kommt mit Talenten auf die Welt. Viele von uns haben sie irgendwann versteckt, weil wir gehört haben, dass wir zu viel, zu laut, zu langsam oder zu anders sind. Und irgendwann wissen wir selbst nicht mehr, was wir eigentlich können.</p>'
    +'<p>Dieses Heft ist dein Talente Check. Nimm es zur Hand, wenn du an dir zweifelst oder dir jemand das Gefühl gibt, dass du so nicht passt. Schau nach, welches Talent dahintersteckt.</p>'
    +'<p>Fragst du zum Beispiel immer nach dem Warum, bist du nicht schwierig. Du willst Dinge verstehen, und das ist ein Talent. Das Talent mit der Sonne ist dein größtes, deine Lebensaufgabe.</p>'
    +'<div class="legende"><span><b>kennst du von dir</b>, das spürst du selbst</span><span><b>sehen oft zuerst die anderen</b>, das wirkt eher leise im Hintergrund</span></div></div>'
-  :'<div class="lesen"><h2>Liebe Mama, lieber Papa</h2>'
+  :'<div class="lesen"><p class="kindgruss">Hallo '+(anrede(info.name)?anrede(info.name)+' ':'')+esc(info.name)+', in diesem Heft stehen deine Talente. Das alles steckt schon in dir.</p><h2>Liebe Mama, lieber Papa</h2>'
   +'<p>Jedes Kind kommt mit Talenten auf die Welt. Werden sie nicht erkannt, versteckt das Kind sie irgendwann. Es passt sich an, wird leiser oder eckt an, und später weiß es oft selbst nicht mehr, was es eigentlich kann.</p>'
   +'<p>Dieses Heft ist euer Talente Check. Nimm es zur Hand, wenn '+esc(info.name)+' unsicher ist, weil es von außen gehört hat, dass es so nicht in Ordnung ist. Dann schaut gemeinsam nach, welches Talent dahintersteckt.</p>'
   +'<p>Fragt dein Kind zum Beispiel ständig warum, ist es nicht anstrengend. Es will die Welt verstehen, und das ist ein Talent, kein Fehler. Das Talent mit der Sonne ist das größte, die Lebensaufgabe. Den Satz in der Mitte jedes Kärtchens kannst du deinem Kind vorlesen, der Tipp unten ist für dich.</p>'
