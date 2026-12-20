@@ -932,5 +932,24 @@ function zeigen(c,info){
 }
 function neu(){letzt=null;$('ergebnis').style.display='none';['name','datum','zeit','ort'].forEach(i=>$(i).value='');gewaehlt=null;window.scrollTo({top:0,behavior:'smooth'});}
 </script>
+<script>
+(function(){
+ function maske(el,trenn,teile){
+  el.addEventListener('input',function(e){
+   if(e.inputType&&e.inputType.indexOf('delete')===0) return;
+   var z=el.value.replace(/\D/g,''), out='', pos=0;
+   for(var i=0;i<teile.length&&pos<z.length;i++){
+    var stueck=z.substr(pos,teile[i]); pos+=teile[i];
+    out+=stueck;
+    if(stueck.length===teile[i]&&i<teile.length-1) out+=trenn;
+   }
+   el.value=out;
+  });
+ }
+ var d=document.getElementById('datum'), t=document.getElementById('zeit');
+ d.setAttribute('maxlength','10'); t.setAttribute('maxlength','5');
+ maske(d,'.',[2,2,4]); maske(t,':',[2,2]);
+})();
+</script>
 </body>
 </html>
