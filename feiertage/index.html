@@ -172,6 +172,17 @@ ul.nein li{color:var(--rosad)} ul.ja li{color:var(--salbeid)}
 .zwei2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kinder{background:var(--sonneh)}
 @media(max-width:600px){.zwei2{grid-template-columns:1fr}}
+details.mehr{margin-top:10px}
+details.mehr>summary,details.abschnitt>summary{cursor:pointer;list-style:none}
+details.mehr>summary::-webkit-details-marker,details.abschnitt>summary::-webkit-details-marker{display:none}
+details.mehr>summary{display:inline-block;border:1.5px solid var(--salbeid);color:var(--salbeid);border-radius:999px;padding:9px 18px;font-weight:700;font-size:15px}
+details.mehr[open]>summary{background:var(--salbeid);color:#fff;margin-bottom:6px}
+details.abschnitt>summary{position:relative;padding-right:44px}
+details.abschnitt>summary::after{content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--salbeih);color:var(--salbeid);font-size:22px;line-height:34px;text-align:center;font-weight:700}
+details.abschnitt[open]>summary::after{content:'−'}
+details.abschnitt>summary h3{margin-bottom:0}
+details.abschnitt[open]>summary h3{margin-bottom:6px}
+@media print{details.mehr>summary,details.abschnitt>summary::after{display:none}}
 .satz2{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#6E3A34;margin:6px 0}
 @media(max-width:600px){.zwei{grid-template-columns:1fr}}
 @media print{
@@ -999,6 +1010,8 @@ function anrede(name){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('logo').src=LOGO.markR||LOGO.full;
+window.addEventListener('beforeprint',()=>document.querySelectorAll('#ergebnis details').forEach(d=>{d.dataset.war=d.open?'1':'';d.open=true;}));
+window.addEventListener('afterprint',()=>document.querySelectorAll('#ergebnis details').forEach(d=>{d.open=d.dataset.war==='1';}));
 const KURZ={'Generator':'G','Manifestierender Generator':'MG','Projektor':'P','Manifestor':'M','Reflektor':'R'};
 const REIHE=['G','MG','P','M','R'];
 let nr=0;
@@ -1065,12 +1078,12 @@ function essenBox(p){if(!p.c)return '';const ds=p.c.planets_design.find(x=>x.bod
 let h='';
 function kindKarte(p){const T=TYP[p.t], K=KIND[p.t], n=p.name, al=p.alter!=null?(p.alter===1?'1 Jahr':p.alter===0?'unter 1 Jahr':p.alter+' Jahre'):(p.stufe==='baby'?'Baby':'Kind');
  h+='<div class="card pers f-'+T.farbe+'"><div class="pkopf"><span class="s">'+T.sym+'</span><div><div class="kicker" style="margin:0">'+esc(typname(p))+' · '+esc(al)+'</div><h3 class="t" style="margin:0">'+esc(n)+'</h3></div></div>'
- +'<p>'+F(K.kurz,n)+'</p>';
+ +'<p>'+F(K.kurz,n)+'</p><details class="mehr"><summary>Alles über '+esc(n)+' lesen</summary>';
  if(p.stufe==='baby') h+='<div class="extra"><h4>Weil '+esc(n)+' noch so klein ist</h4><p>'+F(BABY,n)+'</p></div>';
  else h+='<div class="satz">„'+esc(K.satz)+'“<small>So klingt es, wenn es '+esc(n)+' reicht</small></div><h4>Daran merkst du, dass es zu viel wird</h4><p>'+F(K.merkst,n)+'</p>';
  h+='<h4>Was '+esc(n)+' an den Feiertagen hilft</h4><ul>'+(p.stufe==='baby'?BABYHILFT[p.t]:K.hilft).map(t=>'<li>'+F(t,n)+'</li>').join('')+'</ul>';
  if(p.stufe!=='baby') h+='<h4>Diese Sätze lässt du bei '+esc(n)+' besser weg</h4><ul class="nein">'+K.aus.map(t=>'<li>'+Fp(t,n)+'</li>').join('')+'</ul>';
- h+=essenBox(p)+'<div class="neinsatz kind"><small>Ein Satz für '+esc(n)+', zum Vorlesen</small>„'+esc(K.satzKind)+'“</div></div>';}
+ h+=essenBox(p)+'<div class="neinsatz kind"><small>Ein Satz für '+esc(n)+', zum Vorlesen</small>„'+esc(K.satzKind)+'“</div></details></div>';}
 function zeigen(L){
  h='';
  // Runde
@@ -1097,6 +1110,7 @@ function zeigen(L){
  L.forEach(p=>{if(p.stufe!=='erw') return kindKarte(p); const T=TYP[p.t], Fe=FEIERT[p.t], n=p.name;
   h+='<div class="card pers f-'+T.farbe+'"><div class="pkopf"><span class="s">'+T.sym+'</span><div><div class="kicker" style="margin:0">'+esc(typname(p))+'</div><h3 class="t" style="margin:0">'+esc(n)+'</h3></div></div>'
   +'<p>'+F(T.kurz,n)+'</p><div class="satz">„'+esc(T.satz)+'“<small>So klingt es, wenn es '+esc(n)+' reicht</small></div>'
+  +'<details class="mehr"><summary>Alles über '+esc(n)+' lesen</summary>'
   +'<div class="zwei"><div><h4>So feiert '+esc(n)+' gern</h4><p>'+F(Fe[0],n)+'</p></div><div><h4>Was vorher hilft</h4><p>'+F(Fe[1],n)+'</p></div></div>'
   +'<h4>Daran merkst du, dass es zu viel wird</h4><p>'+F(T.merkst,n)+'</p>'
   +'<h4>Was hilft</h4><ul>'+T.hilft.map(t=>'<li>'+F(t,n)+'</li>').join('')+'</ul>'
@@ -1107,7 +1121,7 @@ function zeigen(L){
    const def=new Set(p.c.centers_defined), off=OFFEN.filter(o=>!def.has(o[0])&&!(o[0]==='Sakral'&&(p.t==='P'||p.t==='M'||p.t==='R'))).slice(0,2);
    if(off.length) h+='<div class="extra"><h4>Worauf '+esc(n)+' achten darf</h4>'+off.map(o=>'<p>'+F(o[1],n)+'</p>').join('')+'</div>';
   }
-  h+='<div class="neinsatz"><small>Ein Nein, das zu '+esc(n)+' passt</small>„'+esc(Fe[2])+'“</div></div>';
+  h+='<div class="neinsatz"><small>Ein Nein, das zu '+esc(n)+' passt</small>„'+esc(Fe[2])+'“</div></details></div>';
  });
  // Paare
  if(L.length>1){
@@ -1116,16 +1130,16 @@ function zeigen(L){
    let key=k.join('|'); if(!PAAR[key]) key=[k[1],k[0]].join('|'); if(!PAAR[key]) key=k.slice().sort().join('|');
    paare.push({a:L[i],b:L[j],txt:PAAR[key]});}
   const grp={}; paare.forEach(x=>{(grp[x.txt]=grp[x.txt]||[]).push(x);});
-  h+='<div class="card"><div class="kicker">Miteinander</div><h3 class="t">Wie ihr gut miteinander könnt</h3><p class="unter">Jedes Paar am Tisch tickt ein bisschen anders. Hier siehst du, worauf ihr achten könnt.</p>'
-   +Object.keys(grp).filter(Boolean).map(t=>'<div class="paar"><b>'+grp[t].map(x=>esc(x.a.name)+' und '+esc(x.b.name)).join(', ')+'</b><p>'+esc(t)+'</p></div>').join('')+'</div>';
+  h+='<div class="card"><details class="abschnitt"><summary><div class="kicker">Miteinander</div><h3 class="t">Wie ihr gut miteinander könnt</h3></summary><p class="unter">Jedes Paar am Tisch tickt ein bisschen anders. Hier siehst du, worauf ihr achten könnt.</p>'
+   +Object.keys(grp).filter(Boolean).map(t=>'<div class="paar"><b>'+grp[t].map(x=>esc(x.a.name)+' und '+esc(x.b.name)).join(', ')+'</b><p>'+esc(t)+'</p></div>').join('')+'</details></div>';
  }
  // Gespräche
- h+='<div class="card"><div class="kicker">Gesprächsstoff</div><h3 class="t">Was ihr lieber auslasst</h3><ul class="nein">'+AUSLASSEN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
-  +'<h3 class="t" style="font-size:22px;margin-top:18px">Worüber es sich schön reden lässt</h3><ul class="ja">'+REDEN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+ h+='<div class="card"><details class="abschnitt"><summary><div class="kicker">Gesprächsstoff</div><h3 class="t">Was ihr lieber auslasst</h3></summary><ul class="nein">'+AUSLASSEN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'
+  +'<h3 class="t" style="font-size:22px;margin-top:18px">Worüber es sich schön reden lässt</h3><ul class="ja">'+REDEN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details></div>';
  // Erste Hilfe
- h+='<div class="card"><div class="kicker">Erste Hilfe</div><h3 class="t">Wenn eine Frage unangenehm ist</h3><p class="unter">Du musst nicht alles beantworten. Ein freundlicher Satz reicht, und dann darfst du das Thema wechseln.</p>'
+ h+='<div class="card"><details class="abschnitt"><summary><div class="kicker">Erste Hilfe</div><h3 class="t">Wenn eine Frage unangenehm ist</h3></summary><p class="unter">Du musst nicht alles beantworten. Ein freundlicher Satz reicht, und dann darfst du das Thema wechseln.</p>'
   +FRAGEN.map(f=>'<div class="frage"><span>„'+esc(f[0])+'“</span><b>„'+esc(f[1])+'“</b></div>').join('')
-  +'<h3 class="t" style="font-size:22px;margin-top:18px">Nein sagen, ohne schlechtes Gewissen</h3><ul>'+NEIN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+  +'<h3 class="t" style="font-size:22px;margin-top:18px">Nein sagen, ohne schlechtes Gewissen</h3><ul>'+NEIN.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details></div>';
  // Dranbleiben
  h+='<div class="card dranb"><div class="kicker" style="color:#fff">Und nach den Feiertagen</div><h3 class="t">Bleib dran</h3><p>Ein Fest anders zu feiern ist ein schöner Anfang. Aber echte Veränderung passiert nicht an einem Abend. Sie passiert, wenn du länger dranbleibst und nicht erwartest, dass morgen alles anders ist, nur weil du heute einmal etwas anders gemacht hast.</p><p>Wenn du das mit mir gemeinsam ausprobieren magst, meld dich gern bei mir.</p><div class="links"><a href="mailto:office@innervision.at">E-Mail an mich</a><a href="https://www.instagram.com/innervision_kerstinpueringer/" target="_blank" rel="noopener">Instagram</a></div></div>';
  h+='<div class="card darf"><div class="kicker">Damit die Selbstliebe bleibt</div><div class="satz2">„Ich darf feiern, so wie es mir guttut.“</div></div>';
