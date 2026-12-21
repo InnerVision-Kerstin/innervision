@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-title" content="Feiertage">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FCF8F2">
 <title>Erste Hilfe für die Feiertage · InnerVision</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -163,6 +166,9 @@ ul.nein li{color:var(--rosad)} ul.ja li{color:var(--salbeid)}
 .frage{border-top:1px solid var(--linie);padding:10px 0;display:grid;gap:2px}.frage span{color:var(--rinde)}.frage b{color:var(--salbeid)}
 .dranb{background:var(--salbeid);color:#fff}.dranb h3{color:#fff}
 .dranb .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.dranb .links a{border:1.5px solid #fff;color:#fff;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700}
+.gesp{display:none;background:var(--salbeih);border-radius:14px;padding:12px 16px;margin-bottom:14px;color:var(--salbeid);font-weight:700}
+.loesch{display:block;margin:10px auto 0;border:0;background:none;color:var(--rinde);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.anl ol{margin:0;padding-left:20px}.anl li{margin-bottom:4px}.anl h4{margin:10px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--salbeid)}
 .satz2{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#6E3A34;margin:6px 0}
 @media(max-width:600px){.zwei{grid-template-columns:1fr}}
 @media print{
@@ -187,13 +193,25 @@ ul.nein li{color:var(--rosad)} ul.ja li{color:var(--salbeid)}
  <div class="card noprint" id="formular">
   <div class="kicker">Wer feiert mit?</div>
   <p class="unter">Trag dich selbst und deine Familie ein. Wenn du von jemandem die Geburtszeit nicht weißt, aber den Typ kennst, kannst du ihn einfach auswählen.</p>
+  <div class="gesp" id="gespeichert">Deine Familie ist gespeichert und schon eingetragen. Du kannst jederzeit etwas ändern oder jemanden dazunehmen.</div>
   <div id="leute"></div>
   <button class="zweit" id="dazu" type="button">Noch jemanden dazu</button>
   <button class="haupt" id="los" type="button">Unsere Feiertage anschauen</button>
   <div class="fehler" id="fehler"></div>
-  <p class="hinweis">Alles wird hier auf deinem Gerät gerechnet. Die Geburtsdaten gehen nirgends hin.</p>
+  <p class="hinweis">Alles wird hier auf deinem Gerät gerechnet und auch nur dort gespeichert. Die Geburtsdaten gehen nirgends hin.</p>
+  <button class="loesch" id="loeschen" type="button">Gespeicherte Daten löschen</button>
  </div>
  <div id="ergebnis"></div>
+ <div class="card noprint anl">
+  <div class="kicker">Für alle Feiertage</div>
+  <h3 class="t">So hast du den Rechner immer am Handy</h3>
+  <p class="unter">Ob Weihnachten, Ostern oder der Geburtstag von der Oma. Speicher dir den Rechner wie eine App am Handy. Deine Familie bleibt eingetragen, du musst nichts neu eingeben.</p>
+  <div class="zwei">
+   <div><h4>Am iPhone</h4><ol><li>Öffne den Link in Safari.</li><li>Tipp unten auf das Teilen Symbol, das Viereck mit dem Pfeil nach oben.</li><li>Scroll ein Stück runter und tipp auf Zum Home Bildschirm.</li><li>Tipp rechts oben auf Hinzufügen.</li></ol></div>
+   <div><h4>Am Android Handy</h4><ol><li>Öffne den Link in Chrome.</li><li>Tipp rechts oben auf die drei Punkte.</li><li>Tipp auf Zum Startbildschirm hinzufügen.</li><li>Tipp auf Hinzufügen.</li></ol></div>
+  </div>
+  <p style="margin:12px 0 0">Jetzt hast du ein eigenes Symbol am Handy und kannst den Rechner jederzeit öffnen. Wichtig ist, dass du ihn immer über dieses Symbol aufmachst, dann sind deine Daten da.</p>
+ </div>
  <div class="card info noprint">
   <div class="kicker">Ein kleines Geschenk von mir</div>
   <h3 style="margin-top:0">Erste Hilfe für die Feiertage</h3>
@@ -956,12 +974,12 @@ function zeile(){
  +'<div class="breit ortbox"><label>Geburtsort</label><input class="ot" autocomplete="off" placeholder="Ort eintippen, zum Beispiel Tulln"><div class="ortliste"></div></div>'
  +'<div class="breit"><label>Oder den Typ auswählen, wenn du ihn schon kennst</label><select class="ty"><option value="">Ich rechne mit den Geburtsdaten</option>'+REIHE.map(k=>'<option value="'+k+'">'+TYP[k].n[0]+'</option>').join('')+'</select></div></div>';
  $('leute').appendChild(d);
- const w=d.querySelector('.weg'); if(w) w.onclick=()=>d.remove();
+ const w=d.querySelector('.weg'); if(w) w.onclick=()=>{d.remove();speichern();};
  maske(d.querySelector('.dt'),'.',[2,2,4]); maske(d.querySelector('.zt'),':',[2,2]);
  const ort=d.querySelector('.ot'), liste=d.querySelector('.ortliste'); let tr=[], ix=-1;
  const zeig=()=>{liste.innerHTML=tr.map((t,k)=>'<button type="button" data-k="'+k+'" class="'+(k===ix?'an':'')+'">'+esc(t.label)+'</button>').join('');liste.style.display=tr.length?'block':'none';
   liste.querySelectorAll('button').forEach(b=>b.onmousedown=e=>{e.preventDefault();wahl(tr[+b.dataset.k]);});};
- const wahl=t=>{d._ort=t;ort.value=t.label;liste.style.display='none';};
+ const wahl=t=>{d._ort=t;ort.value=t.label;liste.style.display='none';speichern();};
  ort.addEventListener('input',()=>{d._ort=null;const q=ort.value.trim();tr=q.length>1?HumanDesign.searchPlaces(q,6):[];ix=-1;zeig();});
  ort.addEventListener('keydown',e=>{if(liste.style.display!=='block')return;if(e.key==='ArrowDown'){ix=Math.min(ix+1,tr.length-1);zeig();e.preventDefault();}else if(e.key==='ArrowUp'){ix=Math.max(ix-1,0);zeig();e.preventDefault();}else if(e.key==='Enter'){wahl(tr[Math.max(ix,0)]);e.preventDefault();}});
  ort.addEventListener('blur',()=>setTimeout(()=>liste.style.display='none',150));
@@ -969,7 +987,16 @@ function zeile(){
 function maske(el,trenn,teile){el.addEventListener('input',e=>{if(e.inputType&&e.inputType.indexOf('delete')===0)return;const z=el.value.replace(/\D/g,'');let out='',pos=0;for(let i=0;i<teile.length&&pos<z.length;i++){const s=z.substr(pos,teile[i]);pos+=teile[i];out+=s;if(s.length===teile[i]&&i<teile.length-1)out+=trenn;}el.value=out;});}
 function datum(v){const m=v.trim().match(/^(\d{1,2})[.\/\- ](\d{1,2})[.\/\- ](\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const t=new Date(Date.UTC(y,mo-1,d));if(t.getUTCMonth()!==mo-1||y<1900||y>2100)return null;return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
 function zeit(v){const m=v.trim().match(/^(\d{1,2})[:.](\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return null;return String(+m[1]).padStart(2,'0')+':'+m[2];}
-zeile(); zeile();
+const SPEICHER='innervision_feiertage_v1';
+function sammeln(){return [...document.querySelectorAll('.person')].map(d=>({vn:d.querySelector('.vn').value,dt:d.querySelector('.dt').value,zt:d.querySelector('.zt').value,ot:d.querySelector('.ot').value,ty:d.querySelector('.ty').value,o:d._ort||null}));}
+function speichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(sammeln()));}catch(e){}}
+function laden(){try{return JSON.parse(localStorage.getItem(SPEICHER)||'null');}catch(e){return null;}}
+const alt=laden();
+if(alt&&alt.length){alt.forEach(p=>{zeile();const d=$('leute').lastElementChild;d.querySelector('.vn').value=p.vn||'';d.querySelector('.dt').value=p.dt||'';d.querySelector('.zt').value=p.zt||'';d.querySelector('.ot').value=p.ot||'';d.querySelector('.ty').value=p.ty||'';d._ort=p.o||null;});
+ $('gespeichert').style.display='block';}
+else{zeile(); zeile();}
+$('leute').addEventListener('input',speichern); $('leute').addEventListener('change',speichern);
+$('loeschen').onclick=()=>{try{localStorage.removeItem(SPEICHER);}catch(e){} $('leute').innerHTML='';nr=0;zeile();zeile();$('gespeichert').style.display='none';$('ergebnis').style.display='none';};
 $('dazu').onclick=()=>{if(document.querySelectorAll('.person').length>=12)return;zeile();};
 $('los').onclick=()=>{
  $('fehler').textContent=''; const L=[]; let fehler='';
@@ -989,7 +1016,7 @@ $('los').onclick=()=>{
  });
  if(fehler) return $('fehler').textContent=fehler;
  if(!L.length) return $('fehler').textContent='Trag mindestens eine Person ein.';
- zeigen(L); setTimeout(()=>$('ergebnis').scrollIntoView({behavior:'smooth',block:'start'}),60);
+ speichern(); zeigen(L); if(!window._still) setTimeout(()=>$('ergebnis').scrollIntoView({behavior:'smooth',block:'start'}),60); window._still=false;
 };
 function weib(n){return anrede(n)==='liebe';}
 function typname(p){return TYP[p.t].n[weib(p.name)?1:0];}
@@ -1049,6 +1076,8 @@ function zeigen(L){
  h+='<div class="noprint"><button class="haupt" type="button" onclick="window.print()">Als PDF speichern oder drucken</button><button class="zweit" type="button" onclick="document.getElementById(\'formular\').scrollIntoView({behavior:\'smooth\'})">Personen ändern</button></div>';
  $('ergebnis').innerHTML=h; $('ergebnis').style.display='block';
 }
+
+if(alt&&alt.length){setTimeout(()=>{try{window._still=true;$('los').click();$('fehler').textContent='';}catch(e){}},50);}
 
 </script>
 </body>
