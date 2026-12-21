@@ -169,6 +169,9 @@ ul.nein li{color:var(--rosad)} ul.ja li{color:var(--salbeid)}
 .gesp{display:none;background:var(--salbeih);border-radius:14px;padding:12px 16px;margin-bottom:14px;color:var(--salbeid);font-weight:700}
 .loesch{display:block;margin:10px auto 0;border:0;background:none;color:var(--rinde);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
 .anl ol{margin:0;padding-left:20px}.anl li{margin-bottom:4px}.anl h4{margin:10px 0 6px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--salbeid)}
+.zwei2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kinder{background:var(--sonneh)}
+@media(max-width:600px){.zwei2{grid-template-columns:1fr}}
 .satz2{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#6E3A34;margin:6px 0}
 @media(max-width:600px){.zwei{grid-template-columns:1fr}}
 @media print{
@@ -218,7 +221,7 @@ ul.nein li{color:var(--rosad)} ul.ja li{color:var(--salbeid)}
   <p class="von">von Kerstin Püringer · InnerVision</p>
   <p>Weihnachten soll schön sein, und trotzdem sind die Feiertage für viele die anstrengendste Zeit im Jahr. Oft liegt es gar nicht an den Menschen, sondern daran, dass jeder anders tickt. Der eine will noch Spiele spielen, die andere braucht dringend Ruhe. Wenn man das weiß, wird vieles leichter.</p>
   <h3>Was drinsteckt</h3>
-  <ul><li>Wie jeder Typ gern feiert und was vorher hilft</li><li>Typische Sätze und woran du merkst, dass es jemandem zu viel wird</li><li>Wie jeder am besten isst</li><li>Wie ihr gut miteinander könnt</li><li>Gesprächsstoff, den ihr lieber auslasst, und Antworten auf unangenehme Fragen</li><li>Alles als PDF zum Speichern und Ausdrucken</li></ul>
+  <ul><li>Wie jeder Typ gern feiert und was vorher hilft</li><li>Eigene Tipps für Kinder und Babys, und wie ihr Weihnachten mit ihnen plant</li><li>Typische Sätze und woran du merkst, dass es jemandem zu viel wird</li><li>Wie jeder am besten isst</li><li>Wie ihr gut miteinander könnt</li><li>Gesprächsstoff, den ihr lieber auslasst, und Antworten auf unangenehme Fragen</li><li>Alles als PDF zum Speichern und Ausdrucken</li></ul>
   <h3>Über mich</h3>
   <p>Ich bin Kerstin, diplomierte Kinesiologin, Mentaltrainerin und Human Design Mentorin aus Niederösterreich. Ich begleite Menschen, die spüren, dass etwas nicht mehr passt, damit sie nicht so viele Umwege machen müssen wie ich. Mein Leitsatz ist einfach, damit die Selbstliebe bleibt.</p>
   <div class="links"><a class="h" href="https://www.innervision.at" target="_blank" rel="noopener">Mehr über InnerVision</a><a href="https://www.instagram.com/innervision_kerstinpueringer/" target="_blank" rel="noopener">Instagram</a><a href="mailto:office@innervision.at">E-Mail an mich</a></div>
@@ -942,6 +945,39 @@ const FRAGEN=[
 ['Kommst du zu Silvester auch?','Ich überleg es mir und sag dir morgen Bescheid.']
 ];
 const NEIN=['Ein Nein braucht keine lange Erklärung. Je kürzer, desto leichter.','Danke, nein. Das reicht als ganzer Satz.','Du darfst gehen, wenn es genug ist, auch vor dem Dessert.','Wer Nein sagt, sagt Ja zu sich selbst.'];
+const KIND={
+G:{kurz:'{n} hat ganz viel Energie, die raus muss. Stillsitzen beim langen Essen ist für {n} richtig schwer. Wenn {n} sich am Tag ordentlich austoben durfte, schläft {n} am Abend auch gut ein.',
+ satz:'Mir ist so langweilig!',
+ merkst:'{n} wird quengelig, zappelt, ärgert die anderen Kinder oder weint wegen Kleinigkeiten. Das ist Frust, weil die Energie keinen Platz hat.',
+ hilft:['Vor der Bescherung raus in die Kälte, toben, Schlitten fahren, rennen.','Gib {n} eine echte Aufgabe, Kekse ausstechen, Tisch decken oder Geschenke verteilen.','Frag mit Ja oder Nein. Magst du mit dem Opa spielen? Statt, was willst du tun?'],
+ aus:['Jetzt sitz endlich still.','Sei brav, sonst kommt das Christkind nicht.','Gib der Tante ein Bussi.'],
+ satzKind:'Du darfst toben, wenn es dir zu viel wird.'},
+MG:{kurz:'{n} ist blitzschnell, will alles auf einmal und hat das Geschenk schon ausgepackt, bevor die anderen das Papier angefasst haben. Das ist nicht unhöflich, so ist {n} gebaut.',
+ satz:'Wann ist endlich Bescherung?',
+ merkst:'{n} wird wild, laut oder wütend und schmeißt vielleicht etwas hin. Dahinter steckt Frust, weil alles so lange dauert.',
+ hilft:['Plan kurze Programmpunkte mit Abwechslung, nicht drei Stunden am Tisch.','Vorher raus, laufen, toben, Schlitten fahren.','Lass {n} im eigenen Tempo auspacken, auch wenn es schnell geht.'],
+ aus:['Wart, bis alle fertig sind.','Mach eins nach dem anderen.','Sei doch nicht so ungeduldig.'],
+ satzKind:'Du darfst schnell sein.'},
+P:{kurz:'{n} hat keine Dauerenergie wie andere Kinder. Ein voller Feiertag mit vielen Leuten, Geschenken und Lärm ist für {n} schnell zu viel. Dafür sieht {n} ganz genau, wie es den anderen geht.',
+ satz:'Ich mag nicht mehr.',
+ merkst:'{n} wird weinerlich, zieht sich zurück oder wird frech. Das kommt von Müdigkeit und weil sich {n} übersehen fühlt.',
+ hilft:['Plan eine Pause zum Ausruhen ein, am besten vor der Bescherung.','Schau {n} wirklich an und frag nach, was sich {n} gewünscht hat und warum.','Lass {n} früher ins Bett gehen, auch an Weihnachten.'],
+ aus:['Die anderen Kinder sind auch nicht müde.','Stell dich nicht so an.','Spiel doch mit den anderen mit.'],
+ satzKind:'Du darfst dich ausruhen, wann immer du müde bist.'},
+M:{kurz:'{n} macht die Dinge gern auf eigene Faust. {n} will nicht ständig hören, was jetzt zu tun ist, sondern selbst loslegen.',
+ satz:'Ich will das alleine machen!',
+ merkst:'{n} wird zornig, schreit oder macht einfach nicht mit. Das ist Ärger, weil sich {n} kontrolliert fühlt.',
+ hilft:['Erzähl {n} vorher, wie der Tag abläuft, dann gibt es weniger Widerstand.','Lass {n} kleine Dinge selbst entscheiden, welches Gewand, welches Spiel.','Zeig {n}, wie man kurz Bescheid sagt, bevor man etwas anfängt.'],
+ aus:['Weil ich es sage.','Frag zuerst, bevor du etwas machst.','Das darfst du nicht alleine.'],
+ satzKind:'Du darfst Dinge auf deine Art machen.'},
+R:{kurz:'{n} spiegelt die Stimmung der ganzen Familie. Sind alle entspannt, ist es {n} auch. Ist Spannung im Raum, spürt {n} sie sofort, oft stärker als alle anderen.',
+ satz:'Mir ist so komisch.',
+ merkst:'{n} wirkt verloren, traurig oder übernimmt die Laune der Erwachsenen. Dann liegt es meistens am Ort oder an der Stimmung, nicht an {n}.',
+ hilft:['Sorg für einen Ort, an dem sich {n} wohlfühlt, und für einen ruhigen Rückzug.','Gib {n} Zeit, sich an neue Menschen und Orte zu gewöhnen.','Streitet nicht vor {n}, das nimmt {n} mit ins Bett.'],
+ aus:['Jetzt freu dich doch!','Entscheid dich, welches Geschenk zuerst.','Was hast du denn schon wieder?'],
+ satzKind:'Du darfst dir Zeit lassen.'}
+};
+const BABY='{n} ist noch ganz klein. Babys und Kleinkinder spüren alles, was rundherum passiert, viel Besuch, laute Musik, viele Hände. Bleib auch an den Feiertagen bei den gewohnten Schlafzeiten, sorg für einen ruhigen Raum und lass nicht jeden {n} hochnehmen, nur weil Weihnachten ist.';
 
 const NAMEN_W='anna,maria,sophie,sofia,lena,lea,leonie,laura,julia,hannah,hanna,emma,mia,lina,ella,clara,klara,sarah,sara,lisa,katharina,elena,valentina,johanna,magdalena,theresa,teresa,eva,nina,carina,karina,kerstin,karin,katrin,kathrin,christin,kristin,doris,iris,ingrid,gudrun,sigrid,astrid,ruth,birgit,brigitte,elisabeth,beate,petra,monika,sabine,susanne,andrea,claudia,daniela,manuela,martina,michaela,nicole,sandra,silvia,sylvia,tanja,ursula,ulrike,heidi,gabi,gabriele,renate,christa,christina,christine,carmen,miriam,marion,karoline,caroline,charlotte,isabel,isabell,isabella,jasmin,yasmin,kim,nadine,nathalie,natalie,melanie,stefanie,stephanie,jennifer,jessica,vanessa,verena,viktoria,victoria,barbara,helga,hilde,edith,elfriede,erika,herta,hertha,irmgard,margit,margarete,gertrud,waltraud,rosemarie,annemarie,marlene,helene,ida,frieda,greta,paula,emilia,amelie,marie,luisa,louisa,romy,lotte,zoe,ronja,mila,nora,elif,ayse,fatma,leni,fiona,lara,selina,alina,jana,tina,ines,agnes,beatrix,denise,elke,heike,silke,anke,maike,meike,ilse,lilly,lilli,liv,maja,maya,ivy,joy,yvonne,esther,rahel,rachel,mirjam,sunny,dagmar,annelie,josephine,josefine,emily,ruby,alice,anja,kathi,steffi,conny,uschi,gitti,lilo,rosi,resi,vroni,evi,sissi,susi,gerti,mariella,romana,simone,regina,roswitha,irene,gisela,angelika,jacqueline';
 const NAMEN_M='max,maximilian,paul,leon,lukas,lucas,luca,luka,felix,jonas,elias,noah,ben,finn,fynn,tim,tobias,david,daniel,simon,jakob,jacob,julian,florian,fabian,sebastian,stefan,stephan,michael,thomas,andreas,martin,markus,marcus,christian,christoph,peter,wolfgang,helmut,herbert,gerhard,franz,josef,joseph,johann,johannes,hans,karl,carl,kurt,walter,werner,manfred,günther,guenther,günter,roland,robert,richard,rudolf,alexander,alex,patrick,dominik,philipp,kevin,erwin,alfred,friedrich,fritz,heinz,horst,dieter,jürgen,juergen,uwe,ole,jesse,matthias,mathias,georg,gregor,bernhard,bernd,rainer,reinhard,gerald,harald,oliver,oskar,oscar,emil,anton,theo,theodor,mats,matteo,moritz,niklas,nico,niko,jan,lars,erik,eric,henrik,hendrik,konstantin,valentin,benjamin,samuel,mario,marco,marko,andre,rené,rene,dennis,sven,timo,mika,jona,joshua,elia,kilian,raphael,rafael,adrian,armin,arnold,leopold,ludwig,otto,vincent,viktor,victor,wilhelm,willi,sepp,toni,hannes,flo,basti,chris,flori,lorenz,clemens,klemens,ferdinand,albert,alois,ignaz,engelbert,ernst,erich,hubert,norbert,siegfried,gottfried,leo,liam,aaron,adam,ali,mehmet,mustafa,ahmed,omar,yusuf,can,deniz';
@@ -972,7 +1008,7 @@ function zeile(){
  +'<div><label>Geburtsdatum</label><input class="dt" inputmode="numeric" maxlength="10" placeholder="14.05.1960"></div>'
  +'<div><label>Geburtszeit</label><input class="zt" inputmode="numeric" maxlength="5" placeholder="09:20"></div>'
  +'<div class="breit ortbox"><label>Geburtsort</label><input class="ot" autocomplete="off" placeholder="Ort eintippen, zum Beispiel Tulln"><div class="ortliste"></div></div>'
- +'<div class="breit"><label>Oder den Typ auswählen, wenn du ihn schon kennst</label><select class="ty"><option value="">Ich rechne mit den Geburtsdaten</option>'+REIHE.map(k=>'<option value="'+k+'">'+TYP[k].n[0]+'</option>').join('')+'</select></div></div>';
+ +'<div class="breit zwei2"><div><label>Oder den Typ auswählen, wenn du ihn schon kennst</label><select class="ty"><option value="">Ich rechne mit den Geburtsdaten</option>'+REIHE.map(k=>'<option value="'+k+'">'+TYP[k].n[0]+'</option>').join('')+'</select></div><div><label>Alter</label><select class="al"><option value="">Aus dem Geburtsdatum</option><option value="erw">Erwachsen</option><option value="kind">Kind</option><option value="baby">Baby oder Kleinkind</option></select></div></div></div>';
  $('leute').appendChild(d);
  const w=d.querySelector('.weg'); if(w) w.onclick=()=>{d.remove();speichern();};
  maske(d.querySelector('.dt'),'.',[2,2,4]); maske(d.querySelector('.zt'),':',[2,2]);
@@ -988,11 +1024,11 @@ function maske(el,trenn,teile){el.addEventListener('input',e=>{if(e.inputType&&e
 function datum(v){const m=v.trim().match(/^(\d{1,2})[.\/\- ](\d{1,2})[.\/\- ](\d{4})$/);if(!m)return null;const d=+m[1],mo=+m[2],y=+m[3];const t=new Date(Date.UTC(y,mo-1,d));if(t.getUTCMonth()!==mo-1||y<1900||y>2100)return null;return y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0');}
 function zeit(v){const m=v.trim().match(/^(\d{1,2})[:.](\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return null;return String(+m[1]).padStart(2,'0')+':'+m[2];}
 const SPEICHER='innervision_feiertage_v1';
-function sammeln(){return [...document.querySelectorAll('.person')].map(d=>({vn:d.querySelector('.vn').value,dt:d.querySelector('.dt').value,zt:d.querySelector('.zt').value,ot:d.querySelector('.ot').value,ty:d.querySelector('.ty').value,o:d._ort||null}));}
+function sammeln(){return [...document.querySelectorAll('.person')].map(d=>({vn:d.querySelector('.vn').value,dt:d.querySelector('.dt').value,zt:d.querySelector('.zt').value,ot:d.querySelector('.ot').value,ty:d.querySelector('.ty').value,al:d.querySelector('.al').value,o:d._ort||null}));}
 function speichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(sammeln()));}catch(e){}}
 function laden(){try{return JSON.parse(localStorage.getItem(SPEICHER)||'null');}catch(e){return null;}}
 const alt=laden();
-if(alt&&alt.length){alt.forEach(p=>{zeile();const d=$('leute').lastElementChild;d.querySelector('.vn').value=p.vn||'';d.querySelector('.dt').value=p.dt||'';d.querySelector('.zt').value=p.zt||'';d.querySelector('.ot').value=p.ot||'';d.querySelector('.ty').value=p.ty||'';d._ort=p.o||null;});
+if(alt&&alt.length){alt.forEach(p=>{zeile();const d=$('leute').lastElementChild;d.querySelector('.vn').value=p.vn||'';d.querySelector('.dt').value=p.dt||'';d.querySelector('.zt').value=p.zt||'';d.querySelector('.ot').value=p.ot||'';d.querySelector('.ty').value=p.ty||'';d.querySelector('.al').value=p.al||'';d._ort=p.o||null;});
  $('gespeichert').style.display='block';}
 else{zeile(); zeile();}
 $('leute').addEventListener('input',speichern); $('leute').addEventListener('change',speichern);
@@ -1001,29 +1037,41 @@ $('dazu').onclick=()=>{if(document.querySelectorAll('.person').length>=12)return
 $('los').onclick=()=>{
  $('fehler').textContent=''; const L=[]; let fehler='';
  document.querySelectorAll('.person').forEach((d,k)=>{ if(fehler) return;
-  const vn=d.querySelector('.vn').value.trim(), ty=d.querySelector('.ty').value, wer=vn||(k===0?'dir':'Person '+(k+1));
+  const vn=d.querySelector('.vn').value.trim(), ty=d.querySelector('.ty').value, al=d.querySelector('.al').value, wer=vn||(k===0?'dir':'Person '+(k+1));
   const dt=d.querySelector('.dt').value.trim(), zt=d.querySelector('.zt').value.trim(), ot=d.querySelector('.ot').value.trim();
   if(!vn&&!ty&&!dt) return; // leere Zeile
   if(!vn){fehler='Bitte trag bei '+wer+' einen Vornamen ein.';return;}
-  if(ty){L.push({name:vn,t:ty,c:null});return;}
-  const di=datum(dt), zi=zeit(zt);
+  const di=datum(dt), alter=di?jahre(di):null, stufe=al||(alter==null?'erw':alter<3?'baby':alter<13?'kind':'erw');
+  if(ty){L.push({name:vn,t:ty,c:null,stufe,alter});return;}
+  const zi=zeit(zt);
   if(!di){fehler='Das Geburtsdatum von '+vn+' kann ich nicht lesen. Schreib es zum Beispiel so, 14.05.1960.';return;}
   if(!zi){fehler='Die Geburtszeit von '+vn+' fehlt. Wenn du sie nicht weißt, wähl einfach den Typ aus.';return;}
   let o=d._ort; if(!o&&ot.length>1){o=HumanDesign.searchPlaces(ot,1)[0];}
   if(!o){fehler='Den Geburtsort von '+vn+' finde ich nicht. Nimm den nächstgrößeren Ort in der Nähe.';return;}
   let c; try{c=HumanDesign.compute(di,zi,o.tz,o.label,vn);}catch(x){fehler='Bei '+vn+' ist etwas schiefgegangen.';return;}
-  L.push({name:vn,t:KURZ[c.type],c});
+  L.push({name:vn,t:KURZ[c.type],c,stufe,alter});
  });
  if(fehler) return $('fehler').textContent=fehler;
  if(!L.length) return $('fehler').textContent='Trag mindestens eine Person ein.';
  speichern(); zeigen(L); if(!window._still) setTimeout(()=>$('ergebnis').scrollIntoView({behavior:'smooth',block:'start'}),60); window._still=false;
 };
+function jahre(iso){const [y,m,d]=iso.split('-').map(Number),h=new Date();let a=h.getFullYear()-y;if(h.getMonth()+1<m||(h.getMonth()+1===m&&h.getDate()<d))a--;return a;}
 function weib(n){return anrede(n)==='liebe';}
 function typname(p){return TYP[p.t].n[weib(p.name)?1:0];}
 function F(t,n){return esc(t).split('{n}').join('<b>'+esc(n)+'</b>');}
 function Fp(t,n){return esc(t).split('{n}').join(esc(n));}
+function essenBox(p){if(!p.c)return '';const ds=p.c.planets_design.find(x=>x.body==='Sonne'), E=ESSEN[(ds.ton<=3?'L':'R')+ds.farbe];return E?'<div class="essen"><h4>🍽️ Beim Essen · '+esc(E[0])+'</h4><p>'+F(E[1],p.name)+'</p></div>':'';}
+let h='';
+function kindKarte(p){const T=TYP[p.t], K=KIND[p.t], n=p.name, al=p.alter!=null?(p.alter===1?'1 Jahr':p.alter===0?'unter 1 Jahr':p.alter+' Jahre'):(p.stufe==='baby'?'Baby':'Kind');
+ h+='<div class="card pers f-'+T.farbe+'"><div class="pkopf"><span class="s">'+T.sym+'</span><div><div class="kicker" style="margin:0">'+esc(typname(p))+' · '+esc(al)+'</div><h3 class="t" style="margin:0">'+esc(n)+'</h3></div></div>'
+ +'<p>'+F(K.kurz,n)+'</p>';
+ if(p.stufe==='baby') h+='<div class="extra"><h4>Weil '+esc(n)+' noch so klein ist</h4><p>'+F(BABY,n)+'</p></div>';
+ else h+='<div class="satz">„'+esc(K.satz)+'“<small>So klingt es, wenn es '+esc(n)+' reicht</small></div><h4>Daran merkst du, dass es zu viel wird</h4><p>'+F(K.merkst,n)+'</p>';
+ h+='<h4>Was '+esc(n)+' an den Feiertagen hilft</h4><ul>'+K.hilft.map(t=>'<li>'+F(t,n)+'</li>').join('')+'</ul>';
+ if(p.stufe!=='baby') h+='<h4>Diese Sätze lässt du bei '+esc(n)+' besser weg</h4><ul class="nein">'+K.aus.map(t=>'<li>'+Fp(t,n)+'</li>').join('')+'</ul>';
+ h+=essenBox(p)+'<div class="neinsatz kind"><small>Ein Satz für '+esc(n)+', zum Vorlesen</small>„'+esc(K.satzKind)+'“</div></div>';}
 function zeigen(L){
- let h='';
+ h='';
  // Runde
  h+='<div class="card held"><div class="kicker">Eure Runde</div><h2>Wer heuer mitfeiert</h2><div class="runde">'
   +L.map(p=>'<div class="rp f-'+TYP[p.t].farbe+'"><span class="s">'+TYP[p.t].sym+'</span><b>'+esc(p.name)+'</b><small>'+esc(typname(p))+'</small></div>').join('')+'</div>';
@@ -1036,8 +1084,16 @@ function zeigen(L){
  if(emo) tips.push('Große Entscheidungen dürfen bis Jänner warten. Wer emotional ist, braucht eine Nacht dazu.');
  tips.push('Jeder darf gehen, wenn es genug ist. Ein schöner kurzer Abend ist mehr wert als ein langer anstrengender.');
  h+='<ul class="tipps">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+ const KI=L.filter(p=>p.stufe!=='erw');
+ if(KI.length){const kt=['Plant den Tag nach den Kindern und nicht nach den Erwachsenen. Die Schlafenszeiten bleiben auch zu Weihnachten.','Lieber zwei kleine Besuche als ein Marathon an einem Tag.'];
+  if(KI.some(p=>p.t==='G'||p.t==='MG')) kt.push('Schickt die Kinder mit viel Energie vor der Bescherung raus zum Toben, dann klappt das Stillsitzen danach viel leichter.');
+  if(KI.some(p=>p.t==='P'||p.t==='R')) kt.push('Richtet für die ruhigeren Kinder einen Platz ein, an den sie sich zurückziehen können, mit Decke, Buch oder Lieblingsspielzeug.');
+  if(KI.some(p=>p.t==='M')) kt.push('Erzählt den Kindern vorher, wie der Tag abläuft. Wer weiß, was kommt, muss sich nicht wehren.');
+  if(KI.some(p=>p.stufe==='baby')) kt.push('Babys brauchen Ruhe und ihren gewohnten Rhythmus. Ein ruhiges Zimmer zum Schlafen ist wichtiger als jedes Geschenk.');
+  kt.push('Kein Kind muss jemandem ein Bussi geben oder auf den Schoß, wenn es nicht will.','Nicht alle Geschenke auf einmal. Ein paar dürfen auch am nächsten Tag ausgepackt werden.');
+  h+='<div class="card kinder"><div class="kicker">Mit Kindern feiern</div><h3 class="t">So plant ihr Weihnachten mit '+KI.map(p=>esc(p.name)).join(', ').replace(/, ([^,]*)$/,' und $1')+'</h3><ul class="tipps">'+kt.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';}
  // Personen
- L.forEach(p=>{const T=TYP[p.t], Fe=FEIERT[p.t], n=p.name;
+ L.forEach(p=>{if(p.stufe!=='erw') return kindKarte(p); const T=TYP[p.t], Fe=FEIERT[p.t], n=p.name;
   h+='<div class="card pers f-'+T.farbe+'"><div class="pkopf"><span class="s">'+T.sym+'</span><div><div class="kicker" style="margin:0">'+esc(typname(p))+'</div><h3 class="t" style="margin:0">'+esc(n)+'</h3></div></div>'
   +'<p>'+F(T.kurz,n)+'</p><div class="satz">„'+esc(T.satz)+'“<small>So klingt es, wenn es '+esc(n)+' reicht</small></div>'
   +'<div class="zwei"><div><h4>So feiert '+esc(n)+' gern</h4><p>'+F(Fe[0],n)+'</p></div><div><h4>Was vorher hilft</h4><p>'+F(Fe[1],n)+'</p></div></div>'
@@ -1045,8 +1101,7 @@ function zeigen(L){
   +'<h4>Was hilft</h4><ul>'+T.hilft.map(t=>'<li>'+F(t,n)+'</li>').join('')+'</ul>'
   +'<h4>Diese Sätze lässt du bei '+esc(n)+' besser weg</h4><ul class="nein">'+T.aus.map(t=>'<li>'+Fp(t,n)+'</li>').join('')+'</ul>';
   if(p.c){
-   const ds=p.c.planets_design.find(x=>x.body==='Sonne'), k=(ds.ton<=3?'L':'R')+ds.farbe, E=ESSEN[k];
-   if(E) h+='<div class="essen"><h4>🍽️ Beim Essen · '+esc(E[0])+'</h4><p>'+F(E[1],n)+'</p></div>';
+   h+=essenBox(p);
    const a=AUT[p.c.authority]; if(a) h+='<div class="extra"><h4>Wenn du etwas fragen willst</h4><p>'+F(a,n)+'</p></div>';
    const def=new Set(p.c.centers_defined), off=OFFEN.filter(o=>!def.has(o[0])&&!(o[0]==='Sakral'&&(p.t==='P'||p.t==='M'||p.t==='R'))).slice(0,2);
    if(off.length) h+='<div class="extra"><h4>Worauf '+esc(n)+' achten darf</h4>'+off.map(o=>'<p>'+F(o[1],n)+'</p>').join('')+'</div>';
