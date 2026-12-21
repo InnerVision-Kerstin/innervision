@@ -137,6 +137,16 @@ details.alle summary{cursor:pointer;font-weight:700;color:var(--salbeid)}
 .info .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .info .links a{border:1.5px solid var(--text);color:var(--text);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700}
 .info .links a.h{background:var(--text);color:#fff}
+.angebot{border:2px solid var(--salbei);background:var(--salbeih)}
+.angebot .t{margin:0 0 8px}
+.angebot p{margin:8px 0}
+.angebot .preis{background:#fff;border-radius:14px;padding:12px 16px;font-size:17px}
+.angebot .klein2{font-size:14px;color:var(--rinde);margin-top:4px}
+.angebot .geschenk{font-style:italic;color:var(--rinde)}
+.angebot .preis b{color:var(--salbeid);margin-left:6px}
+.angebot .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.angebot .links a{border:1.5px solid var(--text);color:var(--text);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700;background:#fff}
+.angebot .links a.h{background:var(--text);color:#fff}
 .fuss{text-align:center;color:var(--rinde);font-size:13px;margin-top:26px}
 @media(max-width:600px){.form,.seiten,.sits,.infos,.planeten,.pfeile{grid-template-columns:1fr}.kopf h1{font-size:32px}.held h2{font-size:28px}.zahlen b{font-size:20px}}
 .person{border:1.5px solid var(--linie);border-radius:18px;padding:16px;margin-bottom:14px;background:var(--grund)}
@@ -218,6 +228,19 @@ details.abschnitt[open]>summary h3{margin-bottom:6px}
   <button class="loesch" id="loeschen" type="button">Gespeicherte Daten löschen</button>
  </div>
  <div id="ergebnis"></div>
+ <div class="card noprint angebot" id="angebot" hidden>
+  <div class="kicker">Das war nur ein kleiner Blick</div>
+  <h3 class="t">Deine Human Design Analyse</h3>
+  <p>In deinem Design steckt noch viel mehr. Deine Talente, wie du gut entscheidest und was du wirklich brauchst, damit du nicht mehr für alle da bist, nur nicht für dich.</p>
+  <p>In der Human Design Analyse schauen wir uns dein ganzes Design an, oder das deines Kindes, in einfachen Worten und mit Blick auf euren Alltag.</p>
+  <p class="preis">Human Design Analyse für Erwachsene <b>222 Euro</b></p>
+  <p class="preis">Human Design Analyse für Kinder <b>149 Euro</b></p>
+  <p class="preis">Talenteheft für Kinder oder Erwachsene <b>9 Euro</b></p>
+  <p class="klein2">Weitere Angebote, zum Beispiel das Entscheidungsheft, gibt es auf Anfrage.</p>
+  <p class="geschenk">🎁 Auch als Geschenk zu Weihnachten, zum Geburtstag oder für jemanden, der gerade auf der Suche nach sich selbst ist.</p>
+  <p>Wenn du dich selbst besser kennenlernen willst, schreib mir.</p>
+  <div class="links"><a class="h" href="https://wa.me/436764753114" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:office@innervision.at?subject=Human%20Design%20Analyse">E-Mail an mich</a></div>
+ </div>
  <div class="card noprint anl">
   <div class="kicker">Für alle Feiertage</div>
   <h3 class="t">So hast du den Rechner immer am Handy</h3>
@@ -1163,6 +1186,10 @@ function zeigen(L){
 
 if(alt&&alt.length){setTimeout(()=>{try{window._still=true;$('los').click();$('fehler').textContent='';}catch(e){}},50);}
 
+</script>
+<script>
+(function(){var e=document.getElementById('ergebnis'),b=document.getElementById('angebot');if(!e||!b)return;
+function z(){b.hidden=!e.innerHTML.trim();}new MutationObserver(z).observe(e,{childList:true,subtree:true});z();})();
 </script>
 </body>
 </html>
