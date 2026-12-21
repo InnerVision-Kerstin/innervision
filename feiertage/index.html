@@ -151,6 +151,7 @@ details.alle summary{cursor:pointer;font-weight:700;color:var(--salbeid)}
 .sogehts b{display:block;color:var(--salbeid);margin-bottom:4px}
 .sogehts ol{margin:0;padding-left:20px}
 .sogehts li{margin:6px 0;line-height:1.5}
+.sogehts .wunsch{margin:10px 0 0;font-style:italic;color:var(--rinde)}
 .sogehts a{color:var(--salbeid);font-weight:700}
 .fuss{text-align:center;color:var(--rinde);font-size:13px;margin-top:26px}
 @media(max-width:600px){.form,.seiten,.sits,.infos,.planeten,.pfeile{grid-template-columns:1fr}.kopf h1{font-size:32px}.held h2{font-size:28px}.zahlen b{font-size:20px}}
@@ -224,22 +225,24 @@ details.abschnitt[open]>summary h3{margin-bottom:6px}
   <div class="sogehts noprint">
    <b>So verwendest du den Rechner</b>
    <ol>
-    <li>Trag vor dem Fest dich und deine Familie ein. Alles bleibt auf deinem Handy gespeichert, du tippst es nur einmal ein.</li>
+    <li>Trag vor dem Fest dich und alle ein, die mitfeiern, bis zu zwölf Personen. Du brauchst nur Geburtsdatum, Geburtszeit und Geburtsort. Alles bleibt auf deinem Handy gespeichert, bis du auf Neu berechnen tippst.</li>
     <li>Leg dir den Rechner wie eine App auf den Startbildschirm, <a href="#app">so geht das</a>.</li>
     <li>Wird es beim Fest plötzlich komisch oder ungut, schau schnell rein. Dort siehst du, was der Energietyp dieser Person jetzt braucht, und kannst gut reagieren, statt dich zu ärgern.</li>
    </ol>
+   <p class="wunsch">Dann steht einem friedlichen Familienfest nichts mehr im Weg. Viel Spaß und viel Freude dabei! Und wenn du mehr wissen willst, melde dich gerne bei mir.</p>
   </div>
  </div>
  <div class="card noprint" id="formular">
   <div class="kicker">Wer feiert mit?</div>
-  <p class="unter">Trag dich selbst und deine Familie ein. Wenn du von jemandem die Geburtszeit nicht weißt, aber den Typ kennst, kannst du ihn einfach auswählen.</p>
+  <p class="unter">Trag dich selbst und deine Familie ein, bis zu zwölf Personen, also alle, die mit am Tisch sitzen. Du brauchst von jedem nur Geburtsdatum, Geburtszeit und Geburtsort. Wenn du von jemandem die Geburtszeit nicht weißt, aber den Typ kennst, kannst du ihn einfach auswählen.</p>
   <div class="gesp" id="gespeichert">Deine Familie ist gespeichert und schon eingetragen. Du kannst jederzeit etwas ändern oder jemanden dazunehmen.</div>
   <div id="leute"></div>
   <button class="zweit" id="dazu" type="button">Noch jemanden dazu</button>
   <button class="haupt" id="los" type="button">Unsere Feiertage anschauen</button>
   <div class="fehler" id="fehler"></div>
   <p class="hinweis">Alles wird hier auf deinem Gerät gerechnet und auch nur dort gespeichert. Die Geburtsdaten gehen nirgends hin.</p>
-  <button class="loesch" id="loeschen" type="button">Gespeicherte Daten löschen</button>
+  <button class="zweit" id="loeschen" type="button">Neu berechnen</button>
+  <p class="hinweis">Deine Familie bleibt gespeichert, bis du auf Neu berechnen tippst. Dann ist alles leer und du kannst von vorne anfangen.</p>
  </div>
  <div id="ergebnis"></div>
  <div class="card noprint angebot" id="angebot" hidden>
@@ -1098,7 +1101,7 @@ if(alt&&alt.length){alt.forEach(p=>{zeile();const d=$('leute').lastElementChild;
  $('gespeichert').style.display='block';}
 else{zeile(); zeile();}
 $('leute').addEventListener('input',speichern); $('leute').addEventListener('change',speichern);
-$('loeschen').onclick=()=>{try{localStorage.removeItem(SPEICHER);}catch(e){} $('leute').innerHTML='';nr=0;zeile();zeile();$('gespeichert').style.display='none';$('ergebnis').style.display='none';};
+$('loeschen').onclick=()=>{try{localStorage.removeItem(SPEICHER);}catch(e){} try{$('ergebnis').innerHTML='';window.scrollTo({top:0,behavior:'smooth'});}catch(e){} $('leute').innerHTML='';nr=0;zeile();zeile();$('gespeichert').style.display='none';$('ergebnis').style.display='none';};
 $('dazu').onclick=()=>{if(document.querySelectorAll('.person').length>=12)return;zeile();};
 $('los').onclick=()=>{
  $('fehler').textContent=''; const L=[]; let fehler='';
