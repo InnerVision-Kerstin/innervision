@@ -222,6 +222,14 @@ details.abschnitt[open]>summary h3{margin-bottom:6px}
  .pers{break-inside:auto;page-break-inside:auto}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+.schnell{text-align:center;background:linear-gradient(180deg,#F4E4EA,#fff 75%)}
+.schnell h2{font-size:26px;margin:12px 0 10px}
+.schnell p{margin:0 0 10px}
+.schnell a.haupt,.testnach a.haupt{text-decoration:none;text-align:center;background:#8B3A55}
+.testnach{text-align:center}
+.testnach h2{font-size:24px;margin:10px 0 10px}
+.ohnezeit{background:#F4E4EA;border-radius:14px;padding:12px 16px;margin:10px 0 4px;font-size:15px}
+.ohnezeit a{color:#8B3A55;font-weight:700}
 </style>
 </head>
 <body>
@@ -243,9 +251,17 @@ details.abschnitt[open]>summary h3{margin-bottom:6px}
   </div>
   </details>
  </div>
+ <div class="card noprint schnell" id="schnell">
+  <div class="etikett">Der schnelle Einstieg</div>
+  <h2>Wie bist du gerade unterwegs?</h2>
+  <p>Damit du nicht jedes Jahr dasselbe Chaos erlebst. Und nicht jedes Jahr denkst, oh Gott, schon wieder Weihnachten. Vielleicht lebst du gerade ein bisschen gegen dein Design.</p>
+  <p>Der Weihnachtstest dauert ein paar Minuten und geht ganz ohne Geburtsdaten.</p>
+  <a class="haupt" href="../weihnachtstest/">Zum Weihnachtstest</a>
+ </div>
  <div class="card noprint" id="formular">
   <div class="kicker">Wer feiert mit?</div>
   <p class="unter">Trag dich selbst und deine Familie ein, bis zu zwölf Personen, also alle, die mit am Tisch sitzen. Du brauchst von jedem nur Geburtsdatum, Geburtszeit und Geburtsort. Wenn du von jemandem die Geburtszeit nicht weißt, aber den Typ kennst, kannst du ihn einfach auswählen.</p>
+  <div class="ohnezeit">Du weißt deine Geburtszeit nicht? <a href="../weihnachtstest/">Mach den Weihnachtstest</a>, der geht ganz ohne.</div>
   <div class="gesp" id="gespeichert">Deine Familie ist gespeichert und schon eingetragen. Du kannst jederzeit etwas ändern oder jemanden dazunehmen.</div>
   <div id="leute"></div>
   <button class="zweit" id="dazu" type="button">Noch jemanden dazu</button>
@@ -256,6 +272,12 @@ details.abschnitt[open]>summary h3{margin-bottom:6px}
   <p class="hinweis">Deine Familie bleibt gespeichert, bis du auf Neu berechnen tippst. Dann ist alles leer und du kannst von vorne anfangen.</p>
  </div>
  <div id="ergebnis"></div>
+ <div class="card noprint testnach" id="testnach" hidden>
+  <div class="etikett">Und jetzt du</div>
+  <h2>Lebst du gerade gegen dein Design?</h2>
+  <p>Jetzt weißt du, wie du gebaut bist. Mach noch den Weihnachtstest, dann siehst du, wie du gerade unterwegs bist und wo du dich verbiegst.</p>
+  <a class="haupt" href="../weihnachtstest/">Zum Weihnachtstest</a>
+ </div>
  <div class="card noprint angebot" id="angebot" hidden>
   <div class="kicker">Das war nur ein kleiner Blick</div>
   <h3 class="t">Deine Human Design Analyse</h3>
@@ -1219,7 +1241,7 @@ if(alt&&alt.length){setTimeout(()=>{try{window._still=true;$('los').click();$('f
 </script>
 <script>
 (function(){var e=document.getElementById('ergebnis'),b=document.getElementById('angebot');if(!e||!b)return;
-function z(){b.hidden=!e.innerHTML.trim();}new MutationObserver(z).observe(e,{childList:true,subtree:true});z();})();
+var t=document.getElementById('testnach');function z(){b.hidden=!e.innerHTML.trim();if(t)t.hidden=b.hidden;}new MutationObserver(z).observe(e,{childList:true,subtree:true});z();})();
 </script>
 </body>
 </html>
