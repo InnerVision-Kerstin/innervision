@@ -211,6 +211,7 @@ details.abschnitt[open]>summary::after{content:'−'}
 details.abschnitt>summary h3{margin-bottom:0}
 details.abschnitt[open]>summary h3{margin-bottom:6px}
 @media print{details.mehr>summary,details.abschnitt>summary::after{display:none}}
+.mittisch p{margin:0 0 10px}.mittisch .ueber{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--salbeid);margin-top:14px}
 .satz2{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#6E3A34;margin:6px 0}
 @media(max-width:600px){.zwei{grid-template-columns:1fr}}
 @media print{
@@ -1188,6 +1189,12 @@ function zeigen(L){
  if(emo) tips.push('Große Entscheidungen dürfen bis Jänner warten. Wer emotional ist, braucht eine Nacht dazu.');
  tips.push('Jeder darf gehen, wenn es genug ist. Ein schöner kurzer Abend ist mehr wert als ein langer anstrengender.');
  h+='<ul class="tipps">'+tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';
+ h+='<div class="card mittisch"><div class="kicker">Bevor es um die Typen geht</div><h3 class="t">Was an Weihnachten oft mit am Tisch sitzt</h3>'
+  +'<p>Weihnachten ist selten nur ein Fest. Mit am Tisch sitzen oft auch Erwartungen, alte Familienregeln und Menschen, die fehlen.</p>'
+  +'<p><b>Die Erwartungen.</b> Bei uns feiert man so. Bei uns kommt man immer. Bei uns muss alles perfekt sein. Viele davon hat nie jemand laut ausgesprochen, und trotzdem halten sich alle daran. Oft fühlt sich dann ein Nein an wie Verrat, obwohl es nur ehrlich ist.</p>'
+  +'<p><b>Die Missverständnisse.</b> Ganz viel Streit entsteht, weil jeder anders gebaut ist. Die eine braucht Ruhe, der andere Action. Der eine sagt sofort Ja, die andere braucht eine Nacht. Wenn man das nicht weiß, fühlt es sich an wie Ablehnung. Genau dafür ist dieser Rechner da.</p>'
+  +'<details class="mehr"><summary>Die, die fehlen</summary><p>An Weihnachten spürt man besonders, wer nicht mehr da ist. Menschen, die gestorben sind. Und auch Menschen, die sich irgendwann zurückgezogen haben, weil sie sich nicht verstanden gefühlt haben. Diese Trauer darf da sein, auch mitten im Fest. Vielleicht zündet ihr eine Kerze für sie an, oder ihr erzählt euch eine Geschichte, an die ihr euch gern erinnert.</p><p>Und wenn es dir gerade zu schwer wird, hol dir Unterstützung bei Menschen, die dir guttun.</p></details>'
+  +'<p class="ueber">Du kannst niemanden ändern. Aber du kannst verstehen, warum jemand so ist, wie er ist. Und das macht schon ganz viel leichter.</p></div>';
  const KI=L.filter(p=>p.stufe!=='erw');
  if(KI.length){const kt=['Plant den Tag nach den Kindern und nicht nach den Erwachsenen. Die Schlafenszeiten bleiben auch zu Weihnachten.','Lieber zwei kleine Besuche als ein Marathon an einem Tag.'];
   if(KI.some(p=>p.t==='G'||p.t==='MG')) kt.push('Schickt die Kinder mit viel Energie vor der Bescherung raus zum Toben, dann klappt das Stillsitzen danach viel leichter.');
