@@ -95,11 +95,11 @@ footer{text-align:center;font-size:13px;color:var(--mut)}a{color:var(--brown)}
 <p>Wann posten, verkaufen, klären, starten oder ausruhen. Gerechnet aus deinen Geburtsdaten.</p></header>
 <form class="card" id="form"><div class="form">
 <div><label for="name">Name</label><input id="name" placeholder="Dein Name" autocomplete="off"></div>
-<div><label for="date">Geburtsdatum</label><input id="date" type="date" required></div>
-<div><label for="time">Geburtszeit</label><input id="time" type="time" required></div>
+<div><label for="date">Geburtsdatum</label><input id="date" type="text" inputmode="numeric" maxlength="10" placeholder="z.B. 24.12.1980" autocomplete="off" required></div>
+<div><label for="time">Geburtszeit</label><input id="time" type="text" inputmode="numeric" maxlength="5" placeholder="z.B. 14:10" autocomplete="off" required></div>
 <div class="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off" required><div class="list" id="list" hidden></div></div>
 <div><label for="year">Kalenderjahr</label><input id="year" type="number" min="2020" max="2099" required></div>
-</div><button class="main">Kalender berechnen</button><p class="err" id="err" role="alert"></p></form>
+</div><p style="font-size:14px;color:var(--mut);margin:10px 0 0">Tipp einfach nur die Zahlen ein, Punkte und Doppelpunkt kommen von selbst.</p><button class="main">Kalender berechnen</button><p class="err" id="err" role="alert"></p></form>
 <main id="res" hidden>
 <div class="card"><h2 id="who"></h2><p id="whoSub"></p><div class="next" id="next"></div></div>
 <div class="row" id="view"><button data-today="1">Heute</button><button data-v="d">Tagestransit</button><button data-v="m">Monat</button><button data-v="y">Ganzes Jahr</button></div>
@@ -842,13 +842,29 @@ function pages(what){
   $('print').innerHTML=what==='d'?e():what==='y'?y():what==='m'?m(mon):(what==='all'?y():'')+MON.map((_,i)=>m(i)).join('');
 }
 window.printPages=pages;
+// Zahlen direkt eintippen, Trennzeichen setzen sich selbst. 24121980 wird 24.12.1980, 1410 wird 14:10
+// erste = höchste Zahl, mit der Tag, Monat oder Stunde beginnen kann. 8 wird deshalb gleich 08
+function zahlen(v,lens,sep,erste){
+  const out=[];let rest=v,i=0;
+  for(;i<lens.length;i++){const m=rest.match(/^\D*(\d*)/),d=m[1].slice(0,+m[1][0]>erste[i]?1:lens[i]);if(!d)break;rest=rest.slice(m[0].length-m[1].length+d.length);
+    const zu=d.length<lens[i]&&(+d[0]>erste[i]||/^\D/.test(rest)&&i<lens.length-1);out.push(zu?d.padStart(lens[i],'0'):d);if(d.length<lens[i]&&!zu){i=99;break;}}
+  return out.join(sep)+(i<lens.length&&out.length?sep:'');
+}
+for(const [id,l,sep,er] of [['date',[2,2,4],'.',[3,1,9]],['time',[2,2],':',[2,9]]]){const e=$(id);
+  e.addEventListener('input',ev=>{if((ev.inputType||'').startsWith('delete')||e.selectionStart<e.value.length)return;e.value=zahlen(e.value,l,sep,er);});
+  e.addEventListener('blur',()=>{e.value=zahlen(e.value,l,sep,er);});}
+const isoD=v=>{const m=v.trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return'';const u=new Date(Date.UTC(+m[3],m[2]-1,+m[1]));return +m[3]>=1900&&u<=new Date()&&u.getUTCDate()===+m[1]&&u.getUTCMonth()===m[2]-1?`${m[3]}-${m[2]}-${m[1]}`:'';};
+const isoT=v=>{const m=v.trim().match(/^(\d{2}):(\d{2})$/);return m&&m[1]<24&&m[2]<60?m[0]:'';};
 function run(){
   $('err').textContent='';
   try{
     const q=$('place').value.trim(),hit=picked&&picked.q===q?picked:H.searchPlaces(q,1)[0],y=+$('year').value;
     if(!hit){$('err').textContent='Diesen Ort finde ich nicht. Nimm bitte den nächstgrößeren Ort.';return;}
-    if(!$('date').value||!$('time').value||!(y>=2020&&y<=2099)){$('err').textContent='Bitte Geburtsdatum, Geburtszeit und ein Jahr von 2020 bis 2099 eintragen.';return;}
-    S=build(H.compute($('date').value,$('time').value,hit.tz,hit.label,$('name').value),y);
+    const D=isoD($('date').value),T=isoT($('time').value);
+    if(!D){$('err').textContent='Schau bitte aufs Geburtsdatum. Tag, Monat und das Jahr mit vier Zahlen, zum Beispiel 24.12.1980.';return;}
+    if(!T){$('err').textContent='Schau bitte auf die Geburtszeit. Vier Zahlen, zum Beispiel 0830 oder 1410.';return;}
+    if(!(y>=2020&&y<=2099)){$('err').textContent='Beim Kalenderjahr geht 2020 bis 2099.';return;}
+    S=build(H.compute(D,T,hit.tz,hit.label,$('name').value),y);
     const t=today(),c=S.chart,from=S.days.find(x=>y===t.y&&x.m===t.m&&x.d===t.d);
     sel=from?from.i:0;mon=S.days[sel].m;
     $('who').textContent=(c.name?c.name+', d':'D')+'ein Kalender '+y;
@@ -875,7 +891,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!e.t
   else if(b.id==='inst'){if(ask){ask.prompt();ask=null;}else{$('steps').open=true;$('steps').scrollIntoView();}}
   else if(s.p){pages(s.p);setTimeout(()=>window.print(),50);}});
 {const t=today();$('year').value=t.m===11?t.y+1:t.y;
-try{const v=JSON.parse(localStorage.getItem('iv-zeigdich'));if(v)['name','date','time','place'].forEach((i,n)=>$(i).value=v[n]);if(v)run();}catch(e){}}
+try{const v=JSON.parse(localStorage.getItem('iv-zeigdich'));if(v)['name','date','time','place'].forEach((i,n)=>$(i).value=v[n]);
+  $('date').value=$('date').value.replace(/^(\d{4})-(\d{2})-(\d{2})$/,'$3.$2.$1');if(v)run();}catch(e){}}
 window.__S=()=>S;
 }
 </script></body></html>
