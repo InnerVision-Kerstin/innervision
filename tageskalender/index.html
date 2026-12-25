@@ -102,7 +102,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:8px 6px;b
 @media(max-width:640px){.reiter{flex-wrap:wrap;border-radius:26px;width:100%;justify-content:space-between}.reiter [data-r=gross]{flex:1 0 100%}}
 #gross>h3{margin:28px 0 10px}#gross>p{max-width:65ch}.gb{background:var(--karte);border-radius:14px;padding:14px 16px;max-width:75ch}
 .hak{display:flex;gap:12px;align-items:center;min-height:48px;padding:6px 0}.hak+.hak{border-top:1px solid var(--linie)}.hak input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--blau)}#gstand{margin-top:10px;font-weight:500}
-.gt{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.gt button{text-align:left;border:0;border-radius:14px;background:var(--karte);padding:12px 16px;min-height:64px}.gt b{display:block;font-weight:600;margin-bottom:6px}.gt .leg{display:inline-block;margin:0 6px 4px 0}
+.gt{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.gt button{text-align:left;border:0;border-radius:14px;background:var(--karte);padding:12px 16px;min-height:64px}.gt b{display:block;font-weight:600;margin-bottom:6px}.gt .wn{display:block;font-size:14px;margin:4px 0 3px}.gt .leg{display:inline-block;margin:0 6px 4px 0}
 .gb ul{margin:0;padding-left:20px;display:grid;gap:8px}.hilf{border:2px solid #c0594c;margin-top:16px}.hilf a{font-weight:600;white-space:nowrap}
 .vk{display:grid;gap:12px;margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.vk article{background:var(--karte);border-radius:14px;padding:16px 18px}.vk p{margin-top:8px}.vk p b{font-weight:600;display:block}
 textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--linie);background:var(--karte);padding:12px 14px;font-size:16px}
@@ -501,6 +501,9 @@ herz:[1,'Frag dich, ob du es wirklich willst und was du davon hast. Wenn du es n
 g:[1,'Erzähl es jemandem, der dir nur zuhört. Hör dir dabei selbst zu, da ist deine Antwort drin.'],
 mental:[3,'Red mit ein paar Menschen darüber, denen du vertraust, und das an einem Ort, wo es dir gut geht. Nicht ihr Rat zählt, sondern was du dabei selber sagst.'],
 mond:[28,'Nimm dir einen ganzen Mond lang Zeit, das sind 28 Tage. Darum fangen deine Tage hier erst danach an.']};
+
+// So geht man mit jemandem um, der anders entscheidet
+const REIFEMIT={solar:'braucht ein paar Nächte. Frag ruhig zweimal und nimm die erste Antwort noch nicht als letzte.',sakral:'antwortet am besten auf eine Frage mit Ja oder Nein. Frag direkt und lass den Bauch antworten.',milz:'spürt es sofort und ganz leise. Frag nach dem ersten Gefühl und rede es nicht weg.',herz:'muss es selbst wollen. Frag, was der eigene Wunsch ist, und versuch nicht zu überreden.',g:'merkt es beim Reden. Hör zu und gib nicht gleich einen Rat.',mental:'braucht Gespräche mit mehreren Menschen und einen guten Ort dafür.',mond:'braucht rund 28 Tage. Gib so viel Zeit, wie es geht.'};
 </script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),zw=n=>String(n).padStart(2,'0');
@@ -539,7 +542,7 @@ const bester=(w,n)=>w.rang.reduce((b,r,i)=>r[n]>w.rang[b][n]?i:b,0);
 // Mondlauf von 0 bis 24 Uhr
 const mondtag=(y,n)=>{const a=+utc(y,0,1+n,0,0,WIEN),e=+utc(y,0,2+n,0,0,WIEN),g=t=>tor(mond(A.MakeTime(new Date(t)))).t,l=[[a,g(a)]];
   for(let t=a;t<e;){const v=Math.min(t+36e5,e),z=g(v);if(z!=l.at(-1)[1]){let x=t,o=v;while(o-x>3e4){const m=(x+o)/2;g(m)==l.at(-1)[1]?x=m:o=m}l.push([o,z])}t=v}if(e-l.at(-1)[0]<6e4)l.pop();return l};
-const[hy,hn]=jetzt(),st={p:[],akt:null,j:Math.min(BISJ,Math.max(VONJ,hy)),n:hn,m:dat(hy,hn).getUTCMonth(),mj:0,b:'alle',r:'monat',form:false,no:{},ort:null,g:'trennung',ha:{}};st.mj=st.j;
+const[hy,hn]=jetzt(),st={p:[],akt:null,j:Math.min(BISJ,Math.max(VONJ,hy)),n:hn,m:dat(hy,hn).getUTCMonth(),mj:0,b:'alle',r:'monat',form:false,no:{},ort:null,g:'trennung',ha:{},mit:''};st.mj=st.j;
 const SP='iv-transit-1';let ohne=false;
 const merke=()=>{try{localStorage.setItem(SP,JSON.stringify({p:st.p,akt:st.akt,no:st.no}))}catch{ohne=true}};
 const wer=()=>st.p.find(x=>x.id==st.akt)||null;
@@ -569,17 +572,20 @@ function kalender(){const y=st.mj,p=wer(),w=wert(p,y),J=jahr(y),bi=BK.indexOf(st
 const FEI={},feiertag=(y,n)=>(FEI[y]??=(()=>{const a=y%19,b=y/100|0,c=y%100,d=b/4|0,e=b%4,f=(b+8)/25|0,g=(b-f+1)/3|0,h=(19*a+b-d-g+15)%30,i=c/4|0,k=c%4,l=(32+2*e+2*i-h-k)%7,m=(a+11*h+22*l)/451|0,o=h+l-7*m+114,O=nr(y,(o/31|0)-1,o%31+1);
   return new Set([[0,1],[0,6],[4,1],[7,15],[9,26],[10,1],[11,8],[11,24],[11,25],[11,26],[11,31]].map(x=>nr(y,...x)).concat([O,O+1,O+39,O+50,O+60]))})()).has(n);
 const vollnah=(y,n)=>[-1,0,1].some(d=>{let q=n+d,j=y;if(q<0){j--;q+=lang(j)}else if(q>=lang(j)){q-=lang(j);j++}return j>=VONJ&&j<=BISJ&&jahr(j).ph[q]?.[0]=='voll'});
-function gtage(p,G){const c=cha(p),i=G.b.map(b=>BK.indexOf(b)),a=c?REIFE[c.aut][0]:1,l=[];let y=hy,n=hn+a;
+const mitwem=()=>st.akt&&st.mit!=st.akt?st.p.find(x=>x.id==st.mit)||null:null;
+function gtage(P,G){const i=G.b.map(b=>BK.indexOf(b)),a=Math.max(...P.map(p=>p?REIFE[cha(p).aut][0]:1)),l=[];let y=hy,n=hn+a;
   for(let k=0;k<90;k++,n++){while(n>=lang(y)){n-=lang(y);y++}if(y<VONJ||y>BISJ)continue;if(G.we?.includes(dat(y,n).getUTCDay())||feiertag(y,n)||vollnah(y,n))continue;
-    const w=wert(p,y),s=i.map(x=>w.st[x][n]);if(Math.min(...s)<2)continue;const r=i.map(x=>w.rang[x][n]);l.push({y,n,s,k,v:Math.min(...r)*2+Math.max(...r)})}
+    const W=P.map(p=>wert(p,y)),s=W.map(w=>i.map(x=>w.st[x][n]));if(Math.min(...s.flat())<2)continue;const r=W.flatMap(w=>i.map(x=>w.rang[x][n]));l.push({y,n,s,k,v:Math.min(...r)*2+Math.max(...r)})}
   const o=[];for(const x of l.sort((a,b)=>b.v-a.v)){if(o.every(z=>Math.abs(z.k-x.k)>3))o.push(x);if(o.length==6)break}return o.sort((a,b)=>a.k-b.k)}
 function gstand(){const G=GROSS[st.g],o=G.f.length-G.f.filter((_,i)=>st.ha[(st.akt||'')+st.g+i]).length;$('gstand').textContent=!o?'Alles angehakt. Dann such dir unten einen Tag aus.':o==1?'Eines ist noch offen. Schau dir das zuerst an, dann wird es leichter.':`${o} Sachen sind noch offen. Schau dir die zuerst an, dann wird es leichter.`}
-function gross(){const p=wer(),c=cha(p),G=GROSS[st.g],T=gtage(p,G);
+function gross(){const p=wer(),c=cha(p),G=GROSS[st.g],m=mitwem(),P=m?[p,m]:[p],T=gtage(P,G),an=st.p.filter(x=>x.id!=st.akt);
   $('gthema').innerHTML=Object.keys(GROSS).map(k=>`<button type="button" data-g="${k}" aria-pressed="${k==st.g}">${GROSS[k].n}</button>`).join('');
   $('gross').innerHTML=`<p>Ob du es machst, sagt dir kein Tag. Das entscheidest du. Der Kalender hilft dir nur, wann du es sagst oder unterschreibst.</p>${G.h?`<p class="gb hilf">${G.h}</p>`:''}
-  <h3>${p?`So kommst du zu deinem Ja, ${esc(p.name)}`:'So kommst du zu deinem Ja'}</h3><p class="gb">${c?REIFE[c.aut][1]:'Schlaf ein paar Nächte drüber und schau, ob es gleich bleibt. Mit deinen Geburtsdaten siehst du hier, wie du am besten entscheidest.'}</p>
+  <h3>Betrifft es noch jemanden?</h3>${p&&an.length?`<div class="ber" id="gmit"><button type="button" data-m="" aria-pressed="${!m}">Nur mich</button>${an.map(x=>`<button type="button" data-m="${x.id}" aria-pressed="${m==x}">Mit ${esc(x.name)}</button>`).join('')}</div>`:`<p class="gb">${st.p.length>1?'Tipp ganz oben zuerst auf deinen Namen.':st.p.length?'Tipp ganz oben auf „Noch jemand dazu“ und leg zum Beispiel deinen Partner an.':'Leg ganz oben dich und zum Beispiel deinen Partner an.'} Dann siehst du hier, wie jeder von euch entscheidet und welche Tage für beide passen.</p>`}
+  <h3>${p?`So kommst du zu deinem Ja, ${esc(p.name)}`:'So kommst du zu deinem Ja'}</h3><p class="gb">${c?REIFE[c.aut][1]:'Schlaf ein paar Nächte drüber und schau, ob es gleich bleibt. Mit deinen Geburtsdaten siehst du hier, wie du am besten entscheidest.'}</p>${m?`
+  <h3>So entscheidet ${esc(m.name)}</h3><p class="gb">${esc(m.name)} ${REIFEMIT[cha(m).aut]}</p>`:''}
   <h3>Bist du so weit?</h3><div class="gb">${G.f.map((f,i)=>`<label class="hak"><input type="checkbox" data-h="${i}"${st.ha[(st.akt||'')+st.g+i]?' checked':''}><span>${f}</span></label>`).join('')}<p id="gstand" aria-live="polite"></p></div>
-  <h3>${p?'Deine Tage dafür':'Gute Tage dafür'}</h3><p style="margin-bottom:12px">${G.w}</p>${T.length?`<div class="gt">${T.map(x=>`<button type="button" data-y="${x.y}" data-n="${x.n}"><b>${schoen(x.y,x.n,1)} ${x.y}</b>${G.b.map((b,i)=>`<span class="leg" data-b="${b}">${BEREICH[b].n} ${STUFE[x.s[i]]}</span>`).join('')}</button>`).join('')}</div>`:'<p class="gb">In den nächsten drei Monaten ist kein Tag dabei, an dem beides gut ist. Nimm einen, der für dich im Alltag passt.</p>'}<p class="klein" style="margin-top:10px">Das sind die besten Tage in den nächsten drei Monaten. Die Tage rund um Vollmond hab ich ausgelassen, weil da vieles lauter ist. Passt dir keiner, geht jeder andere Tag auch.</p>
+  <h3>${m?'Eure Tage dafür':p?'Deine Tage dafür':'Gute Tage dafür'}</h3><p style="margin-bottom:12px">${G.w}</p>${T.length?`<div class="gt">${T.map(x=>`<button type="button" data-y="${x.y}" data-n="${x.n}"><b>${schoen(x.y,x.n,1)} ${x.y}</b>${P.map((q,k)=>(m?`<span class="wn">${esc(q.name)}</span>`:'')+G.b.map((b,i)=>`<span class="leg" data-b="${b}">${BEREICH[b].n} ${STUFE[x.s[k][i]]}</span>`).join('')).join('')}</button>`).join('')}</div>`:`<p class="gb">In den nächsten drei Monaten ist kein Tag dabei, an dem ${m?'es bei euch beiden':'beides'} gut ist. Nimm einen, der ${m?'für euch':'für dich'} im Alltag passt.</p>`}<p class="klein" style="margin-top:10px">Das sind die besten Tage in den nächsten drei Monaten. Die Tage rund um Vollmond hab ich ausgelassen, weil da vieles lauter ist. Passt dir keiner, geht jeder andere Tag auch.</p>
   <h3>Damit es gut geht</h3><div class="gb"><ul>${G.t.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <h3>Lieber noch warten</h3><div class="gb"><ul><li>Du bist mitten im Streit oder total müde.</li><li>Jemand drängt dich.</li><li>Du willst nur, dass der Druck aufhört.</li></ul></div>`;gstand()}
 function notizen(){const k=Object.keys(st.no).filter(x=>st.no[x].trim()).sort();$('kopier').hidden=!k.length;
@@ -668,7 +674,7 @@ $('vgestern').onclick=()=>geh(st.j,st.n-1);$('vmorgen').onclick=()=>geh(st.j,st.
 $('vergl').addEventListener('click',e=>{const n=e.target.closest('[data-n]'),w=e.target.closest('[data-w]');if(n){geh(st.j,+n.dataset.n);$('verglteil').scrollIntoView({behavior:'smooth'})}else if(w){st.akt=w.dataset.w;st.r='monat';merke();alles();$('tagteil').scrollIntoView({behavior:'smooth'})}});
 $('gthema').addEventListener('click',e=>{const k=e.target.dataset.g;if(k){st.g=k;gross();document.querySelector(`[data-g=${k}]`).focus({preventScroll:true})}});
 $('gross').addEventListener('change',e=>{const i=e.target.dataset.h;if(i!=null){st.ha[(st.akt||'')+st.g+i]=e.target.checked;gstand()}});
-$('gross').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)geh(+b.dataset.y,+b.dataset.n,true)});
+$('gross').addEventListener('click',e=>{const q=e.target.closest('[data-m]');if(q){st.mit=q.dataset.m;gross();document.querySelector(`[data-m="${st.mit}"]`).focus({preventScroll:true});return}const b=e.target.closest('[data-n]');if(b)geh(+b.dataset.y,+b.dataset.n,true)});
 $('nliste').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const[y,m,d]=b.dataset.d.split('-').map(Number);geh(y,nr(y,m-1,d),true)}});
 $('kopier').onclick=async()=>{const t=Object.keys(st.no).filter(x=>st.no[x].trim()).sort().map(x=>x.split('-').reverse().join('.')+'\n'+st.no[x]).join('\n\n');try{await navigator.clipboard.writeText(t);$('kopier').textContent='Kopiert'}catch{$('kopier').textContent='Kopieren geht hier leider nicht'}setTimeout(()=>$('kopier').textContent='Alle Notizen kopieren',2500)};
 $('notiz').addEventListener('input',e=>{const k=key(st.j,st.n);if(e.target.value.trim())st.no[k]=e.target.value;else delete st.no[k];merke();if(st.r=='notizen')notizen()});
