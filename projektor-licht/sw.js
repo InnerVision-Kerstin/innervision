@@ -1,5 +1,5 @@
 // Projektor Licht offline. Mit Internet kommt immer die neueste Fassung.
-const N='projektor-licht-5',F=['./','astronomie.js','orte.js','chart.js','manifest.webmanifest','licht-192.png','licht-512.png','licht-48.png'];
+const N='projektor-licht-6',F=['./','astronomie.js','orte.js','chart.js','manifest.webmanifest','licht-192.png','licht-512.png','licht-48.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(F)));});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('projektor-licht-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
