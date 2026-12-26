@@ -43,7 +43,7 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 <div><label for="time">Geburtszeit</label><input id="time" inputmode="numeric" maxlength="5" placeholder="14:10" autocomplete="off"></div>
 <div id="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off"><div id="list" hidden></div></div>
 </div><p style="font-size:14px">Tipp nur die Zahlen ein, Punkte und Doppelpunkt kommen von selbst. Weißt du die Zeit nicht, lass sie leer.</p>
-<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten antippen</button><p id="err" role="alert"></p></form>
+<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button><p id="err" role="alert"></p></form>
 <button class="ghost" id="edit" hidden>Andere Geburtsdaten</button></div></header>
 <style>
 #seg{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border-radius:28px;padding:4px;margin:18px 0 0;width:fit-content;max-width:100%}
@@ -55,9 +55,13 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.t button{min-height:44px;padding:0 11px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px}.t [aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#46302c;font-weight:600}
 #wheel{display:block;width:100%;max-width:620px;height:auto;margin:6px auto}#wheel g{cursor:pointer;outline:none}#wheel g:focus-visible text{fill:#fff;text-decoration:underline}#wheel text{font-family:Poppins,sans-serif;text-anchor:middle;dominant-baseline:central}
 .leg{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.leg span{font-size:14px;border-radius:14px;padding:4px 12px}
+
+.oz{border-top:1px solid var(--line)}.oz>div:first-child{display:flex;align-items:center;gap:8px;padding:7px 0}.auf{flex:1;display:flex;align-items:center;gap:11px;min-height:48px;border:0;background:none;text-align:left;padding:0;line-height:1.35}.auf i{width:15px;height:15px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);flex:none}.auf b{display:block;font-size:17px}.auf small{display:block;font-size:13px;color:var(--mut)}
+.da{flex:none;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px;color:var(--mut)}.da[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#46302c;font-weight:600}.da[aria-pressed=true]::before{content:"✓ "}#zur{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;min-height:50px;padding:0 30px;border:0;border-radius:25px;background:var(--rose);color:#46302c;font-weight:600;box-shadow:0 4px 18px #0008}.quad .da{margin-top:10px;border-color:#2a242266;color:var(--dk);width:100%}.quad .da[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
+.mehr{padding:0 0 16px 26px;font-size:15px}.mehr h4{font:600 14px/1.3 Poppins,sans-serif;margin:14px 0 0}.mehr .chips{margin:7px 0}.oz p.warn{margin-left:26px}
 </style>
 <main class="in">
-<nav id="seg" hidden aria-label="Ansicht"><button data-v="ich">Meine Öle</button><button data-v="typ">Typ</button><button data-v="rad">Rad</button><button data-v="heute">Heute</button><button data-v="alle">Antippen</button></nav>
+<nav id="seg" hidden aria-label="Ansicht"><button data-v="oele">Öle</button><button data-v="ich">Mein Chart</button><button data-v="heute">Heute</button><button data-v="alle">Nachschauen</button></nav>
 <div id="out"></div>
 <section class="card"><h2>Bevor du ein Öl nimmst</h2>
 <p>Ätherische Öle sind stark. Ein paar Tropfen reichen, und nicht jedes ist für jeden.</p>
@@ -140,7 +144,7 @@ const LIN={
 const WARN={y:'Ysopöl kann in größerer Menge Krampfanfälle auslösen. Nicht in der Schwangerschaft und Stillzeit, nicht bei Epilepsie und nichts für Kinder',m:'Muskatnussöl kann Safrol enthalten und das gilt als krebserregend. Nur kurz riechen und nichts für kleine Kinder',n:'Nur zum Riechen, nicht auf die Haut',h:'Reizt die Haut leicht, nur sehr stark verdünnt',s:'Auf der Haut nicht in die Sonne damit',k:'Nichts für kleine Kinder',t:'Echter Salbei enthält Thujon und das ist in größerer Menge giftig. Nicht in der Schwangerschaft und nicht bei Epilepsie. Milder ist Muskatellersalbei',f:'Nicht in der Schwangerschaft und Stillzeit und nicht bei Epilepsie',e:'Nicht in der Schwangerschaft und Stillzeit',r:'Beim Kaufen muss Tanacetum annuum draufstehen. Der gewöhnliche Rainfarn ist giftig'};
 const PL={Sonne:['Sonne','wofür du leuchtest'],Erde:['Erde','was dich hält'],Mond:['Mond','was dich antreibt'],Nordknoten:['Nördlicher Mondknoten','wohin du gehst'],Suedknoten:['Südlicher Mondknoten','woher du kommst'],Merkur:['Merkur','wie du redest'],Venus:['Venus','was dir wichtig ist'],Mars:['Mars','was du noch lernst'],Jupiter:['Jupiter','wo es dir gut geht'],Saturn:['Saturn','wo du geprüft wirst'],Uranus:['Uranus','wo du anders bist'],Neptun:['Neptun','was noch verborgen ist'],Pluto:['Pluto','was sich wandelt']};
 const oel=g=>TOR[g-1],fam=o=>OEL[o][0];
-let C=null,view='ich',pick=0,noTime=false,M={};
+let C=null,view='oele',fil='alle',such='',offen='',von=null,pick=0,noTime=false,M={};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 M=load('oele-merker')||{};
 // erste = höchste Zahl, mit der Tag, Monat oder Stunde beginnen kann. 8 wird deshalb gleich 08
@@ -159,17 +163,18 @@ const isoT=v=>{const m=v.trim().match(/^(\d{2}):(\d{2})$/);return m&&m[1]<24&&m[
 const PLN=k=>(PL[k]||[k,''])[0];
 const all=()=>!C?[]:[...C.planets_personality.map(p=>({...p,b:1})),...C.planets_design.map(p=>({...p,b:0}))];
 const mark=o=>`<div class="t">${[['da','Hab ich daheim'],['ja','Mag ich'],['nein','Stinkt mir']].map(([k,n])=>`<button data-m="${k}" data-o="${o}" aria-pressed="${!!(M[o]||{})[k]}">${n}</button>`).join('')}</div>`;
+const da=o=>`<button class="da" data-m="da" data-o="${o}" aria-pressed="${!!(M[o]||{}).da}" aria-label="${o} hab ich daheim">Daheim</button>`;
 const warn=o=>OEL[o][3]?`<p class="warn">${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`:'';
 const hz=o=>OEL[o][2]?` Laut Buch ${OEL[o][2]} Hz.`:'';
 const block=(o,body)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${o}</h3><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>${body}${warn(o)}${mark(o)}</div>`;
 function quad(){
   const f=(l,b)=>l.find(p=>p.body===b),P=C.planets_personality,D=C.planets_design;
   return `<section class="card"><h2>Deine vier wichtigsten Öle</h2><p>Sie gehören zu Sonne und Erde. Das sind die vier Tore, aus denen dein Lebensthema besteht. Stell sie dir wie vier Tischbeine vor, auf denen alles andere steht.</p>
-  <div class="quad">${[[f(P,'Sonne'),'Sonne, das weißt du von dir'],[f(D,'Sonne'),'Sonne, das sehen eher die anderen'],[f(P,'Erde'),'Erde, das gibt dir Halt'],[f(D,'Erde'),'Erde, das trägt dich im Stillen']].map(([p,t])=>`<div class="${fam(oel(p.gate))}">${t}<b>${oel(p.gate)}</b>Tor ${p.gate}.${p.line}, ${KERN[p.gate]}<br><em>Wenn es zwickt<br>${GEF[p.gate][0]}</em></div>`).join('')}</div>
+  <div class="quad">${[[f(P,'Sonne'),'Sonne, das weißt du von dir'],[f(D,'Sonne'),'Sonne, das sehen eher die anderen'],[f(P,'Erde'),'Erde, das gibt dir Halt'],[f(D,'Erde'),'Erde, das trägt dich im Stillen']].map(([p,t])=>`<div class="${fam(oel(p.gate))}">${t}<b>${oel(p.gate)}</b>Tor ${p.gate}.${p.line}, ${KERN[p.gate]}<br><em>Wenn es zwickt<br>${GEF[p.gate][0]}</em>${da(oel(p.gate))}</div>`).join('')}</div>
   ${[...new Set(['Sonne','Erde'].flatMap(b=>[oel(f(P,b).gate),oel(f(D,b).gate)]))].filter(o=>OEL[o][3]).map(o=>`<p class="warn">${o}. ${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`).join('')}
   <p class="mut">Fang mit einem an. Riech am Fläschchen, wart kurz und schau, was kommt.</p></section>`;
 }
-const row=([o,h,s])=>`<div class="oel"><h3><i class="${fam(o)}"></i>${h}</h3><p><b>${o}</b><br>${s}</p>${warn(o)}</div>`;
+const row=([o,h,s])=>`<div class="oel"><h3><i class="${fam(o)}"></i>${h}</h3><p><b>${o}</b><br>${s}</p>${warn(o)}${da(o)}</div>`;
 function typ(){
   const t=TYP[C.type],a=t.an.map(([h,o,s])=>`<li><b>${h}</b><br>${o}. ${s}</li>`).join('');
   return `<section class="card"><h2>Öle für ${t.m}</h2><h3 class="sub">Das macht dich stark</h3>${t.st.map(row).join('')}<h3 class="sub">Das hilft, wenn es zwickt</h3>${t.he.map(row).join('')}
@@ -205,14 +210,8 @@ Emotional:['Emotion, der Solarplexus','Gefühle',
 Wurzel:['Wurzel','Druck und Antrieb',
 ['Du stehst unter Strom, kannst kaum sitzen und hast dir wieder viel zu viel vorgenommen.','Rundherum geht es zu und du bleibst innen ruhig.',['Oregano','Vetiver'],'Es muss nicht alles heute sein.','Young Living Peace and Calming. doTERRA Deep Blue und Elevation.'],
 ['Andere hetzen und du hetzt mit, obwohl es dir nicht guttut.','Du bleibst in deinem Tempo, auch wenn die anderen Druck machen.',['Zedernholz','Vetiver'],'Der Stress gehört den anderen.','Young Living Grounding. doTERRA Balance und Anchor.']]};
-const zkarte=(k,i)=>{const z=ZEN[k],d=z[i];return `<div class="oel"><h3><i class="${fam(d[2][0])}"></i>${z[0]}</h3><p class="mut">${z[1]}</p><p><b>${d[2].join(' und ')}</b></p><div class="gef"><p><b>Wenn es zwickt</b><br>${d[0]}</p><p><b>Wenn es dir gut geht</b><br>${d[1]}</p><p><b>Dein Satz beim Riechen</b><br>${d[3]}</p></div>${d[2].filter(o=>OEL[o][3]).map(o=>`<p class="warn">${o}. ${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`).join('')}<p class="mut">Fertige Mischungen. ${d[4]}</p></div>`;};
-function zentren(){
-  const teil=(ks,i)=>ks.length?`<section class="card"><h2>${i===2?'Deine definierten Zentren':'Deine offenen Zentren'}</h2><p>${i===2?'Hier hast du deine eigene Kraft und die ist immer da.':'Hier nimmst du viel von anderen auf. Frag dich ruhig, ob das gerade überhaupt von dir ist.'}</p>${ks.map(k=>zkarte(k,i)).join('')}<p class="mut">Buch Seite 105 bis 141.</p></section>`:'';
-  const R=Object.keys(ZEN),D=new Set(C.centers_defined);
-  return teil(R.filter(k=>!D.has(k)),3)+teil(R.filter(k=>D.has(k)),2);
-}
-const typseite=()=>`<div class="chips">${[['typ','Typ'],['profil','Profil'],['zentren','Zentren']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${teilv===k}">${n}</button>`).join('')}</div>`+{typ,profil,zentren}[teilv]();
-let teilv='typ';
+const zkarte=(k,i)=>{const z=ZEN[k],d=z[i];return `<div class="oel"><h3><i class="${fam(d[2][0])}"></i>${z[0]}</h3><p class="mut">${z[1]}</p><p><b>${d[2].join(' und ')}</b></p><div class="gef"><p><b>Wenn es zwickt</b><br>${d[0]}</p><p><b>Wenn es dir gut geht</b><br>${d[1]}</p><p><b>Dein Satz beim Riechen</b><br>${d[3]}</p></div>${d[2].filter(o=>OEL[o][3]).map(o=>`<p class="warn">${o}. ${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`).join('')}${d[2].map(o=>`<p>${d[2].length>1?o+' ':''}${da(o)}</p>`).join('')}<p class="mut">Fertige Mischungen. ${d[4]}</p></div>`;};
+let teilv='start';
 // Zwölf Profile, Buch Seite 92 bis 103. [Gabe, Öl, so geht es, wenn es zwickt, Öl, so geht es, Satz]
 const PRO={
 '1/3':['Du findest Neues heraus, probierst es aus und gibst weiter, was du dabei gelernt hast.','Zitrone','In der Früh stark verdünnt auf den Bauch unter den Rippen, im Uhrzeigersinn. Danach die Stelle nicht in die Sonne halten.','Du fühlst dich unsicher und schuldig, hast Angst zu scheitern und glaubst, du weißt noch zu wenig.','Zitrone','Einen Tropfen auf ein Taschentuch und fünf Mal ruhig atmen.','Ich weiß genug und den Rest find ich heraus.'],
@@ -228,13 +227,10 @@ const PRO={
 '6/2':['Du bist ein Vorbild, weil du dich zeigst, mit deinem Talent und allem, was an dir schön ist.','Patchouli','Stark verdünnt auf beide Leisten.','Du spürst dich selbst nicht mehr, hast wenig Vertrauen und traust auch den anderen nicht.','Cassia','Nur am Fläschchen riechen, auf der Haut brennt es leicht.','Ich bin hier sicher und darf ich sein.'],
 '6/3':['Du siehst das Gute, machst anderen Mut und stehst zu deinen Fehlern.','Schwarzfichte','Einen Tropfen auf ein Taschentuch und fünf Mal ruhig atmen.','Du hängst am Alten, lebst in der Vergangenheit und spielst den anderen etwas vor.','Weihrauch','Stark verdünnt hinter die Ohren und sanft einmassieren.','Das war einmal und heute zeig ich mich, wie ich bin.']};
 function profil(pr=C.profile,frei){
-  const p=PRO[pr],k=(h,x,o,s)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${h}</h3><p>${x}</p><p><b>${o}</b><br>${s}</p>${warn(o)}</div>`;
+  const p=PRO[pr],k=(h,x,o,s)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${h}</h3><p>${x}</p><p><b>${o}</b><br>${s}</p>${warn(o)}${da(o)}</div>`;
   const L=[...new Set(pr.split('/').map(Number))];
   return `<section class="card"><h2>Öle für ${frei?'das':'dein'} Profil ${pr}</h2>${k('Deine Gabe',p[0],p[1],p[2])}${k('Wenn es zwickt',p[3],p[4],p[5])}<div class="gef"><p><b>Dein Satz beim Riechen</b><br>${p[6]}</p></div><p class="mut">Buch Seite 92 bis 103.</p></section><section class="card"><h2>${frei?'Die':'Deine'} zwei Linien</h2>${L.map(n=>`<h3 class="sub">Linie ${n}, ${LIN[n][0]}</h3><p>${LIN[n][1]}</p>${LIN[n][2].map(row).join('')}`).join('')}</section>`;
 }
-function groups(){const g={};for(const p of all()){const o=oel(p.gate);((g[o]=g[o]||{})[p.gate]=g[o][p.gate]||[]).push(p);}
-  return Object.entries(g).map(([o,t])=>({o,t,n:Object.values(t).flat().length})).sort((a,b)=>b.n-a.n||a.o.localeCompare(b.o,'de'));}
-const kanaloele=()=>C.channels.length?`<section class="card"><h2>Die Öle deiner Kanäle</h2>${C.channels.map(c=>[...c.gates].sort((a,b)=>a-b).join('-')).map(k=>block(KAN[k][0],`<p><b>${k.replace('-',' / ')}, ${H.channelNames[k]}</b></p><p>${KAN[k][1]}</p>`)).join('')}</section>`:'';
 const RIT=[
 ['In der Früh','Lavendel oder Orange',['Setz dich hin, mach die Augen zu und atme ein paar Mal ruhig durch.','Riech am Öl und denk an einen Ort, an dem es dir gut geht.','Bleib so lange, wie es angenehm ist. Dann leg die Hände aufs Herz und fang den Tag an.'],313],
 ['Am Abend','Lavendel oder Römische Kamille',['Leg dich hin und werde mit jedem Ausatmen ein Stück schwerer.','Riech am Öl und stell dir einen Garten am Abend vor.','Leg alles, was heute war, in einen Korb und stell ihn neben das Bett.'],315],
@@ -243,12 +239,47 @@ const RIT=[
 ['Wenn du nicht einschlafen kannst','Copaiba oder Römische Kamille',['Der Punkt liegt hinter dem Ohr, unter dem Knochen, den du dort spürst. Er heißt Anmian.','Misch einen Tropfen Öl mit einem Teelöffel Mandelöl und nimm davon ein bisschen auf den Finger.','Massier die Stelle etwa drei Minuten ganz sanft.'],321],
 ['Wenn der Kopf voll ist','ein Öl, das dich ruhig macht',['Der Punkt liegt zwischen den Augenbrauen. Er heißt Yintang.','Klopf ihn ein bis zwei Minuten sanft mit dem trockenen Finger. Das Öl lass dort weg, es ist zu nah bei den Augen.','Riech dabei an einem Taschentuch mit einem Tropfen Öl.'],323]];
 const rituale=()=>`<section class="card"><h2>Kleine Rituale</h2><p>Zum Riechen gib einen Tropfen auf ein Taschentuch. Auf die Haut kommt ein Öl nur verdünnt und nie in die Nähe der Augen.</p>${RIT.map(([t,o,s,p])=>`<div class="oel"><h3>${t}</h3><p>Dazu passt ${o}.</p><ul>${s.map(x=>`<li>${x}</li>`).join('')}</ul><p class="mut">Buch Seite ${p}.</p></div>`).join('')}<p class="mut">Für Erwachsene gedacht. Pfefferminz und Rosmarin sind nichts für kleine Kinder, Rosmarin auch nichts in der Schwangerschaft und bei Epilepsie. Wenn du länger schlecht schläfst oder es dir nicht gut geht, red bitte mit deiner Ärztin.</p></section>`;
+// Wo kommt welches Öl vor. z Zentrum mit 2 definiert oder 3 offen, k Kanal, p Profil, l Linie, t Typ, g Tor
+const IDX={};Object.keys(OEL).forEach(o=>IDX[o]={z:[],k:[],p:[],l:[],t:[],g:[]});
+const rein=(o,a,x)=>{if(!IDX[o]){console.error('Öl fehlt',o);return;}if(!IDX[o][a].some(y=>String(y)===String(x)))IDX[o][a].push(x);};
+const kan=()=>C?C.channels.map(c=>[...c.gates].sort((a,b)=>a-b).join('-')):[];
+const linien=p=>[...new Set(p.split('/').map(Number))];
+// Was davon steckt im eigenen Chart
+function meins(o){if(!C)return null;const G=new Set(all().map(p=>p.gate)),D=new Set(C.centers_defined),K=kan(),L=linien(C.profile),x=IDX[o];
+  return {z:x.z.filter(([k,i])=>D.has(k)===(i===2)),k:x.k.filter(k=>K.includes(k)),p:x.p.filter(p=>p===C.profile),l:x.l.filter(n=>L.includes(n)),t:x.t.filter(t=>t===C.type),g:x.g.filter(g=>G.has(g))};}
+const zahl=m=>m?Object.values(m).flat().length:0;
+const fuer=m=>[m.z.length?'Zentrum '+m.z.map(([k])=>ZK[k]).join(', '):'',m.k.length?'Kanal '+m.k.map(k=>k.replace('-',' / ')).join(', '):'',m.p.length?'Profil '+m.p[0]:'',m.l.length?'Linie '+m.l.join(', '):'',m.t.length?'dein Typ':'',m.g.length?'Tor '+m.g.join(', '):''].filter(Boolean).join(' · ');
+const geh=(s,w,n,own,z='')=>`<button data-geh="${s}" data-w="${w}" data-zi="${z}" class="${own?'own':''}">${n}${own?'<span class="vh"> in deinem Chart</span>':''}</button>`;
+function mehr(o){const x=IDX[o],m=meins(o)||{z:[],k:[],p:[],l:[],t:[],g:[]},has=(a,v)=>m[a].some(y=>String(y)===String(v));
+  const t=(h,l)=>l.length?`<h4>${h}</h4><div class="chips">${l.join('')}</div>`:'';
+  return `<div class="mehr"><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>
+  ${t('Zentren',x.z.map(v=>geh('zentren',v[0],`${ZK[v[0]]} ${v[1]===2?'definiert':'offen'}`,has('z',v),v[1])))}${t('Kanäle',x.k.map(k=>geh('kanal',k,k.replace('-',' / '),has('k',k))))}${t('Profile',x.p.map(p=>geh('profil',p,p,has('p',p))))}${t('Tore',x.g.map(g=>geh('tore',g,`${g} ${KERN[g]}`,has('g',g))))}
+  ${x.l.length?`<h4>Linien</h4><p>${x.l.map(n=>`Linie ${n}, ${LIN[n][0]}`).join('. ')}.</p>`:''}${x.t.length?`<h4>Typen</h4><p>Gut für ${x.t.map(t=>TYP[t].m).join(', ')}.</p>`:''}
+  ${C&&zahl(m)?'<p class="mut"><i class="punkt"></i> Grün gehört zu deinem Chart. Tipp drauf, dann liest du mehr.</p>':'<p class="mut">Tipp drauf, dann liest du mehr.</p>'}<div class="t">${mark(o).replace(/^<div class="t">.*?<\/button>|<\/div>$/g,'')}</div></div>`;}
+const passt=o=>{const m=!!(M[o]||{}).da,z=zahl(meins(o));return {alle:true,da:m,mein:z>0,fehlt:z>0&&!m}[fil]&&(!such||(o+' '+OEL[o][1]+' '+FAM[fam(o)]).toLowerCase().includes(such.toLowerCase()));};
+const namen=()=>Object.keys(OEL).sort((a,b)=>a.localeCompare(b,'de'));
+const oz=o=>{const m=meins(o),z=zahl(m);return `<div class="oz" data-zeile="${o}"><div><button class="auf" data-auf="${o}" aria-expanded="${offen===o}"><i class="${fam(o)}"></i><span><b>${o}</b><small>${z?fuer(m):OEL[o][1]}</small></span></button>${da(o)}</div>${warn(o)&&offen===o?warn(o):''}${offen===o?mehr(o):''}</div>`;};
+function liste(){const L=namen().filter(passt);$('ol').innerHTML=L.map(oz).join('')||`<p>${such?'Dieses Öl finde ich hier nicht.':fil==='da'?'Du hast noch nichts angetippt. Geh auf Alle und tipp bei jedem Öl, das du hast, auf Daheim.':'Dir fehlt nichts. Schön.'}</p>`;$('zettel').hidden=fil!=='fehlt'||!L.length;}
+const stand=()=>{const N=namen(),h=N.filter(o=>(M[o]||{}).da),e=C?N.filter(o=>zahl(meins(o))):[];return h.length?`Du hast ${h.length===1?'ein Öl':h.length+' Öle'} daheim.${C?` ${h.filter(o=>e.includes(o)).length} davon ${h.filter(o=>e.includes(o)).length===1?'passt':'passen'} zu deinem Chart.`:''}`:'Tipp bei jedem Öl, das du hast, auf Daheim.';};
+function oele(){
+  if(!C&&(fil==='mein'||fil==='fehlt'))fil='alle';
+  return `<section class="card"><h2>Alle Öle</h2><p id="stand">${stand()}</p><p class="mut">Tipp auf den Namen, dann siehst du, zu welchen Zentren, Kanälen, Profilen und Toren das Öl gehört.</p>
+  <div class="chips">${[['alle','Alle'],['da','Daheim'],...(C?[['mein','Für mich'],['fehlt','Fehlt mir']]:[])].map(([k,n])=>`<button data-fil="${k}" aria-pressed="${fil===k}">${n}</button>`).join('')}</div><input id="such" placeholder="Öl suchen, z.B. Rose" aria-label="Öl suchen" autocomplete="off">
+  <div id="zettel" hidden><button class="main" id="copy">Einkaufszettel kopieren</button><p class="mut">Du brauchst nicht alle. Deine vier wichtigsten reichen für den Anfang.</p></div><div id="ol" style="margin-top:14px"></div>
+  <details><summary>Wenn dir eins stinkt</summary><p>Laut Buch lohnt es sich, genau dort hinzuschauen, weil der Duft ein Thema berühren kann. Lies nach, wozu er gehört, und frag dich, ob das gerade bei dir los ist.</p><p>Zwingen musst du dich zu keinem Geruch. Manchmal riecht ein Öl einfach nicht gut.</p></details></section>`;
+}
+// Mein Chart, pro Thema eine kurze Liste
+const cz=(o,h,u,s,w,z)=>`<div class="oz"><div><button class="auf" data-geh="${s}" data-w="${w}" data-zi="${z||''}"><i class="${fam(o)}"></i><span><small>${h}</small><b>${o}</b><small>${u}</small></span></button>${da(o)}</div></div>`;
+const kiste=(h,p,x)=>`<section class="card"><h2>${h}</h2><p>${p}</p>${x}<p class="mut">Tipp auf eine Zeile, dann liest du mehr dazu.</p></section>`;
 function ich(){
-  const G=groups(),miss=G.filter(x=>!(M[x.o]||{}).da);
-  return (noTime?'<section class="card"><p>Ohne Geburtszeit rechne ich mit 12 Uhr. Vor allem beim Mond kann das Tor dann ein anderes sein.</p></section>':'')+quad()+kanaloele()+
-  `<section class="card"><h2>Alle deine Öle</h2><p>Du hast ${new Set(all().map(p=>p.gate)).size} verschiedene Tore und dazu ${G.length} Öle. Ganz oben steht, was am öftesten vorkommt.</p>${G.map(x=>block(x.o,`<ul>${Object.entries(x.t).map(([g,ps])=>`<li>Tor ${g}, ${KERN[g]}<br><span class="mut">${ps.map(p=>PLN(p.body)+(p.b?' bewusst':' unbewusst')).join(', ')}</span>${gef(g)}</li>`).join('')}</ul>`)).join('')}</section>
-  <section class="card"><h2>Einkaufszettel</h2><p>${miss.length?'Das fehlt dir noch. '+miss.map(x=>x.o).join(', ')+'.':'Du hast alle deine Öle daheim. Schön.'}</p>${miss.length?'<button class="main" id="copy">Zettel kopieren</button>':''}<p class="mut">Du brauchst nicht alle. Deine vier wichtigsten reichen für den Anfang.</p></section>
-  <section class="card"><h2>Wenn dir eins stinkt</h2><p>Laut Buch lohnt es sich, genau dort hinzuschauen, weil der Duft ein Thema berühren kann. Lies nach, zu welchem Tor er gehört, und frag dich, ob das gerade bei dir los ist.</p><p>Zwingen musst du dich zu keinem Geruch. Manchmal riecht ein Öl einfach nicht gut.</p></section>`;
+  const D=new Set(C.centers_defined),R=Object.keys(ZEN),zl=(k,i)=>ZEN[k][i][2].map(o=>cz(o,ZK[k],ZEN[k][1],'zentren',k,i)).join(''),P=PRO[C.profile],K=kan();
+  const S={start:()=>quad(),
+  zentren:()=>kiste('Deine Zentren',`${D.size} sind definiert, ${9-D.size} sind offen.`,`${D.size?`<h3 class="sub">Definiert, das ist deine eigene Kraft</h3>${R.filter(k=>D.has(k)).map(k=>zl(k,2)).join('')}`:''}${D.size<9?`<h3 class="sub">Offen, da nimmst du viel von anderen auf</h3>${R.filter(k=>!D.has(k)).map(k=>zl(k,3)).join('')}`:''}`),
+  kanal:()=>K.length?kiste('Deine Kanäle',`Du hast ${K.length===1?'einen Kanal':K.length+' Kanäle'}.`,K.map(k=>cz(KAN[k][0],k.replace('-',' / ')+', '+H.channelNames[k],'','kanal',k)).join('')):'<section class="card"><h2>Deine Kanäle</h2><p>Du hast keinen ganzen Kanal in deinem Chart. Das ist bei Reflektoren so.</p></section>',
+  profil:()=>kiste('Dein Profil '+C.profile,'Ein Öl für deine Gabe, eines für die schweren Tage und dazu die Öle deiner Linien.',cz(P[1],'Deine Gabe','','profil',C.profile)+cz(P[4],'Wenn es zwickt','','profil',C.profile)+linien(C.profile).flatMap(n=>LIN[n][2].map(x=>cz(x[0],`Linie ${n}, ${LIN[n][0]}`,'','profil',C.profile))).join('')),
+  tore:()=>{const t={};all().forEach(p=>(t[p.gate]=t[p.gate]||[]).push(PLN(p.body)+(p.b?' bewusst':' unbewusst')));const g=Object.keys(t).map(Number).sort((a,b)=>a-b);return kiste('Deine Tore',`Du hast ${g.length} verschiedene Tore.`,g.map(n=>cz(oel(n),`Tor ${n}, ${KERN[n]}`,t[n].join(', '),'tore',n)).join(''));},
+  typ,rad};
+  return (noTime?'<section class="card"><p>Ohne Geburtszeit rechne ich mit 12 Uhr. Vor allem beim Mond kann das Tor dann ein anderes sein.</p></section>':'')+`<div class="chips">${[['start','Wichtigste'],['zentren','Zentren'],['kanal','Kanäle'],['profil','Profil'],['tore','Tore'],['typ','Typ'],['rad','Rad']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${teilv===k}">${n}</button>`).join('')}</div>`+S[teilv]();
 }
 function detail(g){
   const ps=C?all().filter(p=>p.gate===g):[];
@@ -384,7 +415,7 @@ const buch=g=>`${BUCH[g]?`<p><b>Schatten</b><br>${BUCH[g][0]}</p><p><b>Gabe</b><
 const torkarte=g=>`<div class="oel"><h3><i class="${fam(oel(g))}"></i>Tor ${g}, ${KERN[g]}</h3><p><b>${oel(g)}</b></p>${gef(g)}${buch(g)}${warn(oel(g))}</div>`;
 function antippen(){
   const own=new Set(all().map(p=>p.gate)),def=new Set(C?C.centers_defined:[]),s=tip.s;
-  const kopf=`<div class="chips">${[['zentren','Zentren'],['tore','Tore'],['kanal','Kanäle'],['profil','Profil'],['gefuehl','Gefühle'],['rituale','Rituale']].map(([k,n])=>`<button data-tip="s" data-w="${k}" aria-pressed="${s===k}">${n}</button>`).join('')}</div>`;
+  const kopf=(von?'<button class="ghost" id="zur">Zurück</button>':'')+`<div class="chips">${[['zentren','Zentren'],['tore','Tore'],['kanal','Kanäle'],['profil','Profil'],['gefuehl','Gefühle'],['rituale','Rituale']].map(([k,n])=>`<button data-tip="s" data-w="${k}" aria-pressed="${s===k}">${n}</button>`).join('')}</div>`;
   if(s==='gefuehl')return kopf+gefuehle();if(s==='rituale')return kopf+rituale();
   if(s==='zentren'){
     const i=tip.zi||(C&&!def.has(tip.z)?3:2);
@@ -422,7 +453,7 @@ function hits(){const q=$('q').value.trim().toLowerCase(),own=new Set(all().map(
   $('hits').innerHTML=L.map(([g,o])=>`<div class="oel"><h3><i class="${fam(o)}"></i>Tor ${g} ${o}${own.has(g)?'<span class="tag">deins</span>':''}</h3><p class="mut">${KERN[g]}. Duftet ${OEL[o][1]}.${hz(o)}</p>${gef(g)}${warn(o)}</div>`).join('')||'<p>Dazu finde ich nichts. Probier ein anderes Wort.</p>';}
 function draw(){
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
-  $('out').innerHTML={ich,typ:typseite,rad,heute,alle:antippen}[view]();felder();if($('q')){$('q').oninput=hits;hits();}
+  $('out').innerHTML={oele,ich,heute,alle:antippen}[view]();document.querySelector('[data-v=ich]').hidden=!C;$('seg').hidden=false;felder();if($('ol')){$('such').value=such;$('such').oninput=()=>{such=$('such').value.trim();liste();};liste();}if($('q')){$('q').oninput=hits;hits();}
 }
 let picked=null;const F=['name','date','time','place'];
 const keep=()=>save('oele-daten',F.map(i=>$(i).value));
@@ -437,7 +468,7 @@ function run(){
   $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;draw();keep();return true;
 }
 F.forEach(i=>$(i).addEventListener('input',keep));
-$('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;if(run())scrollTo(0,0);};
+$('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;view='ich';teilv='start';von=null;if(run())scrollTo(0,0);};
 $('edit').onclick=()=>{$('form').hidden=false;$('edit').hidden=true;$('name').focus();};
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';
   r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;keep();};$('list').append(b);});};
@@ -446,12 +477,22 @@ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.close
 document.addEventListener('click',e=>{const g=e.target.closest('#wheel g'),b=e.target.closest('button');if(!e.target.closest('#ac'))$('list').hidden=true;
   if(g)return wheelTo(g.dataset.g);if(!b)return;
   if(b.dataset.tip)tippen(b.dataset.tip,b.dataset.w);
-  else if(b.id==='ohne'){view='alle';if(!C){$('who').textContent='Öle zum Antippen';$('sub').textContent='Zentren, Tore, Kanäle und Profile.';$('edit').textContent='Geburtsdaten eingeben';}$('form').hidden=true;$('edit').hidden=false;$('err').textContent='';draw();scrollTo(0,0);}
+  else if(b.dataset.geh){const {geh:s,w,zi}=b.dataset;von={view,y:scrollY};view='alle';tip.s=s;if(s==='zentren'){tip.z=w;tip.zi=+zi;}else if(s==='kanal')tip.k=w;else if(s==='profil')tip.p=w;else tip.g=+w;draw();$('karte').scrollIntoView({block:'start'});}
+  else if(b.id==='zur'){const z=von;von=null;view=z.view;draw();scrollTo(0,z.y);}
+  else if(b.dataset.auf){const o=b.dataset.auf,y=b.getBoundingClientRect().top;offen=offen===o?'':o;liste();const n=document.querySelector(`[data-auf="${o}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});}
+  else if(b.dataset.fil){fil=b.dataset.fil;document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed',x===b));liste();}
+  else if(b.id==='ohne'){view='oele';von=null;if(!C){$('who').textContent='Alle Öle';$('sub').textContent='Mit Zentren, Kanälen, Profilen und Toren.';$('edit').textContent='Geburtsdaten eingeben';}$('form').hidden=true;$('edit').hidden=false;$('err').textContent='';draw();scrollTo(0,0);}
   else if(b.dataset.p){teilv=b.dataset.p;draw();document.querySelector(`[data-p=${teilv}]`).focus({preventScroll:true});}
   else if(b.dataset.q){const i=$('q');i.value=i.value===b.dataset.q?'':b.dataset.q;hits();}
-  else if(b.dataset.v){view=b.dataset.v;draw();}
-  else if(b.dataset.m){const o=b.dataset.o,k=b.dataset.m,m=M[o]=M[o]||{};m[k]=!m[k];if(m[k]&&k==='ja')m.nein=false;if(m[k]&&k==='nein')m.ja=false;save('oele-merker',M);const y=scrollY;draw();scrollTo(0,y);const n=document.querySelector(`[data-o="${o}"][data-m="${k}"]`);if(n)n.focus({preventScroll:true});}
-  else if(b.id==='copy'){const t=groups().filter(x=>!(M[x.o]||{}).da).map(x=>x.o).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Kopiert',()=>b.textContent='Kopieren geht hier nicht');}});
+  else if(b.dataset.v){view=b.dataset.v;von=null;draw();}
+  else if(b.dataset.m){const o=b.dataset.o,k=b.dataset.m,m=M[o]=M[o]||{};m[k]=!m[k];if(m[k]&&k==='ja')m.nein=false;if(m[k]&&k==='nein')m.ja=false;save('oele-merker',M);document.querySelectorAll(`[data-o="${o}"]`).forEach(x=>x.setAttribute('aria-pressed',!!m[x.dataset.m]));if($('stand'))$('stand').textContent=stand();}
+  else if(b.id==='copy'){const t=namen().filter(o=>zahl(meins(o))&&!(M[o]||{}).da).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Kopiert',()=>b.textContent='Kopieren geht hier nicht');}});
+Object.keys(ZEN).forEach(k=>[2,3].forEach(i=>ZEN[k][i][2].forEach(o=>rein(o,'z',[k,i]))));
+Object.keys(H.channelNames).forEach(k=>rein(KAN[k][0],'k',k));
+Object.keys(PRO).forEach(k=>[1,4].forEach(i=>rein(PRO[k][i],'p',k)));
+Object.keys(LIN).forEach(n=>LIN[n][2].forEach(x=>rein(x[0],'l',+n)));
+Object.keys(TYP).forEach(t=>[...TYP[t].st,...TYP[t].he].forEach(x=>rein(x[0],'t',t)));
+TOR.forEach((o,i)=>rein(o,'g',i+1));
 const v=load('oele-daten');if(v){F.forEach((i,n)=>$(i).value=v[n]||'');if(v[1]&&v[3])run();if(!C)$('err').textContent='';}
 }
 
