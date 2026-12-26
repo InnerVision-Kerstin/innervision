@@ -58,10 +58,10 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 
 .oz{border-top:1px solid var(--line)}.oz>div:first-child{display:flex;align-items:center;gap:8px;padding:7px 0}.auf{flex:1;display:flex;align-items:center;gap:11px;min-height:48px;border:0;background:none;text-align:left;padding:0;line-height:1.35}.auf i{width:15px;height:15px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);flex:none}.auf b{display:block;font-size:17px}.dt{color:var(--rose)!important}.quad .dt{display:block;font-size:13px;color:inherit!important;margin-bottom:5px}.auf small{display:block;font-size:13px;color:var(--mut)}
 .da{flex:none;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px;color:var(--mut)}.da[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#46302c;font-weight:600}.da[aria-pressed=true]::before{content:"✓ "}#zur{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;min-height:50px;padding:0 30px;border:0;border-radius:25px;background:var(--rose);color:#46302c;font-weight:600;box-shadow:0 4px 18px #0008}.quad .da{margin-top:10px;border-color:#2a242266;color:var(--dk);width:100%}.quad .da[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
-.mehr{padding:0 0 16px 26px;font-size:15px}.mehr h4{font:600 14px/1.3 Poppins,sans-serif;margin:14px 0 0}.mehr .chips{margin:7px 0}.oz>p.warn{margin-left:26px}.auf::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}.auf[aria-expanded=true]::after{transform:rotate(225deg)}
+.mehr{padding:0 0 16px 26px;font-size:15px}.mehr h4{font:600 14px/1.3 Poppins,sans-serif;margin:14px 0 0}.mehr .chips{margin:7px 0}.wahl{padding:0 0 12px 26px}.wahl .t{margin:0}.wahl [data-m=da][aria-pressed=true]{background:var(--kr);border-color:var(--kr);color:var(--dk)}.wahl [aria-pressed=true]::before{content:"✓ "}.oz>p.warn{margin-left:26px}.auf::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}.auf[aria-expanded=true]::after{transform:rotate(225deg)}
 </style>
 <main class="in">
-<nav id="seg" hidden aria-label="Ansicht"><button data-v="oele">Öle</button><button data-v="ich">Mein Chart</button><button data-v="heute">Heute</button><button data-v="alle">Nachschauen</button></nav>
+<nav id="seg" hidden aria-label="Ansicht"><button data-v="oele">Meine Öle</button><button data-v="ich">Chart</button><button data-v="heute">Heute</button><button data-v="alle">Nachschauen</button></nav>
 <div id="out"></div>
 <section class="card"><h2>Bevor du ein Öl nimmst</h2>
 <p>Ätherische Öle sind stark. Ein paar Tropfen reichen, und nicht jedes ist für jeden.</p>
@@ -144,7 +144,7 @@ const LIN={
 const WARN={y:'Ysopöl kann in größerer Menge Krampfanfälle auslösen. Nicht in der Schwangerschaft und Stillzeit, nicht bei Epilepsie und nichts für Kinder',m:'Muskatnussöl kann Safrol enthalten und das gilt als krebserregend. Nur kurz riechen und nichts für kleine Kinder',n:'Nur zum Riechen, nicht auf die Haut',h:'Reizt die Haut leicht, nur sehr stark verdünnt',s:'Auf der Haut nicht in die Sonne damit',k:'Nichts für kleine Kinder',t:'Echter Salbei enthält Thujon und das ist in größerer Menge giftig. Nicht in der Schwangerschaft und nicht bei Epilepsie. Milder ist Muskatellersalbei',f:'Nicht in der Schwangerschaft und Stillzeit und nicht bei Epilepsie',e:'Nicht in der Schwangerschaft und Stillzeit',r:'Beim Kaufen muss Tanacetum annuum draufstehen. Der gewöhnliche Rainfarn ist giftig'};
 const PL={Sonne:['Sonne','wofür du leuchtest'],Erde:['Erde','was dich hält'],Mond:['Mond','was dich antreibt'],Nordknoten:['Nördlicher Mondknoten','wohin du gehst'],Suedknoten:['Südlicher Mondknoten','woher du kommst'],Merkur:['Merkur','wie du redest'],Venus:['Venus','was dir wichtig ist'],Mars:['Mars','was du noch lernst'],Jupiter:['Jupiter','wo es dir gut geht'],Saturn:['Saturn','wo du geprüft wirst'],Uranus:['Uranus','wo du anders bist'],Neptun:['Neptun','was noch verborgen ist'],Pluto:['Pluto','was sich wandelt']};
 const oel=g=>TOR[g-1],fam=o=>OEL[o][0];
-let C=null,view='oele',fil='alle',such='',offen='',von=null,pick=0,noTime=false,M={};
+let C=null,view='oele',fil='mein',such='',offen='',von=null,pick=0,noTime=false,M={};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 M=load('oele-merker')||{};
 // erste = höchste Zahl, mit der Tag, Monat oder Stunde beginnen kann. 8 wird deshalb gleich 08
@@ -162,14 +162,14 @@ const isoT=v=>{const m=v.trim().match(/^(\d{2}):(\d{2})$/);return m&&m[1]<24&&m[
 
 const PLN=k=>(PL[k]||[k,''])[0];
 const all=()=>!C?[]:[...C.planets_personality.map(p=>({...p,b:1})),...C.planets_design.map(p=>({...p,b:0}))];
-const mark=o=>`<div class="t">${[['da','Hab ich daheim'],['ja','Mag ich'],['nein','Stinkt mir']].map(([k,n])=>`<button data-m="${k}" data-o="${o}" aria-pressed="${!!(M[o]||{})[k]}">${n}</button>`).join('')}</div>`;
+const mark=(o,l=[['da','Hab ich'],['fehlt','Hab ich nicht'],['ja','Mag ich'],['nein','Stinkt mir']])=>`<div class="t">${l.map(([k,n])=>`<button data-m="${k}" data-o="${o}" aria-pressed="${!!(M[o]||{})[k]}">${n}</button>`).join('')}</div>`;
 // doTERRA Österreich, Preisliste gültig ab 1.12.2026. Name am Fläschchen, fehlt es dort, dann ein Vorschlag nach dem Duft
 const DT={Basilikum:'Basil',Bergamotte:'Bergamot','Blauer Rainfarn':'Blue Tansy',Cassia:'Cassia',Copaiba:'Copaiba',Eukalyptus:'Eucalyptus',Fenchel:'Fennel',Geranie:'Geranium',Grapefruit:'Grapefruit','Grüne Minze':'Spearmint',Ingwer:'Ginger',Jasmin:'Jasmine Touch',Koriander:'Coriander',Lavendel:'Lavender',Limette:'Lime',Majoran:'Marjoram',Mandarine:'Tangerine',Melisse:'Melissa',Myrrhe:'Myrrh',Nelke:'Clove',Neroli:'Neroli Touch',Orange:'Wild Orange',Oregano:'Oregano',Patchouli:'Patchouli',Pfefferminz:'Peppermint',Rose:'Rose',Rosmarin:'Rosemary','Römische Kamille':'Roman Chamomile',Salbei:'Spanish Sage',Sandelholz:'Sandalwood','Schwarzer Pfeffer':'Black Pepper',Schwarzfichte:'Black Spruce',Strohblume:'Helichrysum',Teebaum:'Tea Tree',Thymian:'Thyme',Vanille:'Madagascar Vanilla',Vetiver:'Vetiver',Wacholder:'Juniper Berry',Weihrauch:'Frankincense','Ylang Ylang':'Ylang Ylang',Zedernholz:'Cedarwood',Zimtrinde:'Cinnamon',Zitrone:'Lemon',Zitronengras:'Lemongrass',Zypresse:'Cypress'};
 const STATT={Angelika:'Vetiver',Baldrian:'Vetiver','Blaue Zypresse':'Zedernholz',Blaufichte:'Schwarzfichte',Cistrose:'Myrrhe',Davana:'Ylang Ylang',Elemi:'Weihrauch',Muskatnuss:'Schwarzer Pfeffer',Myrte:'Eukalyptus',Ocotea:'Zimtrinde',Onycha:'Vanille',Palmarosa:'Geranie','Palo Santo':'Weihrauch',Pinie:'Schwarzfichte',Ysop:'Majoran'};
-let nur=!!load('oele-marke');
+let nur=load('oele-marke')!==false;
 const dtk=o=>!nur?'':`<small class="dt">${DT[o]?'doTERRA '+DT[o]:`Nicht bei doTERRA, vom Duft her am ehesten ${STATT[o]}`}</small>`;
 const dtl=o=>DT[o]?`<p>Bei doTERRA heißt es ${DT[o]}.${/Touch/.test(DT[o])?' Das ist ein Roll On und schon verdünnt.':o==='Salbei'?' Das ist eine andere Salbeiart als im Buch.':''}</p>`:`<p>Das gibt es bei doTERRA nicht einzeln. Vom Duft her passt ${STATT[o]} am ehesten. Das ist nur ein Vorschlag und steht nicht im Buch.</p>`;
-const da=o=>`<button class="da" data-m="da" data-o="${o}" aria-pressed="${!!(M[o]||{}).da}" aria-label="${o} hab ich daheim">Daheim</button>`;
+const da=o=>`<button class="da" data-m="da" data-o="${o}" aria-pressed="${!!(M[o]||{}).da}" aria-label="${o} hab ich">Hab ich</button>`;
 const warn=o=>OEL[o][3]?`<p class="warn">${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`:'';
 const hz=o=>OEL[o][2]?` Laut Buch ${OEL[o][2]} Hz.`:'';
 const block=(o,body)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${o}</h3><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>${body}${warn(o)}${mark(o)}</div>`;
@@ -261,17 +261,25 @@ function mehr(o){const x=IDX[o],m=meins(o)||{z:[],k:[],p:[],l:[],t:[],g:[]},has=
   return `<div class="mehr"><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>${dtl(o)}
   ${t('Zentren',x.z.map(v=>geh('zentren',v[0],`${ZK[v[0]]} ${v[1]===2?'definiert':'undefiniert'}`,has('z',v),v[1])))}${t('Kanäle',x.k.map(k=>geh('kanal',k,k.replace('-',' / '),has('k',k))))}${t('Profile',x.p.map(p=>geh('profil',p,p,has('p',p))))}${t('Tore',x.g.map(g=>geh('tore',g,`${g} ${KERN[g]}`,has('g',g))))}
   ${x.l.length?`<h4>Linien</h4><p>${x.l.map(n=>`Linie ${n}, ${LIN[n][0]}`).join('. ')}.</p>`:''}${x.t.length?`<h4>Typen</h4><p>Gut für ${x.t.map(t=>TYP[t].m).join(', ')}.</p>`:''}
-  ${C&&zahl(m)?'<p class="mut"><i class="punkt"></i> Grün gehört zu deinem Chart. Tipp drauf, dann liest du mehr.</p>':'<p class="mut">Tipp drauf, dann liest du mehr.</p>'}<div class="t">${mark(o).replace(/^<div class="t">.*?<\/button>|<\/div>$/g,'')}</div></div>`;}
-const passt=o=>{const m=!!(M[o]||{}).da,z=zahl(meins(o));return (!nur||DT[o]||m)&&{alle:true,da:m,mein:z>0,fehlt:z>0&&!m}[fil]&&(!such||(o+' '+OEL[o][1]+' '+FAM[fam(o)]+' '+(DT[o]||'')).toLowerCase().includes(such.toLowerCase()));};
-const namen=()=>Object.keys(OEL).sort((a,b)=>a.localeCompare(b,'de'));
-const oz=o=>{const m=meins(o),z=zahl(m);return `<div class="oz" data-zeile="${o}"><div><button class="auf" data-auf="${o}" aria-expanded="${offen===o}"><i class="${fam(o)}"></i><span><b>${o}</b><small>${z?fuer(m):OEL[o][1]}</small>${dtk(o)}</span></button>${da(o)}</div>${warn(o)&&offen===o?warn(o):''}${offen===o?mehr(o):''}</div>`;};
-function liste(){const L=namen().filter(passt);$('ol').innerHTML=L.map(oz).join('')||`<p>${such?'Dieses Öl finde ich hier nicht.':fil==='da'?'Du hast noch nichts angetippt. Geh auf Alle und tipp bei jedem Öl, das du hast, auf Daheim.':'Dir fehlt nichts. Schön.'}</p>`;$('zettel').hidden=fil!=='fehlt'||!L.length;}
-const stand=()=>{const N=namen(),h=N.filter(o=>(M[o]||{}).da),e=C?N.filter(o=>zahl(meins(o))):[];return h.length?`Du hast ${h.length===1?'ein Öl':h.length+' Öle'} daheim.${C?` ${h.filter(o=>e.includes(o)).length} davon ${h.filter(o=>e.includes(o)).length===1?'passt':'passen'} zu deinem Chart.`:''}`:'Tipp bei jedem Öl, das du hast, auf Daheim.';};
+  ${C&&zahl(m)?'<p class="mut"><i class="punkt"></i> Grün gehört zu deinem Chart. Tipp drauf, dann liest du mehr.</p>':'<p class="mut">Tipp drauf, dann liest du mehr.</p>'}${mark(o,[['ja','Mag ich'],['nein','Stinkt mir']])}</div>`;}
+// Eigene Öle, die es bei doTERRA nicht gibt, stehen beim Ersatz dabei
+const ers=o=>nur&&C?Object.keys(STATT).filter(x=>STATT[x]===o&&zahl(meins(x))):[];
+const passend=o=>!!C&&((zahl(meins(o))>0&&(!nur||!!DT[o]))||ers(o).length>0);
+const passt=o=>{const m=M[o]||{};return {alle:!nur||!!DT[o],da:!!m.da,fehlt:!!m.fehlt,mein:passend(o)}[fil]&&(!such||(o+' '+OEL[o][1]+' '+FAM[fam(o)]+' '+(DT[o]||'')).toLowerCase().includes(such.toLowerCase()));};
+const gew=o=>zahl(meins(o))+ers(o).length;
+const namen=()=>Object.keys(OEL).sort((a,b)=>(fil==='mein'?gew(b)-gew(a):0)||a.localeCompare(b,'de'));
+const oz=o=>{const m=meins(o),z=zahl(m),e=ers(o),t=[z?fuer(m):'',...e.map(x=>`statt ${x}, ${fuer(meins(x))}`)].filter(Boolean).join(' · ')||OEL[o][1];
+  return `<div class="oz" data-zeile="${o}"><div><button class="auf" data-auf="${o}" aria-expanded="${offen===o}"><i class="${fam(o)}"></i><span><b>${o}</b><small>${t}</small>${dtk(o)}</span></button></div><div class="wahl">${mark(o,[['da','Hab ich'],['fehlt','Hab ich nicht']])}</div>${warn(o)&&offen===o?warn(o):''}${offen===o?mehr(o):''}</div>`;};
+function liste(){const L=namen().filter(passt);$('ol').innerHTML=L.map(oz).join('')||`<p>${such?'Dieses Öl finde ich hier nicht.':fil==='da'?'Hier stehen die Öle, bei denen du Hab ich antippst.':'Hier stehen die Öle, bei denen du Hab ich nicht antippst. Das ist dann dein Einkaufszettel.'}</p>`;$('zettel').hidden=fil!=='fehlt'||!L.length;}
+const stand=()=>{const N=Object.keys(OEL),L=C?N.filter(passend):N.filter(o=>!nur||DT[o]),h=L.filter(o=>(M[o]||{}).da).length,f=L.filter(o=>(M[o]||{}).fehlt).length,x=L.length-h-f;
+  return `${C?`${L.length} Öle passen zu deinem Chart.`:`${L.length} Öle.`} ${h+f?`${h} hast du, ${f} hast du nicht${x?`, bei ${x} fehlt noch dein Haken`:'. Alles angehakt'}.`:'Tipp bei jedem an, ob du es hast.'}`;};
 function oele(){
-  if(!C&&(fil==='mein'||fil==='fehlt'))fil='alle';
-  return `<section class="card"><h2>Alle Öle</h2><p id="stand">${stand()}</p><p class="mut">Tipp auf den Namen, dann siehst du, zu welchen Zentren, Kanälen, Profilen und Toren das Öl gehört.</p>
-  <div class="chips">${[['alle','Alle'],['da','Daheim'],...(C?[['mein','Für mich'],['fehlt','Fehlt mir']]:[])].map(([k,n])=>`<button data-fil="${k}" aria-pressed="${fil===k}">${n}</button>`).join('')}</div><div class="chips"><button id="nur" aria-pressed="${nur}">Nur doTERRA</button></div><input id="such" placeholder="Öl suchen, z.B. Rose" aria-label="Öl suchen" autocomplete="off">
+  if(!C&&fil==='mein')fil='alle';
+  return `<section class="card"><h2>${C?'Deine Öle':'Öle'}</h2><p id="stand">${stand()}</p>
+  <div class="chips">${[...(C?[['mein','Für mich']]:[]),['da','Hab ich'],['fehlt','Hab ich nicht'],['alle','Alle Öle']].map(([k,n])=>`<button data-fil="${k}" aria-pressed="${fil===k}">${n}</button>`).join('')}</div>
   <div id="zettel" hidden><button class="main" id="copy">Einkaufszettel kopieren</button><p class="mut">Du brauchst nicht alle. Deine vier wichtigsten reichen für den Anfang.</p></div><div id="ol" style="margin-top:14px"></div>
+  <p class="mut">${C?'Ganz oben steht, was am öftesten in deinem Chart vorkommt. ':''}Tipp auf den Namen, dann siehst du mehr.</p>
+  <details><summary>Suchen und Marke</summary><input id="such" placeholder="Öl suchen, z.B. Rose" aria-label="Öl suchen" autocomplete="off"><div class="chips"><button id="nur" aria-pressed="${nur}">Nur doTERRA</button></div></details>
   <details><summary>Wenn dir eins stinkt</summary><p>Laut Buch lohnt es sich, genau dort hinzuschauen, weil der Duft ein Thema berühren kann. Lies nach, wozu er gehört, und frag dich, ob das gerade bei dir los ist.</p><p>Zwingen musst du dich zu keinem Geruch. Manchmal riecht ein Öl einfach nicht gut.</p></details></section>`;
 }
 // Mein Chart, pro Thema eine kurze Liste
@@ -481,7 +489,7 @@ function run(){
   $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;draw();keep();return true;
 }
 F.forEach(i=>$(i).addEventListener('input',keep));
-$('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;view='ich';teilv='start';von=null;if(run())scrollTo(0,0);};
+$('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
 $('edit').onclick=()=>{$('form').hidden=false;$('edit').hidden=true;$('name').focus();};
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';
   r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;keep();};$('list').append(b);});};
@@ -495,14 +503,14 @@ document.addEventListener('click',e=>{const g=e.target.closest('#wheel g'),b=e.t
   else if(b.dataset.zu){const m=b.closest('.mehr'),i=b.dataset.zu;m.innerHTML=lesen('zentren',b.dataset.w,i);m.querySelector(`[data-zu="${i}"]`).focus({preventScroll:true});}
   else if(b.id==='zur'){const z=von;von=null;view=z.view;draw();scrollTo(0,z.y);}
   else if(b.dataset.auf){const o=b.dataset.auf,y=b.getBoundingClientRect().top;offen=offen===o?'':o;liste();const n=document.querySelector(`[data-auf="${o}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});}
-  else if(b.id==='nur'){nur=!nur;save('oele-marke',nur);b.setAttribute('aria-pressed',nur);liste();}
+  else if(b.id==='nur'){nur=!nur;save('oele-marke',nur);b.setAttribute('aria-pressed',nur);liste();$('stand').textContent=stand();}
   else if(b.dataset.fil){fil=b.dataset.fil;document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed',x===b));liste();}
   else if(b.id==='ohne'){view='oele';von=null;if(!C){$('who').textContent='Alle Öle';$('sub').textContent='Mit Zentren, Kanälen, Profilen und Toren.';$('edit').textContent='Geburtsdaten eingeben';}$('form').hidden=true;$('edit').hidden=false;$('err').textContent='';draw();scrollTo(0,0);}
   else if(b.dataset.p){teilv=b.dataset.p;draw();document.querySelector(`[data-p=${teilv}]`).focus({preventScroll:true});}
   else if(b.dataset.q){const i=$('q');i.value=i.value===b.dataset.q?'':b.dataset.q;hits();}
   else if(b.dataset.v){view=b.dataset.v;von=null;draw();}
-  else if(b.dataset.m){const o=b.dataset.o,k=b.dataset.m,m=M[o]=M[o]||{};m[k]=!m[k];if(m[k]&&k==='ja')m.nein=false;if(m[k]&&k==='nein')m.ja=false;save('oele-merker',M);document.querySelectorAll(`[data-o="${o}"]`).forEach(x=>x.setAttribute('aria-pressed',!!m[x.dataset.m]));if($('stand'))$('stand').textContent=stand();}
-  else if(b.id==='copy'){const t=namen().filter(o=>zahl(meins(o))&&!(M[o]||{}).da&&(!nur||DT[o])).map(o=>nur?`${o} (${DT[o]})`:o).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Kopiert',()=>b.textContent='Kopieren geht hier nicht');}});
+  else if(b.dataset.m){const o=b.dataset.o,k=b.dataset.m,m=M[o]=M[o]||{};m[k]=!m[k];if(m[k]&&k==='da')m.fehlt=false;if(m[k]&&k==='fehlt')m.da=false;if(m[k]&&k==='ja')m.nein=false;if(m[k]&&k==='nein')m.ja=false;save('oele-merker',M);document.querySelectorAll(`[data-o="${o}"]`).forEach(x=>x.setAttribute('aria-pressed',!!m[x.dataset.m]));if($('stand'))$('stand').textContent=stand();}
+  else if(b.id==='copy'){const t=namen().filter(o=>(M[o]||{}).fehlt).map(o=>nur&&DT[o]?`${o} (${DT[o]})`:o).join('\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Kopiert',()=>b.textContent='Kopieren geht hier nicht');}});
 Object.keys(ZEN).forEach(k=>[2,3].forEach(i=>ZEN[k][i][2].forEach(o=>rein(o,'z',[k,i]))));
 Object.keys(H.channelNames).forEach(k=>rein(KAN[k][0],'k',k));
 Object.keys(PRO).forEach(k=>[1,4].forEach(i=>rein(PRO[k][i],'p',k)));
