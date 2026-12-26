@@ -1,5 +1,5 @@
 // Öle Rechner offline. Mit Internet kommt immer die neueste Fassung.
-const N='oele-2',F=['./','astronomie.js','orte.js','chart.js','logo.png','manifest.webmanifest','icon-192.png','icon-512.png','favicon.png'];
+const N='oele-3',F=['./','astronomie.js','orte.js','chart.js','logo.png','manifest.webmanifest','icon-192.png','icon-512.png','favicon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(N).then(c=>c.addAll(F)));});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('oele-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;

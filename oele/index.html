@@ -58,7 +58,7 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 
 .oz{border-top:1px solid var(--line)}.oz>div:first-child{display:flex;align-items:center;gap:8px;padding:7px 0}.auf{flex:1;display:flex;align-items:center;gap:11px;min-height:48px;border:0;background:none;text-align:left;padding:0;line-height:1.35}.auf i{width:15px;height:15px;border-radius:50% 0 50% 50%;transform:rotate(-45deg);flex:none}.auf b{display:block;font-size:17px}.auf small{display:block;font-size:13px;color:var(--mut)}
 .da{flex:none;min-height:44px;padding:0 13px;border:1.5px solid var(--line);border-radius:22px;background:none;font-size:14px;color:var(--mut)}.da[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#46302c;font-weight:600}.da[aria-pressed=true]::before{content:"✓ "}#zur{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;min-height:50px;padding:0 30px;border:0;border-radius:25px;background:var(--rose);color:#46302c;font-weight:600;box-shadow:0 4px 18px #0008}.quad .da{margin-top:10px;border-color:#2a242266;color:var(--dk);width:100%}.quad .da[aria-pressed=true]{background:var(--dk);border-color:var(--dk);color:#fff}
-.mehr{padding:0 0 16px 26px;font-size:15px}.mehr h4{font:600 14px/1.3 Poppins,sans-serif;margin:14px 0 0}.mehr .chips{margin:7px 0}.oz p.warn{margin-left:26px}
+.mehr{padding:0 0 16px 26px;font-size:15px}.mehr h4{font:600 14px/1.3 Poppins,sans-serif;margin:14px 0 0}.mehr .chips{margin:7px 0}.oz>p.warn{margin-left:26px}.auf::after{content:"";flex:none;width:9px;height:9px;margin-left:auto;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg)}.auf[aria-expanded=true]::after{transform:rotate(225deg)}
 </style>
 <main class="in">
 <nav id="seg" hidden aria-label="Ansicht"><button data-v="oele">Öle</button><button data-v="ich">Mein Chart</button><button data-v="heute">Heute</button><button data-v="alle">Nachschauen</button></nav>
@@ -175,8 +175,8 @@ function quad(){
   <p class="mut">Fang mit einem an. Riech am Fläschchen, wart kurz und schau, was kommt.</p></section>`;
 }
 const row=([o,h,s])=>`<div class="oel"><h3><i class="${fam(o)}"></i>${h}</h3><p><b>${o}</b><br>${s}</p>${warn(o)}${da(o)}</div>`;
-function typ(){
-  const t=TYP[C.type],a=t.an.map(([h,o,s])=>`<li><b>${h}</b><br>${o}. ${s}</li>`).join('');
+function typ(n=C.type){
+  const t=TYP[n],a=t.an.map(([h,o,s])=>`<li><b>${h}</b><br>${o}. ${s}</li>`).join('');
   return `<section class="card"><h2>Öle für ${t.m}</h2><h3 class="sub">Das macht dich stark</h3>${t.st.map(row).join('')}<h3 class="sub">Das hilft, wenn es zwickt</h3>${t.he.map(row).join('')}
   <details><summary>So kannst du sie verwenden</summary><ul>${a}</ul><p class="mut">Sprays immer vorher schütteln und nie ins Gesicht sprühen.</p></details><p class="mut">Fertige Mischungen. ${t.mix}</p><p class="mut">Buch Seite ${t.sei}.</p></section>`;
 }
@@ -253,7 +253,7 @@ const geh=(s,w,n,own,z='')=>`<button data-geh="${s}" data-w="${w}" data-zi="${z}
 function mehr(o){const x=IDX[o],m=meins(o)||{z:[],k:[],p:[],l:[],t:[],g:[]},has=(a,v)=>m[a].some(y=>String(y)===String(v));
   const t=(h,l)=>l.length?`<h4>${h}</h4><div class="chips">${l.join('')}</div>`:'';
   return `<div class="mehr"><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>
-  ${t('Zentren',x.z.map(v=>geh('zentren',v[0],`${ZK[v[0]]} ${v[1]===2?'definiert':'offen'}`,has('z',v),v[1])))}${t('Kanäle',x.k.map(k=>geh('kanal',k,k.replace('-',' / '),has('k',k))))}${t('Profile',x.p.map(p=>geh('profil',p,p,has('p',p))))}${t('Tore',x.g.map(g=>geh('tore',g,`${g} ${KERN[g]}`,has('g',g))))}
+  ${t('Zentren',x.z.map(v=>geh('zentren',v[0],`${ZK[v[0]]} ${v[1]===2?'definiert':'undefiniert'}`,has('z',v),v[1])))}${t('Kanäle',x.k.map(k=>geh('kanal',k,k.replace('-',' / '),has('k',k))))}${t('Profile',x.p.map(p=>geh('profil',p,p,has('p',p))))}${t('Tore',x.g.map(g=>geh('tore',g,`${g} ${KERN[g]}`,has('g',g))))}
   ${x.l.length?`<h4>Linien</h4><p>${x.l.map(n=>`Linie ${n}, ${LIN[n][0]}`).join('. ')}.</p>`:''}${x.t.length?`<h4>Typen</h4><p>Gut für ${x.t.map(t=>TYP[t].m).join(', ')}.</p>`:''}
   ${C&&zahl(m)?'<p class="mut"><i class="punkt"></i> Grün gehört zu deinem Chart. Tipp drauf, dann liest du mehr.</p>':'<p class="mut">Tipp drauf, dann liest du mehr.</p>'}<div class="t">${mark(o).replace(/^<div class="t">.*?<\/button>|<\/div>$/g,'')}</div></div>`;}
 const passt=o=>{const m=!!(M[o]||{}).da,z=zahl(meins(o));return {alle:true,da:m,mein:z>0,fehlt:z>0&&!m}[fil]&&(!such||(o+' '+OEL[o][1]+' '+FAM[fam(o)]).toLowerCase().includes(such.toLowerCase()));};
@@ -269,16 +269,22 @@ function oele(){
   <details><summary>Wenn dir eins stinkt</summary><p>Laut Buch lohnt es sich, genau dort hinzuschauen, weil der Duft ein Thema berühren kann. Lies nach, wozu er gehört, und frag dich, ob das gerade bei dir los ist.</p><p>Zwingen musst du dich zu keinem Geruch. Manchmal riecht ein Öl einfach nicht gut.</p></details></section>`;
 }
 // Mein Chart, pro Thema eine kurze Liste
-const cz=(o,h,u,s,w,z)=>`<div class="oz"><div><button class="auf" data-geh="${s}" data-w="${w}" data-zi="${z||''}"><i class="${fam(o)}"></i><span><small>${h}</small><b>${o}</b><small>${u}</small></span></button>${da(o)}</div></div>`;
-const kiste=(h,p,x)=>`<section class="card"><h2>${h}</h2><p>${p}</p>${x}<p class="mut">Tipp auf eine Zeile, dann liest du mehr dazu.</p></section>`;
+const lesen=(s,w,z)=>s==='zentren'?`<div class="chips">${[[2,'Definiert'],[3,'Undefiniert']].map(([i,n])=>`<button data-zu="${i}" data-w="${w}" aria-pressed="${+z===i}">${n}${C.centers_defined.includes(w)===(i===2)?', so ist es bei dir':''}</button>`).join('')}</div>${zkarte(w,+z)}`
+  :s==='kanal'?`<p>${KAN[w][1]}</p>${warn(KAN[w][0])}<h4>Die zwei Tore dazu</h4>${w.split('-').map(g=>torkarte(+g)).join('')}`
+  :s==='tore'?torkarte(+w)
+  :z==='g'?`<p>${PRO[w][0]}</p><p><b>So nimmst du es</b><br>${PRO[w][2]}</p>${warn(PRO[w][1])}<p><b>Dein Satz beim Riechen</b><br>${PRO[w][6]}</p>`
+  :z==='z'?`<p>${PRO[w][3]}</p><p><b>So nimmst du es</b><br>${PRO[w][5]}</p>${warn(PRO[w][4])}<p><b>Dein Satz beim Riechen</b><br>${PRO[w][6]}</p>`
+  :`<p>${LIN[z[0]][1]}</p>${row(LIN[z[0]][2][+z[2]])}`;
+const cz=(o,h,u,s,w,z)=>`<div class="oz"><div><button class="auf" data-les="${s}" data-w="${w}" data-zi="${z||''}" aria-expanded="false"><i class="${fam(o)}"></i><span><small>${h}</small><b>${o}</b><small>${u}</small></span></button>${da(o)}</div><div class="mehr" hidden></div></div>`;
+const kiste=(h,p,x)=>`<section class="card"><h2>${h}</h2><p>${p}</p>${x}<p class="mut">Tipp auf eine Zeile, dann geht der Text dazu auf.</p></section>`;
 function ich(){
   const D=new Set(C.centers_defined),R=Object.keys(ZEN),zl=(k,i)=>ZEN[k][i][2].map(o=>cz(o,ZK[k],ZEN[k][1],'zentren',k,i)).join(''),P=PRO[C.profile],K=kan();
   const S={start:()=>quad(),
-  zentren:()=>kiste('Deine Zentren',`${D.size} sind definiert, ${9-D.size} sind offen.`,`${D.size?`<h3 class="sub">Definiert, das ist deine eigene Kraft</h3>${R.filter(k=>D.has(k)).map(k=>zl(k,2)).join('')}`:''}${D.size<9?`<h3 class="sub">Offen, da nimmst du viel von anderen auf</h3>${R.filter(k=>!D.has(k)).map(k=>zl(k,3)).join('')}`:''}`),
+  zentren:()=>kiste('Deine Zentren',`${D.size} sind definiert, ${9-D.size} sind undefiniert. Das nennt man auch offen.`,`${D.size?`<h3 class="sub">Definiert, das ist deine eigene Kraft</h3>${R.filter(k=>D.has(k)).map(k=>zl(k,2)).join('')}`:''}${D.size<9?`<h3 class="sub">Undefiniert, da nimmst du viel von anderen auf</h3>${R.filter(k=>!D.has(k)).map(k=>zl(k,3)).join('')}`:''}`),
   kanal:()=>K.length?kiste('Deine Kanäle',`Du hast ${K.length===1?'einen Kanal':K.length+' Kanäle'}.`,K.map(k=>cz(KAN[k][0],k.replace('-',' / ')+', '+H.channelNames[k],'','kanal',k)).join('')):'<section class="card"><h2>Deine Kanäle</h2><p>Du hast keinen ganzen Kanal in deinem Chart. Das ist bei Reflektoren so.</p></section>',
-  profil:()=>kiste('Dein Profil '+C.profile,'Ein Öl für deine Gabe, eines für die schweren Tage und dazu die Öle deiner Linien.',cz(P[1],'Deine Gabe','','profil',C.profile)+cz(P[4],'Wenn es zwickt','','profil',C.profile)+linien(C.profile).flatMap(n=>LIN[n][2].map(x=>cz(x[0],`Linie ${n}, ${LIN[n][0]}`,'','profil',C.profile))).join('')),
+  profil:()=>kiste('Dein Profil '+C.profile,'Ein Öl für deine Gabe, eines für die schweren Tage und dazu die Öle deiner Linien.',cz(P[1],'Deine Gabe','','profil',C.profile,'g')+cz(P[4],'Wenn es zwickt','','profil',C.profile,'z')+linien(C.profile).flatMap(n=>LIN[n][2].map((x,i)=>cz(x[0],`Linie ${n}, ${LIN[n][0]}`,x[1]===x[0]?'':x[1],'profil',C.profile,n+'.'+i))).join('')),
   tore:()=>{const t={};all().forEach(p=>(t[p.gate]=t[p.gate]||[]).push(PLN(p.body)+(p.b?' bewusst':' unbewusst')));const g=Object.keys(t).map(Number).sort((a,b)=>a-b);return kiste('Deine Tore',`Du hast ${g.length} verschiedene Tore.`,g.map(n=>cz(oel(n),`Tor ${n}, ${KERN[n]}`,t[n].join(', '),'tore',n)).join(''));},
-  typ,rad};
+  typ:()=>typ(),rad};
   return (noTime?'<section class="card"><p>Ohne Geburtszeit rechne ich mit 12 Uhr. Vor allem beim Mond kann das Tor dann ein anderes sein.</p></section>':'')+`<div class="chips">${[['start','Wichtigste'],['zentren','Zentren'],['kanal','Kanäle'],['profil','Profil'],['tore','Tore'],['typ','Typ'],['rad','Rad']].map(([k,n])=>`<button data-p="${k}" aria-pressed="${teilv===k}">${n}</button>`).join('')}</div>`+S[teilv]();
 }
 function detail(g){
@@ -300,7 +306,7 @@ function heute(){
 }
 const gefuehle=()=>{const own=new Set(all().map(p=>p.gate));return `<section class="card"><h2>Wie geht es dir gerade?</h2><p>Tipp auf ein Gefühl oder such selbst nach einem Tor, einem Öl oder einem Wort.</p><div class="chips">${['Angst','Zorn','Traurig','Einsamkeit','Enttäuschung','Erschöpfung','Schuld','Zweifel','Ungeduld','Unruhe','Neid','Druck'].map(w=>`<button data-q="${w}">${w}</button>`).join('')}</div><input id="q" placeholder="z.B. Rose, 34 oder Zorn" aria-label="Suchen"><p class="mut" id="cnt" role="status"></p><div id="hits"></div></section>`;};
 // Antippen, geht auch ohne Geburtsdaten
-let tip={s:'zentren',z:'Kopf',zi:0,g:1,k:'1-8',p:'1/3'};
+let tip={s:'zentren',z:'Kopf',zi:0,g:1,k:'1-8',p:'1/3',t:Object.keys(TYP)[0]};
 const ZK={Kopf:'Krone',Ajna:'Verstand',Kehle:'Kehle',G:'Selbst (G)',Herz:'Herz',Milz:'Milz',Sakral:'Sakral',Emotional:'Emotion',Wurzel:'Wurzel'};
 const knopf=(art,w,txt,own,an)=>`<button data-tip="${art}" data-w="${w}" class="${own?'own':''}" aria-pressed="${an}">${txt}${own?'<span class="vh"> definiert</span>':''}</button>`;
 const legende=t=>C?`<p class="mut"><i class="punkt"></i> ${t}</p>`:'';
@@ -415,12 +421,13 @@ const buch=g=>`${BUCH[g]?`<p><b>Schatten</b><br>${BUCH[g][0]}</p><p><b>Gabe</b><
 const torkarte=g=>`<div class="oel"><h3><i class="${fam(oel(g))}"></i>Tor ${g}, ${KERN[g]}</h3><p><b>${oel(g)}</b></p>${gef(g)}${buch(g)}${warn(oel(g))}</div>`;
 function antippen(){
   const own=new Set(all().map(p=>p.gate)),def=new Set(C?C.centers_defined:[]),s=tip.s;
-  const kopf=(von?'<button class="ghost" id="zur">Zurück</button>':'')+`<div class="chips">${[['zentren','Zentren'],['tore','Tore'],['kanal','Kanäle'],['profil','Profil'],['gefuehl','Gefühle'],['rituale','Rituale']].map(([k,n])=>`<button data-tip="s" data-w="${k}" aria-pressed="${s===k}">${n}</button>`).join('')}</div>`;
+  const kopf=(von?'<button class="ghost" id="zur">Zurück</button>':'')+`<div class="chips">${[['zentren','Zentren'],['kanal','Kanäle'],['profil','Profile'],['tore','Tore'],['typ','Typen'],['gefuehl','Gefühle'],['rituale','Rituale']].map(([k,n])=>`<button data-tip="s" data-w="${k}" aria-pressed="${s===k}">${n}</button>`).join('')}</div>`;
   if(s==='gefuehl')return kopf+gefuehle();if(s==='rituale')return kopf+rituale();
+  if(s==='typ')return kopf+`<section class="card"><h2>Typen</h2><p>Tipp auf einen Typ.</p><div class="chips">${Object.keys(TYP).map(k=>knopf('t',k,TYP[k].m,C&&C.type===k,k===tip.t)).join('')}</div>${legende('Grün ist deiner.')}</section><div id="karte">${typ(tip.t)}</div>`;
   if(s==='zentren'){
     const i=tip.zi||(C&&!def.has(tip.z)?3:2);
     return kopf+`<section class="card"><h2>Zentren</h2><p>Tipp auf ein Zentrum.</p><div class="chips">${Object.keys(ZEN).map(k=>knopf('z',k,ZK[k],def.has(k),k===tip.z)).join('')}</div>${legende('Grün ist bei dir definiert, der Rest ist offen.')}</section>
-    <section class="card" id="karte"><div class="chips">${[[2,'Definiert'],[3,'Undefiniert, offen']].map(([n,x])=>`<button data-tip="zi" data-w="${n}" aria-pressed="${i===n}">${x}</button>`).join('')}</div>${zkarte(tip.z,i)}${C?`<p>Bei dir ist dieses Zentrum ${def.has(tip.z)?'definiert':'offen'}.</p>`:''}<h3 class="sub">Tore in diesem Zentrum</h3><div class="chips">${[...H.centerGates[tip.z]].sort((a,b)=>a-b).map(g=>knopf('zug',g,g,own.has(g),false)).join('')}</div></section>`;
+    <section class="card" id="karte"><div class="chips">${[[2,'Definiert'],[3,'Undefiniert']].map(([n,x])=>`<button data-tip="zi" data-w="${n}" aria-pressed="${i===n}">${x}</button>`).join('')}</div>${zkarte(tip.z,i)}${C?`<p>Bei dir ist dieses Zentrum ${def.has(tip.z)?'definiert':'offen'}.</p>`:''}<h3 class="sub">Tore in diesem Zentrum</h3><div class="chips">${[...H.centerGates[tip.z]].sort((a,b)=>a-b).map(g=>knopf('zug',g,g,own.has(g),false)).join('')}</div></section>`;
   }
   if(s==='tore')return kopf+`<section class="card"><h2>Tore</h2><p>Tipp auf eine Zahl oder schreib sie hinein.</p><input id="zahl" inputmode="numeric" maxlength="2" placeholder="z.B. 34" aria-label="Tor eintippen"><div class="zahlen">${TOR.map((_,n)=>knopf('g',n+1,n+1,own.has(n+1),tip.g===n+1)).join('')}</div>${legende('Grün ist bei dir definiert, der Rest ist offen.')}</section>
     <section class="card" id="karte">${torkarte(tip.g)}${C?`<p>${own.has(tip.g)?'Dieses Tor ist bei dir definiert. Das Thema gehört zu dir.':'Dieses Tor ist bei dir offen. Du spürst das Thema über andere oder wenn ein Planet gerade durchzieht.'}</p>`:''}${mark(oel(tip.g))}</section>`;
@@ -464,7 +471,7 @@ function run(){
   const hit=q&&(picked&&picked.q===q?picked:H.searchPlaces(q,1)[0]);
   if(!hit){$('err').textContent='Diesen Ort finde ich nicht. Nimm bitte den nächstgrößeren Ort.';return false;}
   try{C=H.compute(D,T,hit.tz,hit.label,$('name').value);}catch(e){console.error(e);$('err').textContent='Da stimmt etwas mit den Daten nicht. Schau bitte noch einmal drüber.';return false;}
-  pick=0;tip={...tip,p:C.profile,g:C.planets_personality.find(p=>p.body==='Sonne').gate,k:C.channels[0]?[...C.channels[0].gates].sort((a,b)=>a-b).join('-'):tip.k,z:C.centers_defined[0]||'Kopf',zi:0};$('edit').textContent='Andere Geburtsdaten';$('who').textContent=(C.name?C.name+', d':'D')+'eine Öle';$('sub').textContent=`${C.type}, Profil ${C.profile}. Geboren in ${hit.label}.`;
+  pick=0;tip={...tip,t:C.type,p:C.profile,g:C.planets_personality.find(p=>p.body==='Sonne').gate,k:C.channels[0]?[...C.channels[0].gates].sort((a,b)=>a-b).join('-'):tip.k,z:C.centers_defined[0]||'Kopf',zi:0};$('edit').textContent='Andere Geburtsdaten';$('who').textContent=(C.name?C.name+', d':'D')+'eine Öle';$('sub').textContent=`${C.type}, Profil ${C.profile}. Geboren in ${hit.label}.`;
   $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;draw();keep();return true;
 }
 F.forEach(i=>$(i).addEventListener('input',keep));
@@ -478,6 +485,8 @@ document.addEventListener('click',e=>{const g=e.target.closest('#wheel g'),b=e.t
   if(g)return wheelTo(g.dataset.g);if(!b)return;
   if(b.dataset.tip)tippen(b.dataset.tip,b.dataset.w);
   else if(b.dataset.geh){const {geh:s,w,zi}=b.dataset;von={view,y:scrollY};view='alle';tip.s=s;if(s==='zentren'){tip.z=w;tip.zi=+zi;}else if(s==='kanal')tip.k=w;else if(s==='profil')tip.p=w;else tip.g=+w;draw();$('karte').scrollIntoView({block:'start'});}
+  else if(b.dataset.les){const m=b.parentNode.nextElementSibling;if(m.hidden)m.innerHTML=lesen(b.dataset.les,b.dataset.w,b.dataset.zi);m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);}
+  else if(b.dataset.zu){const m=b.closest('.mehr'),i=b.dataset.zu;m.innerHTML=lesen('zentren',b.dataset.w,i);m.querySelector(`[data-zu="${i}"]`).focus({preventScroll:true});}
   else if(b.id==='zur'){const z=von;von=null;view=z.view;draw();scrollTo(0,z.y);}
   else if(b.dataset.auf){const o=b.dataset.auf,y=b.getBoundingClientRect().top;offen=offen===o?'':o;liste();const n=document.querySelector(`[data-auf="${o}"]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});}
   else if(b.dataset.fil){fil=b.dataset.fil;document.querySelectorAll('[data-fil]').forEach(x=>x.setAttribute('aria-pressed',x===b));liste();}
