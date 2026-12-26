@@ -31,6 +31,7 @@ h1{font-size:29px}header p{color:#dbe6de}
 .form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}label{font-size:14px;display:block;color:#dbe6de}
 input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;background:#f8f1e8;color:var(--dk);font-size:16px}
 #list{margin-top:4px;background:#f8f1e8;border-radius:14px;overflow:hidden}#list button{display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid #ddd0c2;background:none;color:var(--dk);text-align:left;padding:8px 14px;font-size:14px}
+.ana{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;border-radius:18px;background:var(--rose);color:#46302c;text-decoration:none;font-size:15px;line-height:1.4}.ana b{display:block;font:500 20px/1.25 Lora,Georgia,serif}.ana i{flex:none;font-style:normal;font-weight:600;font-size:14px;background:#46302c;color:#fff;border-radius:20px;padding:9px 14px}#analyse{scroll-margin-top:12px}
 .main{min-height:50px;margin-top:12px;padding:0 26px;border:0;border-radius:25px;background:var(--rose);color:#46302c;font-weight:600}
 .ghost{min-height:44px;margin-top:12px;padding:0 20px;border:1.5px solid #93ab9f;border-radius:22px;background:none}
 #err{color:#ffc9bf}#err:empty{display:none}
@@ -44,7 +45,8 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 <div id="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off"><div id="list" hidden></div></div>
 </div><p style="font-size:14px">Tipp nur die Zahlen ein, Punkte und Doppelpunkt kommen von selbst. Weißt du die Zeit nicht, lass sie leer.</p>
 <button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button><p id="err" role="alert"></p></form>
-<button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button> <button class="ghost" id="edit" hidden>Andere Geburtsdaten</button></div></header>
+<button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button> <button class="ghost" id="edit" hidden>Andere Geburtsdaten</button>
+<a class="ana" href="#analyse"><span><b>Human Design Analyse</b>Erwachsene 222 €, Kinder 149 €</span><i>Anfragen</i></a></div></header>
 <style>
 #seg{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border-radius:28px;padding:4px;margin:18px 0 0;width:fit-content;max-width:100%}
 #seg button{min-height:44px;padding:0 clamp(7px,2.5vw,18px);font-size:15px;border:0;border-radius:24px;background:none}@media(max-width:400px){#seg button{font-size:14px;padding:0 7px}}#seg [aria-pressed=true]{background:var(--band);color:#fff;font-weight:600}
@@ -508,6 +510,7 @@ $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPla
   r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;keep();};$('list').append(b);});};
 const wheelTo=g=>{pick=+g;draw();document.querySelector(`#wheel [data-g="${g}"]`).focus({preventScroll:true});};
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('#wheel g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wheelTo(g.dataset.g);}});
+document.querySelector('.ana').onclick=e=>{e.preventDefault();$('analyse').scrollIntoView({block:'start'});};
 document.addEventListener('click',e=>{const g=e.target.closest('#wheel g'),b=e.target.closest('button');if(!e.target.closest('#ac'))$('list').hidden=true;
   if(g)return wheelTo(g.dataset.g);if(!b)return;
   if(b.dataset.tip)tippen(b.dataset.tip,b.dataset.w);
