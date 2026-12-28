@@ -100,7 +100,7 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 <details><summary>Und die Öle?</summary><p>Zu jedem Zentrum, Tor, Kanal und Profil gehört laut Buch ein Duft. Du schaust, was bei dir gerade Thema ist, riechst am passenden Öl und nimmst dir kurz Zeit dafür. Mehr musst du am Anfang nicht wissen.</p></details>
 <p class="mut">Nimm dir, was für dich stimmt, und lass den Rest liegen.</p></section>
 <section class="card"><h2>Woher das kommt</h2>
-<p>Das Wissen über Human Design ist aus meiner Ausbildung. Die Themen zu den Ölen sind aus dem Buch „Human Design Ätherische Öle“ von Anja Hauer-Frey und Kathleen Meckelburg. Welches Öl wozu gehört und die Hertz Angaben sind ihre Arbeit. Danke euch beiden dafür.</p><p>Magst du es genauer nachlesen, kannst du dir das Buch gern bestellen.</p><p>Welche Öle es bei doTERRA gibt, steht in der österreichischen Preisliste vom Dezember 2026. Die Ersatzöle sind ein Vorschlag nach dem Duft und nicht aus dem Buch.</p><p>Das alles ist eine Idee zum Ausprobieren und keine Medizin. Die Hertz Zahlen sind wissenschaftlich nicht belegt und sagen nichts über deine Gesundheit.</p></section>
+<p>Das Wissen über Human Design ist aus meiner Ausbildung. Die Themen zu den Ölen sind aus dem Buch „Human Design Ätherische Öle“ von Anja Hauer-Frey und Kathleen Meckelburg. Welches Öl wozu gehört, ist ihre Arbeit. Danke euch beiden dafür.</p><p>Magst du es genauer nachlesen, kannst du dir das Buch gern bestellen.</p><p>Welche Öle es bei doTERRA gibt, steht in der österreichischen Preisliste vom Dezember 2026. Die Ersatzöle sind ein Vorschlag nach dem Duft und nicht aus dem Buch.</p><p>Das alles ist eine Idee zum Ausprobieren und keine Medizin.</p></section>
 <style>.ang{border-top:1px solid var(--line);padding:16px 0}.ang h3{font-size:21px}.ang .pr{font:500 24px/1.3 Lora,Georgia,serif;color:var(--rose);margin:4px 0}.weg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.weg a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none}.weg a.los{background:var(--rose);border-color:var(--rose);color:#46302c;font-weight:600}</style>
 <style>.kn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px}.kn button{min-height:52px;padding:8px 5px;border-radius:16px;border:1.5px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-weight:600;font-size:14.5px;line-height:1.3;text-align:center;overflow-wrap:anywhere;cursor:pointer}.kn button[aria-expanded=true]{background:var(--rose);border-color:var(--rose);color:#46302c}.kp{border-top:1px solid var(--line);margin-top:14px;padding-top:4px;scroll-margin-top:80px}.kp>*{max-width:62ch}.kp h3{margin:12px 0 4px}.kp[hidden]{display:none}@media(min-width:700px){.kn{grid-template-columns:repeat(3,minmax(0,1fr))}#ich .kn{grid-template-columns:repeat(2,minmax(0,1fr))}.kn button{font-size:16px}.kp p,.kp li{font-size:18px;line-height:1.65}}</style>
 <section class="card" id="ich"><h2>Du willst was verändern? Ich kenn das.</h2>
@@ -129,23 +129,23 @@ const gef=(g,kurz)=>{const [n,z,p,s]=GEF[g];return `<div class="gef"><p><b>Wenn 
 // Reihenfolge im Rad, im Uhrzeigersinn ab Tor 10
 const RAD=[10, 11, 26, 5, 9, 34, 14, 43, 1, 44, 28, 50, 32, 57, 48, 18, 46, 6, 47, 64, 40, 59, 29, 4, 7, 33, 31, 56, 62, 53, 39, 52, 15, 12, 45, 35, 16, 20, 8, 23, 2, 24, 27, 3, 42, 51, 21, 17, 25, 36, 22, 63, 37, 55, 30, 49, 13, 19, 41, 60, 61, 54, 38, 58];
 const FAM={zi:'Zitrus',bl:'Blüten',kr:'Kräuter',ho:'Holz und Harz',ge:'Gewürze',na:'Nadeln und Zapfen'};
-// Familie, Duft, Hertz laut Buch, Vorsicht (h Haut, s Sonne, k kleine Kinder)
+// Familie, Duft, leer, Vorsicht (h Haut, s Sonne, k kleine Kinder)
 const OEL={
-'Pfefferminz':['kr','kühl, frisch, macht munter','78','hk'],'Lavendel':['bl','weich, sauber, vertraut','118',''],'Teebaum':['kr','herb, frisch, nach Apotheke','140','hk'],
-'Onycha':['ho','süß, warm, wie Vanille mit Harz','100 bis 200','h'],'Vanille':['ge','süß, rund, nach Kindheit','50 bis 70',''],'Blaufichte':['na','frisch, nach Wald und Schnee','580',''],
-'Rose':['bl','voll, zart, warm','320',''],'Nelke':['ge','scharf, warm, nach Weihnachten','140 bis 160','hk'],'Salbei':['kr','herb, trocken, würzig','100 bis 120','hkt'],
-'Thymian':['kr','kräftig, würzig, warm','130 bis 150','hk'],'Cassia':['ge','süßer Zimt, sehr warm','120 bis 150','nke'],'Schwarzer Pfeffer':['ge','trocken, scharf, wach','100 bis 120',''],
-'Zimtrinde':['ge','warm, süß, feurig','130 bis 160','nke'],'Davana':['kr','fruchtig, süß, ungewöhnlich','80 bis 100',''],'Vetiver':['ho','erdig, tief, wie feuchter Boden','100 bis 150',''],
-'Römische Kamille':['bl','apfelig, mild, weich','105',''],'Jasmin':['bl','üppig, süß, sinnlich','150 bis 180',''],'Ingwer':['ge','warm, spritzig, scharf','100 bis 120',''],
-'Schwarzfichte':['na','dunkel, nach tiefem Wald','100 bis 130',''],'Rosmarin':['kr','frisch, krautig, weckt auf','160 bis 180','kf'],'Zitrone':['zi','hell, spritzig, sauber','160 bis 180','s'],
-'Geranie':['bl','rosig mit etwas Grün','150 bis 170',''],'Zedernholz':['ho','trocken, warm, wie Bleistift','180 bis 220',''],'Orange':['zi','süß, fröhlich, sonnig','200 bis 220',''],
-'Copaiba':['ho','sanft, holzig, leise','90 bis 100',''],'Ylang Ylang':['bl','schwer, süß, exotisch','144 bis 150','h'],'Palo Santo':['ho','süßes Holz mit Zitrus','115 bis 120',''],
-'Fenchel':['kr','süß, nach Anis','118 bis 125','kf'],'Bergamotte':['zi','frisch und blumig, wie Earl Grey','150','s'],'Eukalyptus':['kr','scharf, kühl, macht die Nase frei','118','k'],
-'Sandelholz':['ho','cremig, ruhig, tief','96',''],'Zypresse':['na','klar, grün, nach Süden','118',''],'Patchouli':['ho','erdig, süß, dunkel','102',''],
-'Blauer Rainfarn':['bl','süß, krautig, tiefblau','118','r'],'Basilikum':['kr','grün, süß, würzig','52','hke'],'Weihrauch':['ho','harzig, zitronig, feierlich','191',''],
-'Strohblume':['bl','honigsüß, krautig, warm','181',''],'Baldrian':['kr','schwer, erdig, eigen','118',''],'Myrrhe':['ho','bitter, warm, alt','105','e'],
-'Cistrose':['ho','ambrig, warm, trocken','190',''],'Koriander':['kr','leicht, süß, würzig','180',''],'Oregano':['kr','scharf, kräftig, wie Pizza','220','nke'],
-'Mandarine':['zi','süß, mild, kindlich','150 bis 160',''],'Grapefruit':['zi','frisch, bitter, spritzig','150 bis 170','s'],'Melisse':['kr','zitronig, weich, hell','102','h'],'Wacholder':['na','frisch, trocken, wie Gin','98','e'],
+'Pfefferminz':['kr','kühl, frisch, macht munter','','hk'],'Lavendel':['bl','weich, sauber, vertraut','',''],'Teebaum':['kr','herb, frisch, nach Apotheke','','hk'],
+'Onycha':['ho','süß, warm, wie Vanille mit Harz','','h'],'Vanille':['ge','süß, rund, nach Kindheit','',''],'Blaufichte':['na','frisch, nach Wald und Schnee','',''],
+'Rose':['bl','voll, zart, warm','',''],'Nelke':['ge','scharf, warm, nach Weihnachten','','hk'],'Salbei':['kr','herb, trocken, würzig','','hkt'],
+'Thymian':['kr','kräftig, würzig, warm','','hk'],'Cassia':['ge','süßer Zimt, sehr warm','','nke'],'Schwarzer Pfeffer':['ge','trocken, scharf, wach','',''],
+'Zimtrinde':['ge','warm, süß, feurig','','nke'],'Davana':['kr','fruchtig, süß, ungewöhnlich','',''],'Vetiver':['ho','erdig, tief, wie feuchter Boden','',''],
+'Römische Kamille':['bl','apfelig, mild, weich','',''],'Jasmin':['bl','üppig, süß, sinnlich','',''],'Ingwer':['ge','warm, spritzig, scharf','',''],
+'Schwarzfichte':['na','dunkel, nach tiefem Wald','',''],'Rosmarin':['kr','frisch, krautig, weckt auf','','kf'],'Zitrone':['zi','hell, spritzig, sauber','','s'],
+'Geranie':['bl','rosig mit etwas Grün','',''],'Zedernholz':['ho','trocken, warm, wie Bleistift','',''],'Orange':['zi','süß, fröhlich, sonnig','',''],
+'Copaiba':['ho','sanft, holzig, leise','',''],'Ylang Ylang':['bl','schwer, süß, exotisch','','h'],'Palo Santo':['ho','süßes Holz mit Zitrus','',''],
+'Fenchel':['kr','süß, nach Anis','','kf'],'Bergamotte':['zi','frisch und blumig, wie Earl Grey','','s'],'Eukalyptus':['kr','scharf, kühl, macht die Nase frei','','k'],
+'Sandelholz':['ho','cremig, ruhig, tief','',''],'Zypresse':['na','klar, grün, nach Süden','',''],'Patchouli':['ho','erdig, süß, dunkel','',''],
+'Blauer Rainfarn':['bl','süß, krautig, tiefblau','','r'],'Basilikum':['kr','grün, süß, würzig','','hke'],'Weihrauch':['ho','harzig, zitronig, feierlich','',''],
+'Strohblume':['bl','honigsüß, krautig, warm','',''],'Baldrian':['kr','schwer, erdig, eigen','',''],'Myrrhe':['ho','bitter, warm, alt','','e'],
+'Cistrose':['ho','ambrig, warm, trocken','',''],'Koriander':['kr','leicht, süß, würzig','',''],'Oregano':['kr','scharf, kräftig, wie Pizza','','nke'],
+'Mandarine':['zi','süß, mild, kindlich','',''],'Grapefruit':['zi','frisch, bitter, spritzig','','s'],'Melisse':['kr','zitronig, weich, hell','','h'],'Wacholder':['na','frisch, trocken, wie Gin','','e'],
 'Pinie':['na','harzig, frisch, wie Urlaub am Meer','',''],'Zitronengras':['kr','zitronig, grün, kräftig','','h'],
 'Ocotea':['ge','warm, würzig, zimtig','','h'],'Palmarosa':['bl','rosig, frisch, grasig','',''],'Limette':['zi','spritzig, herb, sommerlich','','s'],'Elemi':['ho','hell, zitronig, harzig','',''],
 'Myrte':['kr','frisch, leicht, ein bisschen wie Eukalyptus','','k'],'Blaue Zypresse':['ho','warm, holzig, etwas rauchig','',''],'Ysop':['kr','krautig, würzig, frisch','','yn'],'Muskatnuss':['ge','warm, würzig, süß','','mne'],'Angelika':['kr','erdig, grün, pfeffrig','','s'],'Majoran':['kr','warm, würzig, beruhigend','',''],'Neroli':['bl','zart, blumig, nach Orangenblüten','',''],'Grüne Minze':['kr','süß, frisch, nach Kaugummi','','k']};
@@ -208,8 +208,7 @@ const dtk=o=>!nur?'':`<small class="dt">${DT[o]?'doTERRA '+DT[o]:`Nicht bei doTE
 const dtl=o=>DT[o]?`<p>Bei doTERRA heißt es ${DT[o]}.${/Touch/.test(DT[o])?' Das ist ein Roll On und schon verdünnt.':o==='Salbei'?' Das ist eine andere Salbeiart als im Buch.':''}</p>`:`<p>Das gibt es bei doTERRA nicht einzeln. Vom Duft her passt ${STATT[o]} am ehesten. Das ist nur ein Vorschlag und steht nicht im Buch.</p>`;
 const da=o=>`<button class="da" data-m="da" data-o="${o}" aria-pressed="${!!(M[o]||{}).da}" aria-label="${o} hab ich">Hab ich</button>`;
 const warn=o=>OEL[o][3]?`<p class="warn">${[...OEL[o][3]].map(k=>WARN[k]).join('. ')}.</p>`:'';
-const hz=o=>OEL[o][2]?` Laut Buch ${OEL[o][2]} Hz.`:'';
-const block=(o,body)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${o}</h3><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>${body}${warn(o)}${mark(o)}</div>`;
+const block=(o,body)=>`<div class="oel"><h3><i class="${fam(o)}"></i>${o}</h3><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.</p>${body}${warn(o)}${mark(o)}</div>`;
 function quad(){
   const f=(l,b)=>l.find(p=>p.body===b),P=C.planets_personality,D=C.planets_design;
   return `<section class="card"><h2>Deine vier wichtigsten Öle</h2><p>Sie gehören zu Sonne und Erde. Das sind die vier Tore, aus denen dein Lebensthema besteht. Stell sie dir wie vier Tischbeine vor, auf denen alles andere steht.</p>
@@ -295,7 +294,7 @@ const fuer=m=>[m.z.length?'Zentrum '+m.z.map(([k])=>ZK[k]).join(', '):'',m.k.len
 const geh=(s,w,n,own,z='')=>`<button data-geh="${s}" data-w="${w}" data-zi="${z}" class="${own?'own':''}">${n}${own?'<span class="vh"> in deinem Chart</span>':''}</button>`;
 function mehr(o){const x=IDX[o],m=meins(o)||{z:[],k:[],p:[],l:[],t:[],g:[]},has=(a,v)=>m[a].some(y=>String(y)===String(v));
   const t=(h,l)=>l.length?`<h4>${h}</h4><div class="chips">${l.join('')}</div>`:'';
-  return `<div class="mehr"><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.${hz(o)}</p>${dtl(o)}
+  return `<div class="mehr"><p class="mut">${FAM[fam(o)]}. ${OEL[o][1][0].toUpperCase()+OEL[o][1].slice(1)}.</p>${dtl(o)}
   ${t('Zentren',x.z.map(v=>geh('zentren',v[0],`${ZK[v[0]]} ${v[1]===2?'definiert':'undefiniert'}`,has('z',v),v[1])))}${t('Kanäle',x.k.map(k=>geh('kanal',k,k.replace('-',' / '),has('k',k))))}${t('Profile',x.p.map(p=>geh('profil',p,p,has('p',p))))}${t('Tore',x.g.map(g=>geh('tore',g,`${g} ${KERN[g]}`,has('g',g))))}
   ${x.l.length?`<h4>Linien</h4><p>${x.l.map(n=>`Linie ${n}, ${LIN[n][0]}`).join('. ')}.</p>`:''}${x.t.length?`<h4>Typen</h4><p>Gut für ${x.t.map(t=>TYP[t].m).join(', ')}.</p>`:''}
   ${C&&zahl(m)?'<p class="mut"><i class="punkt"></i> Grün gehört zu deinem Chart. Tipp drauf, dann liest du mehr.</p>':'<p class="mut">Tipp drauf, dann liest du mehr.</p>'}${mark(o,[['ja','Mag ich'],['nein','Stinkt mir']])}</div>`;}
@@ -508,7 +507,7 @@ function hits(){const q=$('q').value.trim().toLowerCase(),own=new Set(all().map(
   document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q.toLowerCase()===q));
   const L=TOR.map((o,i)=>[i+1,o]).filter(([g,o])=>!q||(SYN?SYN.test(GEF[g][0]):/^\d+$/.test(q)?String(g)===q:(o+' '+KERN[g]+' '+OEL[o][1]+' '+FAM[fam(o)]+' '+GEF[g].slice(0,3).join(' ')).toLowerCase().includes(q)));
   if(own.size&&q)L.sort((a,b)=>own.has(b[0])-own.has(a[0]));$('cnt').textContent=q&&L.length?(L.length===1?'1 Tor passt dazu.':L.length+' Tore passen dazu.')+(L.some(([g])=>own.has(g))?' Deine stehen oben.':''):'';
-  $('hits').innerHTML=L.map(([g,o])=>`<div class="oel"><h3><i class="${fam(o)}"></i>Tor ${g} ${o}${own.has(g)?'<span class="tag">deins</span>':''}</h3><p class="mut">${KERN[g]}. Duftet ${OEL[o][1]}.${hz(o)}</p>${gef(g)}${warn(o)}</div>`).join('')||'<p>Dazu finde ich nichts. Probier ein anderes Wort.</p>';}
+  $('hits').innerHTML=L.map(([g,o])=>`<div class="oel"><h3><i class="${fam(o)}"></i>Tor ${g} ${o}${own.has(g)?'<span class="tag">deins</span>':''}</h3><p class="mut">${KERN[g]}. Duftet ${OEL[o][1]}.</p>${gef(g)}${warn(o)}</div>`).join('')||'<p>Dazu finde ich nichts. Probier ein anderes Wort.</p>';}
 function draw(){
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
   $('out').innerHTML={oele,ich,heute,alle:antippen}[view]();document.querySelector('[data-v=ich]').hidden=!C;$('seg').hidden=false;felder();if($('ol')){$('such').value=such;$('such').oninput=()=>{such=$('such').value.trim();liste();};liste();}if($('q')){$('q').oninput=hits;hits();}
