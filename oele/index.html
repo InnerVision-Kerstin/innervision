@@ -34,18 +34,20 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 
 .main{min-height:50px;margin-top:12px;padding:0 26px;border:0;border-radius:25px;background:var(--rose);color:#46302c;font-weight:600}
 .ghost{min-height:44px;margin-top:12px;padding:0 20px;border:1.5px solid #93ab9f;border-radius:22px;background:none}
+#leute{margin-top:16px}#leute .nm{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}#leute .nm>span{display:inline-flex;max-width:100%;border-radius:24px;background:var(--rose);overflow:hidden}
+#leute .nm button{min-height:46px;border:0;background:none;color:#46302c;font-weight:600;padding:0 6px 0 18px;overflow-wrap:anywhere}#leute .nm button+button{min-width:46px;padding:0 16px 0 10px;font-weight:400;flex:none}#leute p{font-size:14px;margin:0}
 #err{color:#ffc9bf}#err:empty{display:none}
 @media(max-width:700px){.form{grid-template-columns:1fr 1fr}.form>:first-child,.form>:last-child{grid-column:1/-1}}
 </style>
 <header><div class="in"><div class="top"><img src="logo.png" alt="InnerVision" width="380" height="272"><div><h1 id="who">Mein Duftchart</h1><p id="sub">Zu jedem Tor in deinem Chart gehört ein Duft. Hier findest du deine.</p></div></div>
-<form id="form"><div class="form">
+<form id="form"><div id="leute" hidden></div><div class="form">
 <div><label for="name">Name</label><input id="name" placeholder="Dein Name" autocomplete="off"></div>
 <div><label for="date">Geburtsdatum</label><input id="date" inputmode="numeric" maxlength="10" placeholder="24.12.1980" autocomplete="off"></div>
 <div><label for="time">Geburtszeit</label><input id="time" inputmode="numeric" maxlength="5" placeholder="14:10" autocomplete="off"></div>
 <div id="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off"><div id="list" hidden></div></div>
 </div><p style="font-size:14px">Tipp nur die Zahlen ein, Punkte und Doppelpunkt kommen von selbst. Weißt du die Zeit nicht, lass sie leer.</p>
-<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button> <button type="button" class="ghost" id="letzt" hidden>Mein Chart vom letzten Mal</button><p id="err" role="alert"></p></form>
-<button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button> <button class="ghost" id="edit" hidden>Andere Geburtsdaten</button>
+<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button><p id="err" role="alert"></p></form>
+<button class="main" id="merk" hidden>Daten speichern</button> <button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button> <button class="ghost" id="edit" hidden>Andere Person</button>
 <button class="ghost" id="hdk">Human Design kurz erklärt</button></div></header>
 <style>
 #seg{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border-radius:28px;padding:4px;margin:18px 0 0;width:fit-content;max-width:100%}
@@ -513,7 +515,18 @@ function draw(){
   $('out').innerHTML={oele,ich,heute,alle:antippen}[view]();document.querySelector('[data-v=ich]').hidden=!C;$('seg').hidden=false;felder();if($('ol')){$('such').value=such;$('such').oninput=()=>{such=$('such').value.trim();liste();};liste();}if($('q')){$('q').oninput=hits;hits();}
 }
 let picked=null;const F=['name','date','time','place'];
-const keep=()=>save('oele-daten',F.map(i=>$(i).value));
+// Gespeicherte Menschen, nur auf diesem Gerät. v = Name, Datum, Zeit, Ort, o = genauer Ort
+let leute=load('oele-leute')||[],jetzt=null;
+{const a=load('oele-daten');if(a&&isoD(a[1]||'')&&a[3]&&!leute.length){leute=[{v:a}];save('oele-leute',leute);}try{localStorage.removeItem('oele-daten');}catch(e){}}
+const gleich=(a,b)=>a.v[0].trim().toLowerCase()===b.v[0].trim().toLowerCase()&&a.v[1]===b.v[1];
+const merkKnopf=()=>{$('merk').hidden=!jetzt||leute.some(l=>gleich(l,jetzt)&&l.v[2]===jetzt.v[2]&&l.v[3]===jetzt.v[3]);};
+function zeigLeute(){const L=$('leute');L.hidden=!leute.length;L.innerHTML='<p><b>Gespeichert</b></p><div class="nm"></div><p>Tipp auf einen Namen, dann geht das Chart gleich auf. Die Daten bleiben nur auf diesem Gerät.</p>';
+  leute.forEach(l=>{const s=document.createElement('span'),b=document.createElement('button'),x=document.createElement('button'),n=l.v[0].trim()||l.v[1];b.type=x.type='button';b.textContent=n;x.textContent='×';x.setAttribute('aria-label',n+' löschen');
+    b.onclick=()=>{F.forEach((i,k)=>$(i).value=l.v[k]||'');picked=l.o||null;los();};
+    x.onclick=e=>{e.stopPropagation();if(x.textContent==='×'){x.textContent='Löschen?';return;}leute=leute.filter(y=>y!==l);save('oele-leute',leute);zeigLeute();};
+    s.append(b,x);L.children[1].append(s);});}
+const los=()=>{$('list').hidden=true;view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
+$('merk').onclick=()=>{leute=leute.filter(l=>!gleich(l,jetzt));leute.push(jetzt);save('oele-leute',leute);zeigLeute();$('merk').textContent='Gespeichert';setTimeout(()=>{$('merk').textContent='Daten speichern';merkKnopf();},1400);};
 function run(){
   $('err').textContent='';const q=$('place').value.trim(),D=isoD($('date').value);noTime=!$('time').value.trim();const T=noTime?'12:00':isoT($('time').value);
   if(!D){$('err').textContent='Schau bitte aufs Geburtsdatum. Tag, Monat und das Jahr mit vier Zahlen, zum Beispiel 24.12.1980.';return false;}
@@ -521,11 +534,11 @@ function run(){
   const hit=q&&(picked&&picked.q===q?picked:H.searchPlaces(q,1)[0]);
   if(!hit){$('err').textContent='Diesen Ort finde ich nicht. Nimm bitte den nächstgrößeren Ort.';return false;}
   try{C=H.compute(D,T,hit.tz,hit.label,$('name').value);}catch(e){console.error(e);$('err').textContent='Da stimmt etwas mit den Daten nicht. Schau bitte noch einmal drüber.';return false;}
-  pick=0;tip={...tip,t:C.type,p:C.profile,g:C.planets_personality.find(p=>p.body==='Sonne').gate,k:C.channels[0]?[...C.channels[0].gates].sort((a,b)=>a-b).join('-'):tip.k,z:C.centers_defined[0]||'Kopf',zi:0};$('edit').textContent='Andere Geburtsdaten';$('who').textContent=(C.name?C.name+', d':'D')+'eine Öle';$('sub').textContent=`${C.type}, Profil ${C.profile}. Geboren in ${hit.label}.`;
-  $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;draw();keep();return true;
+  pick=0;tip={...tip,t:C.type,p:C.profile,g:C.planets_personality.find(p=>p.body==='Sonne').gate,k:C.channels[0]?[...C.channels[0].gates].sort((a,b)=>a-b).join('-'):tip.k,z:C.centers_defined[0]||'Kopf',zi:0};$('edit').textContent='Andere Person';$('who').textContent=(C.name?C.name+', d':'D')+'eine Öle';$('sub').textContent=`${C.type}, Profil ${C.profile}. Geboren in ${hit.label}.`;
+  $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;jetzt={v:F.map(i=>$(i).value),o:{...hit,q}};merkKnopf();draw();return true;
 }
-$('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
-const leer=()=>{F.forEach(i=>$(i).value='');picked=null;$('err').textContent='';$('letzt').hidden=!(load('oele-daten')||[])[1];};
+$('form').onsubmit=e=>{e.preventDefault();los();};
+const leer=()=>{F.forEach(i=>$(i).value='');picked=null;$('err').textContent='';$('merk').hidden=true;zeigLeute();};
 $('edit').onclick=()=>{leer();$('form').hidden=false;$('edit').hidden=true;$('name').focus();};
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';
   r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;};$('list').append(b);});};
@@ -559,8 +572,8 @@ Object.keys(PRO).forEach(k=>[1,4].forEach(i=>rein(PRO[k][i],'p',k)));
 Object.keys(LIN).forEach(n=>LIN[n][2].forEach(x=>rein(x[0],'l',+n)));
 Object.keys(TYP).forEach(t=>[...TYP[t].st,...TYP[t].he].forEach(x=>rein(x[0],'t',t)));
 TOR.forEach((o,i)=>rein(o,'g',i+1));
-// Beim Öffnen immer ein leeres Blatt, die letzten Daten nur auf Knopfdruck
-leer();$('letzt').onclick=()=>{const v=load('oele-daten')||[];F.forEach((i,n)=>$(i).value=v[n]||'');view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
+// Beim Öffnen immer ein leeres Blatt, gespeicherte Namen stehen oben
+leer();
 }
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
