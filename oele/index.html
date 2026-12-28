@@ -44,7 +44,7 @@ input{width:100%;height:48px;padding:0 14px;border:0;border-radius:14px;backgrou
 <div><label for="time">Geburtszeit</label><input id="time" inputmode="numeric" maxlength="5" placeholder="14:10" autocomplete="off"></div>
 <div id="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off"><div id="list" hidden></div></div>
 </div><p style="font-size:14px">Tipp nur die Zahlen ein, Punkte und Doppelpunkt kommen von selbst. Weißt du die Zeit nicht, lass sie leer.</p>
-<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button><p id="err" role="alert"></p></form>
+<button class="main">Meine Öle zeigen</button> <button type="button" class="ghost" id="ohne">Ohne Geburtsdaten anschauen</button> <button type="button" class="ghost" id="letzt" hidden>Mein Chart vom letzten Mal</button><p id="err" role="alert"></p></form>
 <button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button> <button class="ghost" id="edit" hidden>Andere Geburtsdaten</button>
 <button class="ghost" id="hdk">Human Design kurz erklärt</button></div></header>
 <style>
@@ -524,11 +524,11 @@ function run(){
   pick=0;tip={...tip,t:C.type,p:C.profile,g:C.planets_personality.find(p=>p.body==='Sonne').gate,k:C.channels[0]?[...C.channels[0].gates].sort((a,b)=>a-b).join('-'):tip.k,z:C.centers_defined[0]||'Kopf',zi:0};$('edit').textContent='Andere Geburtsdaten';$('who').textContent=(C.name?C.name+', d':'D')+'eine Öle';$('sub').textContent=`${C.type}, Profil ${C.profile}. Geboren in ${hit.label}.`;
   $('form').hidden=true;$('edit').hidden=false;$('seg').hidden=false;draw();keep();return true;
 }
-F.forEach(i=>$(i).addEventListener('input',keep));
 $('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
-$('edit').onclick=()=>{$('form').hidden=false;$('edit').hidden=true;$('name').focus();};
+const leer=()=>{F.forEach(i=>$(i).value='');picked=null;$('err').textContent='';$('letzt').hidden=!(load('oele-daten')||[])[1];};
+$('edit').onclick=()=>{leer();$('form').hidden=false;$('edit').hidden=true;$('name').focus();};
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';
-  r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;keep();};$('list').append(b);});};
+  r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;};$('list').append(b);});};
 const wheelTo=g=>{pick=+g;draw();document.querySelector(`#wheel [data-g="${g}"]`).focus({preventScroll:true});};
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('#wheel g');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();wheelTo(g.dataset.g);}});
 
@@ -559,7 +559,8 @@ Object.keys(PRO).forEach(k=>[1,4].forEach(i=>rein(PRO[k][i],'p',k)));
 Object.keys(LIN).forEach(n=>LIN[n][2].forEach(x=>rein(x[0],'l',+n)));
 Object.keys(TYP).forEach(t=>[...TYP[t].st,...TYP[t].he].forEach(x=>rein(x[0],'t',t)));
 TOR.forEach((o,i)=>rein(o,'g',i+1));
-const v=load('oele-daten');if(v){F.forEach((i,n)=>$(i).value=v[n]||'');if(v[1]&&v[3])run();if(!C)$('err').textContent='';}
+// Beim Öffnen immer ein leeres Blatt, die letzten Daten nur auf Knopfdruck
+leer();$('letzt').onclick=()=>{const v=load('oele-daten')||[];F.forEach((i,n)=>$(i).value=v[n]||'');view='oele';fil='mein';teilv='start';von=null;if(run())scrollTo(0,0);};
 }
 
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
