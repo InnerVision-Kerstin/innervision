@@ -50,6 +50,7 @@ header>.in>.ghost{border-color:#d9a9b6;color:#fff}
 .tag.l{background:#e3e3ef}.tag.l::before{box-shadow:inset 0 0 0 1.5px #a5a5c4}.gr{color:var(--berry);margin:16px 0 0}.gr+.eh{border:0}.lebt{margin-top:14px}.fr{font-weight:600;font-size:15px;margin:12px 0 6px}
 .lebt .chips button{min-height:44px;padding:0 15px;border:1.5px solid #b9aeb0;border-radius:22px;background:#fff;font-size:15px}.lebt .chips [aria-pressed=true]{background:var(--sd);border-color:var(--sd);color:#fff}
 .dreh{padding-left:20px;margin:6px 0}#tag{max-width:220px;display:block}#tagk>p b{font-weight:600}
+.tp{list-style:none;padding:0;margin:8px 0 18px}.tp li{position:relative;padding:7px 0 7px 36px;line-height:1.45}.tp li::before{position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;text-align:center;font:600 14px/24px Poppins,sans-serif;color:#fff}.ja li::before{content:'✓';background:var(--sd)}.ne li::before{content:'×';background:#a3172f}#tipps h3{margin-top:16px}
 blockquote{margin:10px 0;padding:14px 16px;background:var(--rose);border-radius:12px;font:500 17px/1.5 Lora,Georgia,serif}
 .li{list-style:none;padding:0;margin:8px 0}.li li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.li li:first-child{border:0}.li li{flex-wrap:wrap}.li div{flex:1 1 170px;line-height:1.4}.li small{display:block;color:var(--mut);font-size:13px}.li .ok div{text-decoration:line-through;color:var(--mut)}
 .li button{flex:none;min-height:44px;min-width:44px;padding:0 11px;border:1.5px solid #b9aeb0;border-radius:22px;background:none;font-size:14px}.li .ok button:first-of-type{background:var(--sd);color:#fff;border-color:var(--sd)}
@@ -78,6 +79,7 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 <section class="card" id="erkl"><h2>Wie funktioniert das?</h2><p>Aus dem Geburtsdatum entsteht im Human Design ein Bild, das Chart. Darin steht, was einem Menschen wichtig ist und was ihm leichtfällt. Daraus habe ich Ideen für Geschenke gemacht.</p>
 <details><summary>Warum kommt bei jedem Anlass etwas anderes?</summary><p>Zum Geburtstag schaut der Geschenkefinder auf die Sonne, sie zeigt, wer jemand ist. Zu Weihnachten auf die Erde, sie zeigt, was Halt gibt. Zum Valentinstag auf die Venus, da geht es um die Liebe. Und einfach so auf den Mond, der zeigt, was einen Menschen bewegt.</p></details>
 <details><summary>Schaut er aufs ganze Chart?</summary><p>Ja. Alle Tore, Kanäle und Zentren zählen mit, dazu der Typ und das Profil. Am meisten zählen Venus, Sonne und Mond, weil sie am persönlichsten sind. Langsame Planeten wie Neptun und Pluto zählen wenig, die teilt man sich mit allen, die in denselben Jahren geboren sind. Was wie viel zählt, ist eine eigene Einschätzung.</p></details>
+<details><summary>Woher kommen die Tipps und der Sinn?</summary><p>Die Tipps kommen vom Typ, vom Profil und von den Zentren. Beim Sinn zählt, zu welcher Gruppe die Tore gehören. Die einen nehmen mehr über das Hören auf, die anderen über das Sehen oder über das Spüren. Alles ist als Anregung gedacht, du kennst deinen Menschen am besten.</p></details>
 <details><summary>Was hat der Tag damit zu tun?</summary><p>Die Planeten ziehen jeden Tag weiter und stehen dabei in verschiedenen Toren. Das heißt Transit. Trifft so ein Tor auf das Chart von einem Menschen, wird ein Thema für kurze Zeit stärker. Deshalb kann an einem Tag etwas anderes gut ankommen als sonst.</p></details>
 <details><summary>Schaut er auch aufs Alter?</summary><p>Ja. Aus dem Geburtsdatum weiß er, wie alt jemand ist, und zeigt passende Ideen für Kinder, Jugendliche, junge Erwachsene, die Mitte des Lebens und ab 60. Unter „Wie lebt sie oder er gerade“ kannst du noch antippen, ob jemand Single ist, Kinder hat oder allein lebt.</p></details>
 <details><summary>Was ist, wenn ich die Uhrzeit nicht weiß?</summary><p>Dann zeigt er dir nur, was an diesem Tag sicher ist. Ideen bekommst du trotzdem. Die Uhrzeit steht oft im Mutterkindpass oder auf der Geburtsurkunde.</p></details>
@@ -107,17 +109,30 @@ for(const [id,l,sep,er] of [['date',[2,2,4],'.',[3,1,9]],['time',[2,2],':',[2,9]
 const isoD=v=>{const m=v.trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return'';const u=new Date(Date.UTC(+m[3],m[2]-1,+m[1]));return +m[3]>=1900&&u<=new Date()&&u.getUTCDate()===+m[1]&&u.getUTCMonth()===m[2]-1?`${m[3]}-${m[2]}-${m[1]}`:'';};
 const isoT=v=>{const m=v.trim().match(/^(\d{2}):(\d{2})$/);return m&&m[1]<24&&m[2]<60?m[0]:'';};
 
-const TYP={Generator:'Frag zwischendurch etwas, das man mit Ja oder Nein beantworten kann. Ein freudiges Mhm verrät dir alles. Am schönsten ist etwas für das, was {n} ohnehin gern tut.',
-'Manifestierender Generator':'Halt es lebendig. Zwei kleine Sachen sind oft besser als eine große, und auspacken und gleich loslegen macht am meisten Freude.',
-Projektor:'Zeig, dass du gut hingeschaut hast. Ein paar persönliche Worte dazu zählen oft mehr als das Geschenk selbst. Viel Trubel rundherum braucht es nicht.',
-Manifestor:'Lass Freiheit. Kein fixer Termin und kein Muss. Planst du etwas Größeres, sag vorher kurz Bescheid, dann ist die Freude größer.',
-Reflektor:'Nimm den Druck heraus. Ein schöner Ort und liebe Leute sind schon das halbe Geschenk. Frag nicht gleich, wie es gefällt, das darf sich in Ruhe zeigen.'};
-const LIN={1:['Etwas zum Lernen und Nachlesen passt gut. {n} schaut sich Dinge gern genau an, also achte auf Qualität.','Auf dich kann ich mich verlassen, und ich staune immer wieder, was du alles weißt.'],
-2:['Zeit für sich ist hier Gold wert. {n} braucht keine große Bühne beim Auspacken.','Du kannst so vieles und merkst es oft selber gar nicht. Ich merke es.'],
-3:['Etwas zum Ausprobieren passt gut. Es darf ruhig auch einmal schiefgehen, dann habt ihr was zu lachen.','Mit dir wird es nie langweilig, und du stehst immer wieder auf. Das bewundere ich.'],
-4:['Gemeinsame Zeit mit lieben Menschen zählt mehr als jedes Packerl.','Es ist schön, dass es dich in meinem Leben gibt. Bei dir fühle ich mich willkommen.'],
-5:['Etwas Praktisches, das wirklich hilft, kommt gut an. {n} ist oft für andere da und freut sich, wenn es einmal umgekehrt ist.','Du hast schon so oft genau im richtigen Moment geholfen. Heute geht es einmal nur um dich.'],
-6:['Lieber eine Sache mit Sinn als fünf Kleinigkeiten. {n} merkt, ob es von Herzen kommt.','Ich schau mir oft etwas von dir ab, ohne dass du es weißt. Danke, dass du so bist, wie du bist.']};
+// Kurze Tipps. [so kommt es gut an, so verbockst du es]
+const TYP={Generator:['Frag vorher so, dass man mit Ja oder Nein antworten kann','Lange herumraten, statt einfach zu fragen'],
+'Manifestierender Generator':['Etwas, das man gleich ausprobieren kann','Etwas mit langer Anleitung und viel Warten'],
+Projektor:['Sag dazu, was dir an {n} aufgefallen ist','Schnell nebenbei in die Hand drücken'],
+Manifestor:['Ein Gutschein ohne Datum, damit {n} selbst entscheidet','Ein fixer Termin, den man nicht verschieben kann'],
+Reflektor:['Ein schöner Ort, liebe Leute und keine Eile','Sofort fragen, wie es gefällt']};
+const LT={1:['Erzähl, warum du genau das ausgesucht hast','Etwas, das nach zwei Wochen kaputt ist'],2:['In Ruhe überreichen, ohne Publikum','Vor allen Leuten auspacken lassen'],3:['Etwas zum Ausprobieren, es darf auch schiefgehen','Beleidigt sein, wenn es umgetauscht wird'],
+4:['Komm persönlich vorbei und nimm dir Zeit','Mit der Post schicken, obwohl du kommen könntest'],5:['Etwas Praktisches, das wirklich hilft','Etwas, das nach Arbeit für andere ausschaut'],6:['Eine Sache mit Sinn statt fünf Kleinigkeiten','Auf den letzten Drücker irgendetwas besorgen']};
+const ZT=[['zd','Emotional',0,'Lass Zeit, die Freude kommt manchmal erst am nächsten Tag'],['zo','Emotional',1,'Mit schlechter Laune oder gleich nach einem Streit schenken'],['zo','Herz',1,'Dazusagen, wie teuer es war'],['zo','Wurzel',1,'Ein Gutschein, der bald abläuft und Druck macht'],['zo','Sakral',1,'Ein Programm von früh bis spät'],['zo','Kehle',1,'Vor allen eine Rede verlangen'],['zo','G',0,'Such einen Ort aus, an dem {n} sich wohlfühlt'],['zo','Milz',1,'Etwas Altes wegwerfen, weil du etwas Neues schenkst']];
+// Sinne nach den drei großen Gruppen der Kanäle. Eigenes hört, Kollektiv sieht, Stamm spürt
+const SI={h:['Hören','Musik, ein Hörbuch oder eine Sprachnachricht von dir','Sag beim Überreichen etwas Liebes, deine Stimme zählt','Wortlos hinlegen und gehen'],s:['Sehen','Bilder, Farben und alles, was schön zum Anschauen ist','Pack es schön ein, das Auge feiert mit','Im Plastiksackerl überreichen'],t:['Spüren, riechen und schmecken','Etwas Weiches, etwas Duftendes oder etwas Gutes zum Essen','Überreich es mit einer Umarmung, wenn das für euch beide passt','Geld überweisen und sich nicht mehr melden']};
+function sinn(D){const T=staerke(D),w={h:0,s:0,t:0},anz={h:22,s:28,t:14};for(const g in T)w[KREIS[0].includes(+g)?'t':KREIS[1].includes(+g)||KREIS[2].includes(+g)?'s':'h']+=T[g].w;return Object.keys(w).sort((a,b)=>w[b]/anz[b]-w[a]/anz[a]);}
+function tipps(D,E,z){const gut=[],nicht=[],si=SI[sinn(D)[0]],u=E[1][1].wohin,v=E[2][1].wohin,ty=TYP[D.type];
+  gut.push(si[2]);if(ty){gut.push(ty[0]);nicht.push(ty[1]);}
+  if(u===1)nicht.push('Eine Überraschungsparty');else if(u===0&&D.type!=='Generator'){gut.push('Verrat vorher nichts, die Überraschung ist die halbe Freude');}
+  if(z){gut.push(LT[z][0]);nicht.push(LT[z][1]);}nicht.push(si[3]);
+  if(v===0&&u!==1)nicht.push('Zwanzig Gäste einladen, ohne zu fragen');if(v===1)nicht.push('Den Tag ganz ohne Gesellschaft verbringen lassen');
+  ZT.forEach(([k,c,i,t])=>{if(D[k].includes(c))(i?nicht:gut).push(t);});return {gut:gut.slice(0,4),nicht:nicht.slice(0,5),si};}
+const LIN={1:['Auf dich kann ich mich verlassen, und ich staune immer wieder, was du alles weißt.'],
+2:['Du kannst so vieles und merkst es oft selber gar nicht. Ich merke es.'],
+3:['Mit dir wird es nie langweilig, und du stehst immer wieder auf. Das bewundere ich.'],
+4:['Es ist schön, dass es dich in meinem Leben gibt. Bei dir fühle ich mich willkommen.'],
+5:['Du hast schon so oft genau im richtigen Moment geholfen. Heute geht es einmal nur um dich.'],
+6:['Ich schau mir oft etwas von dir ab, ohne dass du es weißt. Danke, dass du so bist, wie du bist.']};
 const ANL={gb:['Geburtstag','Sonne','Alles Liebe zum Geburtstag, {n}!',[2,3,1]],we:['Weihnachten','Erde','Frohe Weihnachten, {n}!',[2,3,1]],va:['Valentinstag','Venus','Für dich, {n}, weil heute ein guter Tag dafür ist.',[5,1,2]],so:['Einfach so','Mond','Hallo {n}, ich hab gerade an dich gedacht.',[1,2]]};
 const ART={1:['Kostet nichts',''],2:['Kleine Freude','r'],3:['Großes Geschenk','g'],4:['Für Kinder','g'],5:['Zeit zu zweit','g'],6:['Für Jugendliche','g'],7:['Kleine Freude','r'],8:['Großes Geschenk','g'],9:['Kleine Freude','r'],10:['Großes Geschenk','g']};
 const ERL=/ausflug|kurs|karten für|wochenend|\btag\b|\btage\b|reise|besuch|abend|nacht|massage|konzert|tour|führung|workshop|therme|thermal|picknick|planetarium|fahrt|spaziergang|ausstellung|museum|zelt|escape room|hütte|gemeinsam|zusammen|patenschaft|essen/i,istErl=t=>ERL.test(t);
@@ -207,7 +222,7 @@ function mal(){
   let arten=st==='k'?S:A==='so'?[1,...S.filter(i=>i!==1)].slice(0,2):S;if(zweit)arten=A==='va'?[5,1,S[0]]:[...S,5];
   const kr=[0,1,2].find(k=>KREIS[k].includes(g)),leb=P.A<18?[]:[W.liebe==='paar'&&W.rel==='schatz'?'':W.liebe,W.kind,W.wohnt].filter(x=>x&&LEB[x]).map(x=>[LEB[x][0],LEB[x][1][kr===undefined?3:kr][mix%2]]),an=Object.keys(ANL).filter(k=>k!=='va'||P.A>=18);
   const er=eher(D,EH[3]).wohin,best=er===2?0:arten.filter(i=>i!==1&&i!==5).find(i=>istErl(T[i])===(er===0));if(best)arten=[best,...arten.filter(i=>i!==best)];const Q=staerke(D)[g]||{};
-  const ideen=(l&&l.ideen)||[],hat=t=>ideen.some(i=>i.t===t),E=EH.map(e=>[e,eher(D,e)]),tag=P.tag||termin(),TR=transit(D,tag),X=TR.w.find(x=>x.g!==g)||TR.w[0],KL={k:4,j:7,e:7,m:2,s:9}[st];
+  const ideen=(l&&l.ideen)||[],hat=t=>ideen.some(i=>i.t===t),E=EH.map(e=>[e,eher(D,e)]),tag=P.tag||termin(),TR=transit(D,tag),TI=tipps(D,E,z),X=TR.w.find(x=>x.g!==g)||TR.w[0],KL={k:4,j:7,e:7,m:2,s:9}[st];
   const dreh=EH.map((e,i)=>{const n=eher(TR.D,e),v=E[i][1];return [e,v.wohin,n.wohin,Math.abs(n.s-v.s)];}).filter(x=>x[1]!==x[2]&&x[3]>=1.6).sort((a,b)=>b[3]-a[3]).slice(0,3);
   $('out').innerHTML=`<section class="card"><h2>Geschenke für ${esc(P.n)}</h2><div class="an" role="group" aria-label="Anlass">${an.map(k=>`<button data-a="${k}" aria-pressed="${k===A}">${ANL[k][0]}</button>`).join('')}</div>
   <p class="lead">${esc(P.n)} mag ${T[0]}.</p>
@@ -217,6 +232,10 @@ function mal(){
   <button class="main" id="mehr">Andere Ideen</button>
   <p class="mut">Das kommt vom Tor ${g}${Q.b?`, dort steht im Chart ${{Sonne:'die Sonne',Erde:'die Erde',Venus:'die Venus'}[Q.b]||'der '+(PN[Q.b]||Q.b)}`:''}${Q.kanal?`. Es gehört zum Kanal ${Q.kanal.join(' / ')} und wirkt deshalb besonders stark`:''}. Idee ${mix%L.length+1} von ${L.length}. Die Ideen sind für ${STN[st]}.</p>
   ${P.A<18?'':`<details class="lebt"${lebAuf?' open':''}><summary>Wie lebt ${esc(P.n)} gerade?</summary><p class="mut">Tipp an, was stimmt. Dann passen die Ideen besser. Du kannst auch alles auslassen.</p>${FRAG.map(([k,f,o])=>`<p class="fr">${esc(nm(f))}</p><div class="chips" role="group" aria-label="${esc(nm(f))}">${o.map(([v,b])=>`<button data-l="${k}" data-v="${v}" aria-pressed="${W[k]===v}">${b}</button>`).join('')}</div>`).join('')}</details>`}</section>
+  <section class="card" id="tipps"><h2>So kommt es gut an</h2><ul class="tp ja">${TI.gut.map(t=>`<li>${esc(nm(t))}</li>`).join('')}</ul>
+  <h2>So verbockst du es</h2><ul class="tp ne">${TI.nicht.map(t=>`<li>${esc(nm(t))}</li>`).join('')}</ul>
+  <h3>Welcher Sinn?</h3><p><b>${TI.si[0]}</b>. ${TI.si[1]}.</p>
+  ${z?`<h3>Ein paar Worte fürs Kärtchen</h3><blockquote id="kt">${esc(nm(ANL[A][2]+' '+LIN[z][0]))}</blockquote><button class="ghost" id="kopf">Text kopieren</button>`:''}</section>
   <section class="card" id="tagk"><h2>Und an dem Tag selbst?</h2><label for="tag">Wann schenkst du?</label><input type="date" id="tag" value="${tag}">
   <p>${PL[X.b]} steht an diesem Tag in Tor ${X.g}. ${X.art==='kanal'?`Zusammen mit Tor ${X.o} aus dem Chart von ${esc(P.n)} wird daraus ein ganzer Kanal. Das Thema ist dann besonders wach.`:X.art==='gleich'?`Das hat ${esc(P.n)} auch selbst im Chart, also ist das Thema doppelt da.`:'Das spüren an dem Tag alle ein bisschen.'}</p>
   <p class="lead">${esc(P.n)} mag an dem Tag vielleicht besonders ${TOR[X.g-1][0]}.</p>
@@ -225,8 +244,6 @@ function mal(){
   ${dreh.length?`<p><b>An dem Tag ist manches anders als sonst</b></p><ul class="dreh">${dreh.map(([e,a,b])=>`<li><b>${b===2?'Beides geht':e[b]}</b>, sonst ${a===2?'geht beides':'„'+e[a]+'“'}</li>`).join('')}</ul>`:`<p>Sonst ist alles wie immer. Dein Geschenk von oben passt also gut.</p>`}
   <p class="mut">Das große Geschenk such ruhig nach dem Chart aus, das bleibt ein Leben lang gleich. Die Kleinigkeit trifft die Stimmung vom Tag. Gerechnet ist für zu Mittag.</p></section>
   <section class="card"><h2>Eher so oder eher so?</h2>${GRP.map(([t,ix])=>`<h3 class="gr">${t}</h3>`+ix.map(i=>E[i]).map(([e,r])=>`<div class="eh"><div class="w"><span class="${r.wohin===0?'on':''}">${e[0]}</span><span class="${r.wohin===1?'on':''}">${e[1]}</span></div><div class="bar" aria-hidden="true"><i style="left:${r.pos}%"></i></div><p>${r.wohin===2?'Da geht beides. Frag einfach nach.':e[8+r.wohin]}</p>${r.wohin<2&&r.z.length?`<p class="mut">Das zeigen ${und(r.z)}.</p>`.replace('zeigen',r.z.length>1?'zeigen':'zeigt'):''}</div>`).join('')).join('')}${D.type?'':'<p class="mut">Mit der Geburtszeit wird das genauer.</p>'}</section>
-  ${D.type||z?`<section class="card"><h2>So kommt es gut an</h2>${D.type?`<h3>${D.type}</h3><p>${esc(nm(TYP[D.type]))}</p>`:''}${z?`<h3>${D.prof?'Profil '+D.prof:'Linie '+z}</h3><p>${esc(nm(LIN[z][0]))}</p>`:''}
-  <h3>Ein paar Worte fürs Kärtchen</h3><blockquote id="kt">${z?esc(nm(ANL[A][2])+' '+LIN[z][1]):''}</blockquote><button class="ghost" id="kopf">Text kopieren</button></section>`:''}
   <section class="card" id="liste"><h2>Gemerkt für ${esc(P.n)}</h2>${ideen.length?`<ul class="li">${ideen.map((i,k)=>`<li class="${i.ok?'ok':''}"><div>${esc(i.t)}<small>${esc(i.a)}</small></div><button data-ok="${k}" aria-pressed="${!!i.ok}">${i.ok?'Geschenkt':'Schon geschenkt?'}</button><button data-weg="${k}" aria-label="Idee löschen">×</button></li>`).join('')}</ul>`:'<p>Noch nichts. Tipp bei einer Idee auf Merken, dann steht sie hier.</p>'}
   <label for="notiz" style="margin-top:12px">Was hat ${esc(P.n)} so nebenbei erwähnt?</label><textarea id="notiz" placeholder="Zum Beispiel ein Buch, ein Lokal oder die Kleidergröße">${esc(l&&l.notiz||'')}</textarea><p class="mut">Wird von selbst gespeichert, nur auf deinem Gerät.</p></section>`;
   const O=$('out');O.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{A=b.dataset.a;mix=0;P.tag='';mal();O.querySelector(`[data-a=${A}]`).focus({preventScroll:true});});
@@ -253,7 +270,7 @@ $('neu').onclick=()=>{$('merk').hidden=true;F.forEach(i=>$(i).value='');picked=n
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;};$('list').append(b);});};
 document.addEventListener('click',e=>{if(!e.target.closest('#ac'))$('list').hidden=true;});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
-start();window.__T={rechne,eher,EH,tore,transit};
+start();window.__T={tipps,sinn,rechne,eher,EH,tore,transit};
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const q=i=>document.getElementById(i),a=q('app'),w=q('wie');let p=null;
