@@ -48,8 +48,9 @@ header>.in>.ghost{border-color:#d9a9b6;color:#fff}
 .bar{height:10px;border-radius:5px;background:var(--line);margin:7px 0;position:relative}.bar i{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--berry);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--berry)}
 .tag.l{background:#e3e3ef}.tag.l::before{box-shadow:inset 0 0 0 1.5px #a5a5c4}.gr{color:var(--berry);margin:16px 0 0}.gr+.eh{border:0}.lebt{margin-top:14px}.fr{font-weight:600;font-size:15px;margin:12px 0 6px}
 .lebt .chips button{min-height:44px;padding:0 15px;border:1.5px solid #b9aeb0;border-radius:22px;background:#fff;font-size:15px}.lebt .chips [aria-pressed=true]{background:var(--sd);border-color:var(--sd);color:#fff}
+.dreh{padding-left:20px;margin:6px 0}#tag{max-width:220px;display:block}#tagk>p b{font-weight:600}
 blockquote{margin:10px 0;padding:14px 16px;background:var(--rose);border-radius:12px;font:500 17px/1.5 Lora,Georgia,serif}
-.li{list-style:none;padding:0;margin:8px 0}.li li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.li li:first-child{border:0}.li div{flex:1;line-height:1.4}.li small{display:block;color:var(--mut);font-size:13px}.li .ok div{text-decoration:line-through;color:var(--mut)}
+.li{list-style:none;padding:0;margin:8px 0}.li li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.li li:first-child{border:0}.li li{flex-wrap:wrap}.li div{flex:1 1 170px;line-height:1.4}.li small{display:block;color:var(--mut);font-size:13px}.li .ok div{text-decoration:line-through;color:var(--mut)}
 .li button{flex:none;min-height:44px;min-width:44px;padding:0 11px;border:1.5px solid #b9aeb0;border-radius:22px;background:none;font-size:14px}.li .ok button:first-of-type{background:var(--sd);color:#fff;border-color:var(--sd)}
 summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:600}details{border-top:1px solid var(--line)}details>*:last-child{margin-bottom:14px}
 .weg{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}.weg a{min-height:44px;display:flex;align-items:center;padding:0 17px;border:1.5px solid var(--berry);border-radius:22px;text-decoration:none}
@@ -75,6 +76,8 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 <div id="start"></div><div id="out"></div>
 <section class="card" id="erkl"><h2>Wie funktioniert das?</h2><p>Aus dem Geburtsdatum entsteht im Human Design ein Bild, das Chart. Darin steht, was einem Menschen wichtig ist und was ihm leichtfällt. Daraus habe ich Ideen für Geschenke gemacht.</p>
 <details><summary>Warum kommt bei jedem Anlass etwas anderes?</summary><p>Zum Geburtstag schaut der Geschenkefinder auf die Sonne, sie zeigt, wer jemand ist. Zu Weihnachten auf die Erde, sie zeigt, was Halt gibt. Zum Valentinstag auf die Venus, da geht es um die Liebe. Und einfach so auf den Mond, der zeigt, was einen Menschen bewegt.</p></details>
+<details><summary>Schaut er aufs ganze Chart?</summary><p>Ja. Alle Tore, Kanäle und Zentren zählen mit, dazu der Typ und das Profil. Am meisten zählen Venus, Sonne und Mond, weil sie am persönlichsten sind. Langsame Planeten wie Neptun und Pluto zählen wenig, die teilt man sich mit allen, die in denselben Jahren geboren sind. Was wie viel zählt, ist eine eigene Einschätzung.</p></details>
+<details><summary>Was hat der Tag damit zu tun?</summary><p>Die Planeten ziehen jeden Tag weiter und stehen dabei in verschiedenen Toren. Das heißt Transit. Trifft so ein Tor auf das Chart von einem Menschen, wird ein Thema für kurze Zeit stärker. Deshalb kann an einem Tag etwas anderes gut ankommen als sonst.</p></details>
 <details><summary>Schaut er auch aufs Alter?</summary><p>Ja. Aus dem Geburtsdatum weiß er, wie alt jemand ist, und zeigt passende Ideen für Kinder, Jugendliche, junge Erwachsene, die Mitte des Lebens und ab 60. Unter „Wie lebt sie oder er gerade“ kannst du noch antippen, ob jemand Single ist, Kinder hat oder allein lebt.</p></details>
 <details><summary>Was ist, wenn ich die Uhrzeit nicht weiß?</summary><p>Dann zeigt er dir nur, was an diesem Tag sicher ist. Ideen bekommst du trotzdem. Die Uhrzeit steht oft im Mutterkindpass oder auf der Geburtsurkunde.</p></details>
 <details><summary>Wo sind die Daten gespeichert?</summary><p>Nur auf deinem eigenen Gerät. Niemand sonst sieht sie, ich auch nicht. Löschst du die Daten vom Browser, sind auch deine Listen weg.</p></details>
@@ -116,13 +119,14 @@ const LIN={1:['Etwas zum Lernen und Nachlesen passt gut. {n} schaut sich Dinge g
 6:['Lieber eine Sache mit Sinn als fünf Kleinigkeiten. {n} merkt, ob es von Herzen kommt.','Ich schau mir oft etwas von dir ab, ohne dass du es weißt. Danke, dass du so bist, wie du bist.']};
 const ANL={gb:['Geburtstag','Sonne','Alles Liebe zum Geburtstag, {n}!',[2,3,1]],we:['Weihnachten','Erde','Frohe Weihnachten, {n}!',[2,3,1]],va:['Valentinstag','Venus','Für dich, {n}, weil heute ein guter Tag dafür ist.',[5,1,2]],so:['Einfach so','Mond','Hallo {n}, ich hab gerade an dich gedacht.',[1,2]]};
 const ART={1:['Kostet nichts',''],2:['Kleine Freude','r'],3:['Großes Geschenk','g'],4:['Für Kinder','g'],5:['Zeit zu zweit','g'],6:['Für Jugendliche','g'],7:['Kleine Freude','r'],8:['Großes Geschenk','g'],9:['Kleine Freude','r'],10:['Großes Geschenk','g']};
-const stufe=a=>a<14?'k':a<18?'j':a<30?'e':a<60?'m':'s',STN={k:'Kinder unter 14',j:'Jugendliche',e:'18 bis 29 Jahre',m:'30 bis 59 Jahre',s:'ab 60 Jahre'};
+const ERL=/ausflug|kurs|karten für|wochenend|\btag\b|\btage\b|reise|besuch|abend|nacht|massage|konzert|tour|führung|workshop|therme|thermal|picknick|planetarium|fahrt|spaziergang|ausstellung|museum|zelt|escape room|hütte|gemeinsam|zusammen|patenschaft|essen/i,istErl=t=>ERL.test(t);
+const PN={Suedknoten:'Südknoten'},stufe=a=>a<14?'k':a<18?'j':a<30?'e':a<60?'m':'s',STN={k:'Kinder unter 14',j:'Jugendliche',e:'18 bis 29 Jahre',m:'30 bis 59 Jahre',s:'ab 60 Jahre'};
 // Eher so oder eher so. [links, rechts, Tore links, Tore rechts, Linien links, Linien rechts, Typen links, Typen rechts, Satz links, Satz rechts]
 const EH=[
 ['Essen gehen','Picknick',[14,45,54,8,22,37,44,26,21,32,31,48,18,12,1,50,17],[15,5,52,24,25,33,57,58,20,35,53,46,2,41,61,10,34,29],[4,5],[2,3],['Projektor'],[],'Ein gutes Lokal ist eine sichere Sache.','Decke, Körberl und ein schöner Platz im Grünen.'],
 ['Überraschung','Lieber fragen',[51,3,35,36,28,58,20,39,11,41,43,30,56,25,55,42],[21,62,18,63,17,4,48,52,5,49,60,9,32,50,14,40],[3,6],[1,4],['Manifestierender Generator'],['Generator','Manifestor'],'Hier darfst du dir etwas Verrücktes einfallen lassen.','Frag vorher nach, dann passt es auch wirklich.'],
 ['Nur ihr zwei','Mit vielen',[59,6,19,33,40,24,61,57,12,52,23,2,48,9],[37,45,31,7,13,58,56,35,16,8,27,50,26,1],[2,1],[4,5],['Projektor'],[],'Ruhig und ohne Trubel, dafür mit deiner ganzen Zeit.','Je mehr liebe Leute dabei sind, umso schöner.'],
-['Etwas erleben','Etwas zum Behalten',[35,36,29,46,30,53,28,51,58,56,20,34,39,41,55,16,59,25],[32,50,14,48,62,9,18,44,60,1,64,13,33,17,52,10,45,54],[3,4],[1,6],['Manifestierender Generator'],[],'Tickets, Ausflug oder Kurs. Hauptsache, es passiert etwas.','Etwas, das man angreifen und aufheben kann.'],
+['Schöne Erinnerungen','Etwas zum Behalten',[35,36,29,46,30,53,28,51,58,56,20,34,39,41,55,16,59,25],[32,50,14,48,62,9,18,44,60,1,64,13,33,17,52,10,45,54],[3,4],[1,6],['Manifestierender Generator'],[],'Ausflug, Karten oder ein Kurs. Was bleibt, ist die Erinnerung an die gemeinsame Zeit.','Etwas, das man angreifen, aufstellen und nach Jahren noch anschauen kann.'],
 ['Abenteuer','Sicherheit',[3,43,23,1,51,28,38,35,53,41,11,56,58,42,34],[5,50,44,32,37,52,13,64,27,19,60,33,6,2,40],[3,5],[4,1],['Manifestierender Generator'],['Reflektor'],'Je weniger man vorher weiß, umso spannender ist es.','Vertraute Orte und Menschen tun gut. Sag vorher, was geplant ist.'],
 ['Fein herausgeputzt','Ganz gemütlich',[22,8,45,1,31,26,14,54,12,16,7,39,30,43],[2,19,52,40,46,27,59,25,15,10,37,24,33,5,60],[5,6],[2,4],[],['Reflektor'],'Schönes Gewand, schöner Tisch, ein besonderer Abend.','Jogginghose, Couch und etwas Gutes zum Essen.'],
 ['Etwas Exotisches','Altbewährtes',[56,35,41,36,43,23,3,51,28,30,16,11,29,46,34,61],[44,50,5,27,37,19,32,52,18,40,17,49,33,60,21,6],[3,5],[4,1],['Manifestierender Generator'],['Reflektor'],'Eine Küche, die ihr noch nicht kennt, ist genau richtig.','Das Lieblingsgericht im Lieblingslokal ist genau richtig.'],
@@ -138,7 +142,10 @@ gross:['Wenn die Kinder groß sind',[['Ein Essen, zu dem alle Kinder heimkommen'
 ohne:['Ohne Kinder',[['Ein langes Essen mit Freunden bis in die Nacht','Ein Wochenende mit der Lieblingsrunde'],['Ein Kurs am Abend oder am Wochenende','Ein ganzer Samstag fürs Hobby'],['Eine spontane Reise außerhalb der Ferien','Ein Städtetrip von heute auf morgen'],['Ein Ort, an dem es richtig ruhig ist','Ausschlafen und danach ein langes Frühstück']]],
 allein:['Lebt allein',[['Koch mehr und bring etwas zum Einfrieren mit','Hilf bei etwas, wofür man zwei Paar Hände braucht'],['Ein Spiel oder Rätsel, das auch allein Freude macht','Etwas Praktisches für einen kleinen Haushalt'],['Ruf jede Woche einmal an, einfach so','Ein Ausflug mit dir und Einkehren danach'],['Etwas Schönes für die Wohnung, nur nach dem eigenen Geschmack','Gute Musik und ein gemütlicher Abend auf der Couch']]]};
 const FRAG=[['rel','Du bist für {n}',[['schatz','Partnerin oder Partner'],['fam','Familie'],['frd','Freundin oder Freund']]],['liebe','In der Liebe',[['single','Single'],['paar','In einer Partnerschaft']]],['kind','Kinder',[['klein','Kleine Kinder'],['gross','Große Kinder'],['ohne','Keine Kinder']]],['wohnt','Zuhause',[['allein','Lebt allein']]]];
-const GEW=[['p','Venus',3],['p','Sonne',2.4],['p','Mond',2],['p','Erde',1.4],['d','Sonne',1],['d','Venus',1]];
+// Das ganze Chart zählt mit. Bewusste Seite voll, unbewusste halb, langsame Planeten wenig, weil sie eine ganze Generation teilt
+const PG={Venus:3,Sonne:2.4,Mond:2,Erde:1.4,Merkur:1,Mars:1,Jupiter:1,Nordknoten:.6,Suedknoten:.6,Saturn:.4,Uranus:.2,Neptun:.2,Pluto:.2};
+// Zentren je Frage. [definiert links, definiert rechts, offen links, offen rechts], Reihenfolge wie EH
+const ZG=[[[],[],[],[]],[['Milz'],['Emotional'],[],['Milz']],[[],[],['Emotional'],[]],[['Sakral'],['Milz'],[],[]],[['Wurzel'],[],['G'],['Milz','Wurzel']],[['Herz'],[],[],['Herz']],[['Wurzel'],['Milz'],['Kopf','Ajna'],[]],[['Herz'],['Sakral'],[],[]]];
 const F=['name','date','time','place'];let lebAuf=true,leute=load('geschenk-leute')||[],P=null,A='gb',mix=0,picked=null;
 const sichern=()=>save('geschenk-leute',leute),wo=p=>leute.find(l=>l.n.toLowerCase()===p.n.toLowerCase()&&l.d===p.d);
 const nm=(s,n=P.n)=>s.split('{n}').join(n);
@@ -149,20 +156,35 @@ const naechst=f=>{const j=heute().getFullYear(),a=f(j);return a>=heute()?a:f(j+1
 const sonntag=(j,m)=>{const e=new Date(j,m,1).getDay();return new Date(j,m,1+(7-e)%7+7);};
 function rechne(p){
   const o=p.o||{tz:'Europe/Vienna',label:''},C=t=>H.compute(isoD(p.d),t,o.tz,o.label,p.n),m=(c,k)=>Object.fromEntries((k==='p'?c.planets_personality:c.planets_design).map(x=>[x.body,x]));
-  if(p.t){const c=C(p.t);return {type:c.type,prof:c.profile,p:m(c,'p'),d:m(c,'d')};}
+  if(p.t){const c=C(p.t);return {type:c.type,prof:c.profile,p:m(c,'p'),d:m(c,'d'),zd:c.centers_defined,zo:c.centers_open,k:c.channels.map(x=>x.gates)};}
   // ohne Uhrzeit bleibt nur, was den ganzen Tag gleich ist
-  const a=C('00:01'),z=C('23:59'),r={type:null,prof:null,p:{},d:{}};
+  const a=C('00:01'),z=C('23:59'),beide=q=>a[q].filter(x=>z[q].includes(x)),r={type:null,prof:null,p:{},d:{},zd:beide('centers_defined'),zo:beide('centers_open'),k:a.channels.map(x=>x.gates).filter(x=>z.channels.some(y=>y.gates.join()===x.join()))};
   for(const k of ['p','d']){const x=m(a,k),y=m(z,k);for(const b in x)if(x[b].gate===y[b].gate)r[k][b]={gate:x[b].gate,line:x[b].line===y[b].line?x[b].line:0};}
   return r;
 }
-function tore(D,a){const r=[],w=[['p',ANL[a][1]],['p','Venus'],['p','Sonne'],['p','Erde'],['p','Mond'],['d','Sonne'],['d','Venus'],['p','Jupiter'],['d','Erde']];
-  w.forEach(([k,b])=>{const x=D[k][b];if(x&&!r.includes(x.gate))r.push(x.gate);});return r;}
-function eher(D,e){let s=0;const g=[];const add=(v,t)=>{s+=v;g.push([v,t]);};
-  GEW.forEach(([k,b,w])=>{const x=D[k][b];if(!x)return;if(e[2].includes(x.gate))add(-w,'Tor '+x.gate);if(e[3].includes(x.gate))add(w,'Tor '+x.gate);});
-  if(D.prof)D.prof.split('/').forEach((l,i)=>{const w=i?1:1.5;if(e[4].includes(+l))add(-w,'Linie '+l);if(e[5].includes(+l))add(w,'Linie '+l);});
-  if(e[6].includes(D.type))add(-1.2,D.type);if(e[7].includes(D.type))add(1.2,D.type);
-  const wohin=s<=-.5?0:s>=.5?1:2,z=[...new Set(g.filter(x=>wohin===2||(wohin?x[0]>0:x[0]<0)).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).map(x=>x[1]))].slice(0,3);
-  return {pos:Math.max(6,Math.min(94,50+s*8.5)),wohin,z};}
+// Mittelwert über viele Charts, damit keine Seite von vornherein im Vorteil ist
+const MITTE=[0.6, -0.4, -1.9, -1.1, -2.1, 0.5, -3.1, 1.3];
+const staerke=D=>{const g={};for(const [k,f] of [['p',1],['d',.5],['t',.6]])for(const b in D[k]||{}){const x=D[k][b],w=(PG[b]||0)*f,t=g[x.gate]=g[x.gate]||{w:0,b:'',m:0,k};t.w+=w;if(w>t.m){t.m=w;t.b=b;t.k=k;}}
+  D.k.flat().forEach(t=>{if(g[t]){g[t].w+=.8;g[t].kanal=D.k.find(x=>x.includes(t)||x.includes(+t));}});return g;};
+// zuerst der Planet vom Anlass, danach alle Tore im Chart, die stärksten zuerst
+function tore(D,a){const g=staerke(D),x=D.p[ANL[a][1]],r=Object.keys(g).map(Number).sort((m,n)=>g[n].w-g[m].w);return x?[x.gate,...r.filter(t=>t!==x.gate)]:r;}
+function eher(D,e){let s=0;const g=[],add=(v,t)=>{s+=v;g.push([v,t]);},T=staerke(D),n=EH.indexOf(e),Z=ZG[n];
+  for(const t in T){if(e[2].includes(+t))add(-T[t].w,'Tor '+t);if(e[3].includes(+t))add(T[t].w,'Tor '+t);}
+  if(D.prof)D.prof.split('/').forEach((l,i)=>{const w=i?1.4:2.2;if(e[4].includes(+l))add(-w,'Linie '+l);if(e[5].includes(+l))add(w,'Linie '+l);});
+  if(e[6].includes(D.type))add(-1.5,D.type);if(e[7].includes(D.type))add(1.5,D.type);
+  const zn=(z,o)=>({G:'G Zentrum',Emotional:'Solarplexus'}[z]||z)+(o?' offen':' definiert');
+  D.zd.forEach(z=>{if(Z[0].includes(z))add(-1.2,zn(z));if(Z[1].includes(z))add(1.2,zn(z));});D.zo.forEach(z=>{if(Z[2].includes(z))add(-1.2,zn(z,1));if(Z[3].includes(z))add(1.2,zn(z,1));});
+  const roh=s;s-=MITTE[n];const wohin=s<=-.7?0:s>=.7?1:2,z=g.filter(x=>wohin===2||(wohin?x[0]>0:x[0]<0)).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0])).map(x=>x[1]).slice(0,3);
+  return {pos:50+44*Math.tanh(s/6),wohin,z,s,roh};}
+// Transit am Tag vom Schenken, gerechnet für zu Mittag
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const termin=()=>{const [t,m]=P.d.split('.').map(Number);return iso(A==='gb'?naechst(y=>new Date(y,m-1,t)):A==='we'?naechst(y=>new Date(y,11,24)):A==='va'?naechst(y=>new Date(y,1,14)):heute());};
+const KAN=Object.keys(H.channelNames).map(k=>k.split('-').map(Number)),PL={Sonne:'Die Sonne',Erde:'Die Erde',Venus:'Die Venus',Merkur:'Der Merkur',Mars:'Der Mars',Mond:'Der Mond'};
+function transit(D,tag){const c=H.compute(tag,'12:00','Europe/Vienna','','').planets_personality,t={};c.forEach(x=>{if(PL[x.body])t[x.body]=x;});
+  const eig=new Set([...Object.values(D.p),...Object.values(D.d)].map(x=>x.gate)),reihe=['Venus','Sonne','Erde','Merkur','Mars','Mond'],w=[],neu=[];
+  reihe.forEach(b=>{const g=t[b].gate;KAN.forEach(k=>{if(!k.includes(g))return;const o=k[0]===g?k[1]:k[0];if(eig.has(o)&&!eig.has(g)){neu.push(k);w.push({b,g,o,art:'kanal'});}});});
+  reihe.forEach(b=>{if(eig.has(t[b].gate))w.push({b,g:t[b].gate,art:'gleich'});});w.push({b:'Sonne',g:t.Sonne.gate,art:'alle'},{b:'Mond',g:t.Mond.gate,art:'alle'});
+  return {w,D:{...D,t,k:[...D.k,...neu]}};}
 const und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
 function start(){
   const L=[];leute.forEach((l,i)=>{const [t,m,j]=l.d.split('.').map(Number),d=naechst(y=>new Date(y,m-1,t));const w=d.getFullYear()-j;L.push([tage(d),`${esc(l.n)} wird ${w}`,i,'gb']);});
@@ -176,28 +198,38 @@ function start(){
   document.querySelectorAll('[data-wer]').forEach(b=>b.onclick=()=>zeig(leute[+b.dataset.wer]));
 }
 const ort=q=>q&&(picked&&picked.q===q?picked:H.searchPlaces(q,1)[0])||null;
-function zeig(p){P=p;mix=0;const D=rechne(p);P={...p,D,A:alter(p.d),ref:p};if(A==='va'&&P.A<18)A='gb';lebAuf=!Object.keys(P.l||{}).length;$('form').hidden=true;$('start').hidden=true;$('neu').hidden=false;mal();scrollTo(0,0);}
+function zeig(p){P=p;mix=0;const D=rechne(p);P={...p,D,A:alter(p.d),tag:''};if(A==='va'&&P.A<18)A='gb';lebAuf=!Object.keys(P.l||{}).length;$('form').hidden=true;$('start').hidden=true;$('neu').hidden=false;mal();scrollTo(0,0);}
 const drin=()=>wo(P);
 function mal(){
   const D=P.D,kind=P.A<14,L=tore(D,A),g=L[mix%L.length],T=TOR[g-1],l=drin(),z=D.prof?+D.prof[0]:D.p.Sonne&&D.p.Sonne.line||0;
   const st=stufe(P.A),W=P.l||{},S={k:[4,1],j:[6,7,1],e:[7,8,1],m:[2,3,1],s:[9,10,1]}[st],zweit=P.A>=18&&(W.rel==='schatz'||(A==='va'&&!W.rel&&W.liebe!=='single'));
   let arten=st==='k'?S:A==='so'?[1,...S.filter(i=>i!==1)].slice(0,2):S;if(zweit)arten=A==='va'?[5,1,S[0]]:[...S,5];
   const kr=[0,1,2].find(k=>KREIS[k].includes(g)),leb=P.A<18?[]:[W.liebe==='paar'&&W.rel==='schatz'?'':W.liebe,W.kind,W.wohnt].filter(x=>x&&LEB[x]).map(x=>[LEB[x][0],LEB[x][1][kr===undefined?3:kr][mix%2]]),an=Object.keys(ANL).filter(k=>k!=='va'||P.A>=18);
-  const ideen=(l&&l.ideen)||[],hat=t=>ideen.some(i=>i.t===t),E=EH.map(e=>[e,eher(D,e)]);
+  const er=eher(D,EH[3]).wohin,best=er===2?0:arten.filter(i=>i!==1&&i!==5).find(i=>istErl(T[i])===(er===0));if(best)arten=[best,...arten.filter(i=>i!==best)];const Q=staerke(D)[g]||{};
+  const ideen=(l&&l.ideen)||[],hat=t=>ideen.some(i=>i.t===t),E=EH.map(e=>[e,eher(D,e)]),tag=P.tag||termin(),TR=transit(D,tag),X=TR.w.find(x=>x.g!==g)||TR.w[0],KL={k:4,j:7,e:7,m:2,s:9}[st];
+  const dreh=EH.map((e,i)=>{const n=eher(TR.D,e),v=E[i][1];return [e,v.wohin,n.wohin,Math.abs(n.s-v.s)];}).filter(x=>x[1]!==x[2]&&x[3]>=1.6).sort((a,b)=>b[3]-a[3]).slice(0,3);
   $('out').innerHTML=`<section class="card"><h2>Geschenke für ${esc(P.n)}</h2><div class="an" role="group" aria-label="Anlass">${an.map(k=>`<button data-a="${k}" aria-pressed="${k===A}">${ANL[k][0]}</button>`).join('')}</div>
   <p class="lead">${esc(P.n)} mag ${T[0]}.</p>
-  ${arten.map(i=>{const t=nm(T[i]);return `<div class="tag ${ART[i][1]}"><div><small>${ART[i][0]}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`;}).join('')}
+  ${arten.map(i=>{const t=nm(T[i]);return `<div class="tag ${ART[i][1]}"><div><small>${ART[i][0]}${i===best?' · passt am besten':''}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`;}).join('')}
   ${leb.map(([o,t])=>`<div class="tag l"><div><small>${o}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`).join('')}
   ${P.A<4?'<p class="mut">Bei ganz kleinen Kindern schau bitte auf die Altersangabe auf der Packung.</p>':''}
   <button class="main" id="mehr">Andere Ideen</button> ${l?'':'<button class="ghost" id="merk">'+esc(P.n)+' speichern</button>'}
-  <p class="mut">Das kommt vom Tor ${g} im Chart, Idee ${mix%L.length+1} von ${L.length}. Die Ideen sind für ${STN[st]}.</p>
+  <p class="mut">Das kommt vom Tor ${g}${Q.b?`, dort steht im Chart ${{Sonne:'die Sonne',Erde:'die Erde',Venus:'die Venus'}[Q.b]||'der '+(PN[Q.b]||Q.b)}`:''}${Q.kanal?`. Es gehört zum Kanal ${Q.kanal.join(' / ')} und wirkt deshalb besonders stark`:''}. Idee ${mix%L.length+1} von ${L.length}. Die Ideen sind für ${STN[st]}.</p>
   ${P.A<18?'':`<details class="lebt"${lebAuf?' open':''}><summary>Wie lebt ${esc(P.n)} gerade?</summary><p class="mut">Tipp an, was stimmt. Dann passen die Ideen besser. Du kannst auch alles auslassen.</p>${FRAG.map(([k,f,o])=>`<p class="fr">${esc(nm(f))}</p><div class="chips" role="group" aria-label="${esc(nm(f))}">${o.map(([v,b])=>`<button data-l="${k}" data-v="${v}" aria-pressed="${W[k]===v}">${b}</button>`).join('')}</div>`).join('')}</details>`}</section>
+  <section class="card" id="tagk"><h2>Und an dem Tag selbst?</h2><label for="tag">Wann schenkst du?</label><input type="date" id="tag" value="${tag}">
+  <p>${PL[X.b]} steht an diesem Tag in Tor ${X.g}. ${X.art==='kanal'?`Zusammen mit Tor ${X.o} aus dem Chart von ${esc(P.n)} wird daraus ein ganzer Kanal. Das Thema ist dann besonders wach.`:X.art==='gleich'?`Das hat ${esc(P.n)} auch selbst im Chart, also ist das Thema doppelt da.`:'Das spüren an dem Tag alle ein bisschen.'}</p>
+  <p class="lead">${esc(P.n)} mag an dem Tag vielleicht besonders ${TOR[X.g-1][0]}.</p>
+  <p><b>Deine Kleinigkeit im Petto</b></p>
+  ${[[KL,'Für diesen Tag'],[1,'Für diesen Tag, kostet nichts']].map(([i,o])=>{const t=nm(TOR[X.g-1][i]);return `<div class="tag g"><div><small>${o}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`;}).join('')}
+  ${dreh.length?`<p><b>An dem Tag ist manches anders als sonst</b></p><ul class="dreh">${dreh.map(([e,a,b])=>`<li><b>${b===2?'Beides geht':e[b]}</b>, sonst ${a===2?'geht beides':'„'+e[a]+'“'}</li>`).join('')}</ul>`:`<p>Sonst ist alles wie immer. Dein Geschenk von oben passt also gut.</p>`}
+  <p class="mut">Das große Geschenk such ruhig nach dem Chart aus, das bleibt ein Leben lang gleich. Die Kleinigkeit trifft die Stimmung vom Tag. Gerechnet ist für zu Mittag.</p></section>
   <section class="card"><h2>Eher so oder eher so?</h2>${GRP.map(([t,ix])=>`<h3 class="gr">${t}</h3>`+ix.map(i=>E[i]).map(([e,r])=>`<div class="eh"><div class="w"><span class="${r.wohin===0?'on':''}">${e[0]}</span><span class="${r.wohin===1?'on':''}">${e[1]}</span></div><div class="bar" aria-hidden="true"><i style="left:${r.pos}%"></i></div><p>${r.wohin===2?'Da geht beides. Frag einfach nach.':e[8+r.wohin]}</p>${r.wohin<2&&r.z.length?`<p class="mut">Das zeigen ${und(r.z)}.</p>`.replace('zeigen',r.z.length>1?'zeigen':'zeigt'):''}</div>`).join('')).join('')}${D.type?'':'<p class="mut">Mit der Geburtszeit wird das genauer.</p>'}</section>
   ${D.type||z?`<section class="card"><h2>So kommt es gut an</h2>${D.type?`<h3>${D.type}</h3><p>${esc(nm(TYP[D.type]))}</p>`:''}${z?`<h3>${D.prof?'Profil '+D.prof:'Linie '+z}</h3><p>${esc(nm(LIN[z][0]))}</p>`:''}
   <h3>Ein paar Worte fürs Kärtchen</h3><blockquote id="kt">${z?esc(nm(ANL[A][2])+' '+LIN[z][1]):''}</blockquote><button class="ghost" id="kopf">Text kopieren</button></section>`:''}
   <section class="card" id="liste"><h2>Gemerkt für ${esc(P.n)}</h2>${ideen.length?`<ul class="li">${ideen.map((i,k)=>`<li class="${i.ok?'ok':''}"><div>${esc(i.t)}<small>${esc(i.a)}</small></div><button data-ok="${k}" aria-pressed="${!!i.ok}">${i.ok?'Geschenkt':'Schon geschenkt?'}</button><button data-weg="${k}" aria-label="Idee löschen">×</button></li>`).join('')}</ul>`:'<p>Noch nichts. Tipp bei einer Idee auf Merken, dann steht sie hier.</p>'}
   <label for="notiz" style="margin-top:12px">Was hat ${esc(P.n)} so nebenbei erwähnt?</label><textarea id="notiz" placeholder="Zum Beispiel ein Buch, ein Lokal oder die Kleidergröße">${esc(l&&l.notiz||'')}</textarea><p class="mut">Wird von selbst gespeichert, nur auf deinem Gerät.</p></section>`;
-  const O=$('out');O.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{A=b.dataset.a;mix=0;mal();O.querySelector(`[data-a=${A}]`).focus({preventScroll:true});});
+  const O=$('out');O.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{A=b.dataset.a;mix=0;P.tag='';mal();O.querySelector(`[data-a=${A}]`).focus({preventScroll:true});});
+  $('tag').onchange=e=>{const y=e.target.getBoundingClientRect().top;P.tag=/^(19|20)\d\d-/.test(e.target.value)?e.target.value:'';mal();scrollBy(0,$('tag').getBoundingClientRect().top-y);};
   const Z=O.querySelector('.lebt');if(Z)Z.ontoggle=()=>{lebAuf=Z.open;};
   O.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const {l:k,v}=b.dataset,w=P.l={...P.l};if(w[k]===v)delete w[k];else w[k]=v;if(k==='rel'&&w.rel==='schatz')w.liebe='paar';if(k==='liebe'&&w.liebe!=='paar'&&w.rel==='schatz')delete w.rel;
     const x=drin();if(x){x.l=w;sichern();}const y=b.getBoundingClientRect().top;mal();const n=O.querySelector(`[data-l=${k}][data-v=${v}]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});});
@@ -219,7 +251,7 @@ $('neu').onclick=()=>{F.forEach(i=>$(i).value='');picked=null;P=null;$('out').in
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;};$('list').append(b);});};
 document.addEventListener('click',e=>{if(!e.target.closest('#ac'))$('list').hidden=true;});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
-start();window.__T={rechne,eher,EH,tore};
+start();window.__T={rechne,eher,EH,tore,transit};
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 {const q=i=>document.getElementById(i),a=q('app'),w=q('wie');let p=null;
