@@ -26,6 +26,7 @@ header .in{position:relative}.top{padding-right:66px}h1{font-size:clamp(27px,8vw
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f>div:nth-child(1),.f>div:nth-child(4){grid-column:1/-1}label{font-size:14px;display:block}
 input,textarea{width:100%;padding:0 13px;height:48px;border:1.5px solid #b9aeb0;border-radius:12px;background:#fff;font-size:16px}textarea{height:auto;min-height:88px;padding:10px 13px;resize:vertical;display:block}
 @media(min-width:700px){.f{grid-template-columns:1.3fr 1fr .8fr 1.2fr}.f>div:nth-child(n){grid-column:auto}}
+.gt{font-weight:600;color:var(--ink)!important;margin:0 0 4px}.gt.neu{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}.main.gold{background:var(--gold);color:#3a2320}
 #list{border:1.5px solid #b9aeb0;border-radius:12px;margin-top:4px;overflow:hidden}#list button{display:block;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;padding:6px 13px;font-size:14px}
 .main{min-height:50px;padding:0 24px;border:0;border-radius:25px;background:var(--berry);color:#fff;font-weight:600;margin-top:12px}
 .ghost{min-height:44px;padding:0 17px;border:1.5px solid var(--berry);border-radius:22px;background:none;color:var(--berry);margin-top:10px}
@@ -59,14 +60,14 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 </style></head><body>
 <header><svg class="bow" viewBox="0 0 92 62" aria-hidden="true"><path d="M46 30C28 2 4 2 5 22s26 18 41 8Z" fill="#e3b75f"/><path d="M46 30C64 2 88 2 87 22s-26 18-41 8Z" fill="#e3b75f"/><path d="M43 34 24 60l14-4 9-20ZM49 34l19 26-14-4-9-20Z" fill="#cf9f45"/><rect x="37" y="22" width="18" height="17" rx="6" fill="#f0cd84"/></svg>
 <div class="in"><div class="top"><h1>Geschenkefinder</h1><p>Worüber freut sich dein Mensch wirklich? Das Geburtsdatum verrät dir mehr, als du denkst.</p></div>
-<form id="form"><div id="karte"><div class="f">
+<form id="form"><div id="karte"><div id="menschen"></div><div class="f">
 <div><label for="name">Für wen suchst du?</label><input id="name" autocomplete="off" placeholder="Name"></div>
 <div><label for="date">Geburtsdatum</label><input id="date" inputmode="numeric" maxlength="10" placeholder="24.12.1980" autocomplete="off"></div>
 <div><label for="time">Geburtszeit</label><input id="time" inputmode="numeric" maxlength="5" placeholder="14:10" autocomplete="off"></div>
 <div id="ac"><label for="place">Geburtsort</label><input id="place" placeholder="z.B. Wien" autocomplete="off"><div id="list" hidden></div></div></div>
 <p class="mut">Tipp nur die Zahlen ein. Zeit und Ort kannst du weglassen, wenn du sie nicht weißt. Mit der Zeit wird es genauer.</p>
 <button class="main">Geschenke finden</button><p id="err" role="alert"></p></div></form>
-<button class="ghost" id="neu" hidden>Andere Person</button> <button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button></div></header>
+<button class="main gold" id="merk" hidden>Daten speichern</button> <button class="ghost" id="neu" hidden>Andere Person</button> <button class="ghost" id="app" aria-expanded="false">App aufs Handy holen</button></div></header>
 <main class="in">
 <section class="card" id="wie" hidden><h2>So kommt die App aufs Handy</h2><p>Du brauchst keinen App Store, es kostet nichts und dauert eine Minute.</p>
 <div class="chips"><button class="ghost" id="wi">iPhone</button><button class="ghost" id="wa">Android</button></div>
@@ -190,9 +191,9 @@ function start(){
   const L=[];leute.forEach((l,i)=>{const [t,m,j]=l.d.split('.').map(Number),d=naechst(y=>new Date(y,m-1,t));const w=d.getFullYear()-j;L.push([tage(d),`${esc(l.n)} wird ${w}`,i,'gb']);});
   L.push([tage(naechst(y=>new Date(y,1,14))),'Valentinstag'],[tage(naechst(y=>sonntag(y,4))),'Muttertag'],[tage(naechst(y=>sonntag(y,5))),'Vatertag in Österreich'],[tage(naechst(y=>new Date(y,11,24))),'Weihnachten']);
   L.sort((a,b)=>a[0]-b[0]);const alt=(load('oele-leute')||[]).filter(x=>x&&x.v&&x.v[0]&&isoD(x.v[1]||'')&&!wo({n:x.v[0].trim(),d:x.v[1]}));
-  $('start').innerHTML=(leute.length||alt.length?`<section class="card"><h2>Deine Menschen</h2>${leute.length?'<p class="mut">Tipp auf einen Namen.</p><div class="leute"></div>':''}${alt.length?`<button class="ghost" id="hol">${alt.length===1?'1 Person':alt.length+' Personen'} aus dem Duftchart holen</button>`:''}</section>`:'')
-   +`<section class="card"><h2>Was kommt als Nächstes?</h2><ul class="next">${L.slice(0,6).map(x=>`<li><b>${inT(x[0])}</b>${x[2]===undefined?`<span>${x[1]}</span>`:`<button data-wer="${x[2]}">${x[1]}</button>`}</li>`).join('')}</ul>${leute.length?'':'<p class="mut">Speicherst du deine Leute, stehen hier auch ihre Geburtstage.</p>'}</section>`;
-  const K=document.querySelector('.leute');if(K)leute.forEach((l,i)=>{const s=document.createElement('span'),b=document.createElement('button'),x=document.createElement('button');b.textContent=l.n;x.textContent='×';x.setAttribute('aria-label',l.n+' löschen');b.dataset.wer=i;
+  $('menschen').innerHTML=leute.length||alt.length?`${leute.length?'<p class="gt">Gespeichert</p><div class="leute"></div><p class="mut">Tipp auf einen Namen, dann ist alles gleich da.</p>':''}${alt.length?`<button type="button" class="ghost" id="hol">${alt.length===1?'1 Person':alt.length+' Personen'} aus dem Duftchart holen</button>`:''}<p class="gt neu">Neue Person</p>`:'';
+  $('start').innerHTML=`<section class="card"><h2>Was kommt als Nächstes?</h2><ul class="next">${L.slice(0,6).map(x=>`<li><b>${inT(x[0])}</b>${x[2]===undefined?`<span>${x[1]}</span>`:`<button data-wer="${x[2]}">${x[1]}</button>`}</li>`).join('')}</ul>${leute.length?'':'<p class="mut">Speicherst du deine Leute, stehen hier auch ihre Geburtstage. Der Knopf dafür kommt, sobald du Geschenke gefunden hast.</p>'}</section>`;
+  const K=document.querySelector('.leute');if(K)leute.forEach((l,i)=>{const s=document.createElement('span'),b=document.createElement('button'),x=document.createElement('button');b.type=x.type='button';b.textContent=l.n;x.textContent='×';x.setAttribute('aria-label',l.n+' löschen');b.dataset.wer=i;
     x.onclick=()=>{if(x.textContent==='×'){x.textContent='Löschen?';return;}leute.splice(leute.indexOf(l),1);sichern();start();};s.append(b,x);K.append(s);});
   if($('hol'))$('hol').onclick=()=>{alt.forEach(x=>leute.push({n:x.v[0].trim(),d:x.v[1],t:x.v[2]||'',o:x.o&&x.o.tz?x.o:ort(x.v[3]||''),ideen:[],notiz:''}));sichern();start();};
   document.querySelectorAll('[data-wer]').forEach(b=>b.onclick=()=>zeig(leute[+b.dataset.wer]));
@@ -213,7 +214,7 @@ function mal(){
   ${arten.map(i=>{const t=nm(T[i]);return `<div class="tag ${ART[i][1]}"><div><small>${ART[i][0]}${i===best?' · passt am besten':''}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`;}).join('')}
   ${leb.map(([o,t])=>`<div class="tag l"><div><small>${o}</small><b>${esc(t)}</b></div><button data-t="${esc(t)}" aria-pressed="${hat(t)}">${hat(t)?'Gemerkt':'Merken'}</button></div>`).join('')}
   ${P.A<4?'<p class="mut">Bei ganz kleinen Kindern schau bitte auf die Altersangabe auf der Packung.</p>':''}
-  <button class="main" id="mehr">Andere Ideen</button> ${l?'':'<button class="ghost" id="merk">'+esc(P.n)+' speichern</button>'}
+  <button class="main" id="mehr">Andere Ideen</button>
   <p class="mut">Das kommt vom Tor ${g}${Q.b?`, dort steht im Chart ${{Sonne:'die Sonne',Erde:'die Erde',Venus:'die Venus'}[Q.b]||'der '+(PN[Q.b]||Q.b)}`:''}${Q.kanal?`. Es gehört zum Kanal ${Q.kanal.join(' / ')} und wirkt deshalb besonders stark`:''}. Idee ${mix%L.length+1} von ${L.length}. Die Ideen sind für ${STN[st]}.</p>
   ${P.A<18?'':`<details class="lebt"${lebAuf?' open':''}><summary>Wie lebt ${esc(P.n)} gerade?</summary><p class="mut">Tipp an, was stimmt. Dann passen die Ideen besser. Du kannst auch alles auslassen.</p>${FRAG.map(([k,f,o])=>`<p class="fr">${esc(nm(f))}</p><div class="chips" role="group" aria-label="${esc(nm(f))}">${o.map(([v,b])=>`<button data-l="${k}" data-v="${v}" aria-pressed="${W[k]===v}">${b}</button>`).join('')}</div>`).join('')}</details>`}</section>
   <section class="card" id="tagk"><h2>Und an dem Tag selbst?</h2><label for="tag">Wann schenkst du?</label><input type="date" id="tag" value="${tag}">
@@ -233,11 +234,11 @@ function mal(){
   const Z=O.querySelector('.lebt');if(Z)Z.ontoggle=()=>{lebAuf=Z.open;};
   O.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const {l:k,v}=b.dataset,w=P.l={...P.l};if(w[k]===v)delete w[k];else w[k]=v;if(k==='rel'&&w.rel==='schatz')w.liebe='paar';if(k==='liebe'&&w.liebe!=='paar'&&w.rel==='schatz')delete w.rel;
     const x=drin();if(x){x.l=w;sichern();}const y=b.getBoundingClientRect().top;mal();const n=O.querySelector(`[data-l=${k}][data-v=${v}]`);scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true});});
-  $('mehr').onclick=()=>{mix++;mal();$('mehr').focus({preventScroll:true});};if($('merk'))$('merk').onclick=()=>{hol();mal();};
+  $('mehr').onclick=()=>{mix++;mal();$('mehr').focus({preventScroll:true});};$('merk').hidden=!!l;
   O.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const l=hol(),t=b.dataset.t,k=l.ideen.findIndex(i=>i.t===t);if(k<0)l.ideen.push({t,a:ANL[A][0]});else l.ideen.splice(k,1);sichern();mal();[...O.querySelectorAll('[data-t]')].find(x=>x.dataset.t===t).focus({preventScroll:true});});
   O.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const i=drin().ideen[+b.dataset.ok];i.ok=!i.ok;sichern();mal();});
   O.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>{drin().ideen.splice(+b.dataset.weg,1);sichern();mal();});
-  $('notiz').oninput=e=>{hol().notiz=e.target.value;sichern();if($('merk'))$('merk').hidden=true;};
+  $('notiz').oninput=e=>{hol().notiz=e.target.value;sichern();$('merk').hidden=true;};
   if($('kopf'))$('kopf').onclick=()=>navigator.clipboard.writeText($('kt').textContent).then(()=>$('kopf').textContent='Kopiert',()=>$('kopf').textContent='Kopieren geht hier nicht');
 }
 function hol(){let l=drin();if(!l){l={n:P.n,d:P.d,t:P.t,o:P.o,l:P.l||{},ideen:[],notiz:''};leute.push(l);sichern();}return l;}
@@ -247,7 +248,8 @@ $('form').onsubmit=e=>{e.preventDefault();$('list').hidden=true;const w=x=>$('er
   const o=ort(q);if(q&&!o)return w('Diesen Ort finde ich nicht. Nimm bitte den nächstgrößeren Ort oder lass ihn weg.');
   const p={n,d,t:t0,o:o&&{tz:o.tz,label:o.label}},l=wo(p);if(l){l.t=p.t||l.t;l.o=p.o||l.o;sichern();}
   try{zeig(l||p);}catch(x){console.error(x);w('Da stimmt etwas mit den Daten nicht. Schau bitte noch einmal drüber.');}};
-$('neu').onclick=()=>{F.forEach(i=>$(i).value='');picked=null;P=null;$('out').innerHTML='';$('form').hidden=false;$('start').hidden=false;$('neu').hidden=true;start();scrollTo(0,0);};
+$('merk').onclick=()=>{hol();const m=$('merk');m.textContent='Gespeichert';setTimeout(()=>{m.textContent='Daten speichern';m.hidden=!P||!!drin();},1400);};
+$('neu').onclick=()=>{$('merk').hidden=true;F.forEach(i=>$(i).value='');picked=null;P=null;$('out').innerHTML='';$('form').hidden=false;$('start').hidden=false;$('neu').hidden=true;start();scrollTo(0,0);};
 $('place').oninput=()=>{const q=$('place').value.trim(),r=q.length>1?H.searchPlaces(q,6):[];$('list').hidden=!r.length;$('list').innerHTML='';r.forEach(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.label;b.onclick=()=>{$('place').value=p.name;picked={...p,q:p.name};$('list').hidden=true;};$('list').append(b);});};
 document.addEventListener('click',e=>{if(!e.target.closest('#ac'))$('list').hidden=true;});
 if('scrollRestoration'in history)history.scrollRestoration='manual';
